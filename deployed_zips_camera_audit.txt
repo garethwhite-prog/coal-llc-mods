@@ -1,0 +1,57 @@
+Scanning 70 deployed mod zips in C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods ...
+[gareth-emergency_deposit_mod.zip] mods-unpacked/gareth-emergency_deposit_mod/scripts/emergency_deposit_controller.gd:76: var vp := get_viewport()
+[gareth-leaderboard_mod.zip] mods-unpacked/gareth-leaderboard_mod/scenes/leaderboard_modal.gd:8: var vp_rect := get_viewport_rect()
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/mod_main.gd:19: ModLoaderMod.install_script_hooks("res://scripts/Camera.gd", ext_dir.path_join("scripts/Camera.hooks.gd"))
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:3: const MIN_ZOOM: float = 0.50
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:4: const MAX_ZOOM: float = 2.40
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:5: const ZOOM_STEP: float = 0.08
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:6: const CAMERA_BOUND: int = 100000000
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:12: var vp: Viewport = cam.get_viewport()
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:20: if not is_instance_valid(cam) or not (cam is Camera2D):
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:24: var c2d: Camera2D = cam as Camera2D
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:26: if event.is_action_pressed("zoomIn") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed):
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:27: _apply_safe_zoom(c2d, ZOOM_STEP)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:28: elif event.is_action_pressed("zoomOut") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed):
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:29: _apply_safe_zoom(c2d, -ZOOM_STEP)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:31: _apply_safe_zoom(c2d, event.delta.y * 0.04)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:37: _reset_zoom(c2d)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:39: _apply_safe_zoom(c2d, -0.15)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:41: _apply_safe_zoom(c2d, 0.15)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:45: func _apply_safe_zoom(cam: Camera2D, amount: float) -> void:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:48: var cur: float = float(Gvars.settings.zoom_level)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:49: var new_zoom: float = clampf(cur + amount, MIN_ZOOM, MAX_ZOOM)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:50: Gvars.settings.zoom_level = new_zoom
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:51: cam.zoom = Vector2(new_zoom, new_zoom)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:53: func _reset_zoom(cam: Camera2D) -> void:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:55: Gvars.settings.zoom_level = 1.0
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:56: cam.zoom = Vector2(1.0, 1.0)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:58: func _resolve_active_player(cam: Camera2D) -> Node2D:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:65: if "TargetNode" in cam:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:66: cam.TargetNode = gp
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:73: if "TargetNode" in cam:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:74: cam.TargetNode = p
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:77: if ("TargetNode" in cam) and is_instance_valid(cam.TargetNode):
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:78: var tn: Node = cam.TargetNode
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:84: if "TargetNode" in cam:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:85: cam.TargetNode = sibling
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:91: if "TargetNode" in cam:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:92: cam.TargetNode = found
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:99: if not is_instance_valid(cam) or not (cam is Camera2D):
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:103: var c2d: Camera2D = cam as Camera2D
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:110: if "free_move" in c2d:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:111: c2d.free_move = false
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:114: var cur_zoom: float = float(Gvars.settings.zoom_level)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:115: if cur_zoom < MIN_ZOOM or cur_zoom > MAX_ZOOM:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:116: var clamped_zoom: float = clampf(cur_zoom, MIN_ZOOM, MAX_ZOOM)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:117: Gvars.settings.zoom_level = clamped_zoom
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:118: c2d.zoom = Vector2(clamped_zoom, clamped_zoom)
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:122: var vp: Viewport = c2d.get_viewport()
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:124: var active_cam: Camera2D = vp.get_camera_2d()
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:129: c2d.limit_left = -CAMERA_BOUND
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:130: c2d.limit_right = CAMERA_BOUND
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:131: c2d.limit_top = -CAMERA_BOUND
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:132: c2d.limit_bottom = CAMERA_BOUND
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:138: c2d.make_current()
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/scenes/mod_manager_view.gd:14: var vp_rect := get_viewport_rect()
+[gareth-multisave_mod.zip] mods-unpacked/gareth-multisave_mod/scenes/pre_run_mod_selector.gd:38: var vp_rect := get_viewport_rect()
+[gareth-multisave_mod.zip] mods-unpacked/gareth-multisave_mod/scenes/save_slot_modal.gd:12: var vp_rect := get_viewport_rect()
