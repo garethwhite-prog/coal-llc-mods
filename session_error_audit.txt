@@ -1,0 +1,2864 @@
+﻿=== COAL LLC MOD SUITE ERROR AUDIT (READ-ONLY) ===
+Timestamp: 2026-11-27 22:03:40
+Repo Root: C:\Dev\coal-llc-mods
+Total .gd files scanned in repo: 257
+
+==================================================================
+1A. ALL ModLoaderMod.add_hook REGISTRATIONS
+==================================================================
+  [0 matches]
+
+==================================================================
+1B. FILES CONTAINING BOTH execute_next AND await (PRIME ASYNC HOOK CULPRITS)
+==================================================================
+
+*** Hook file: mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd : line 16 ---
+    14: 			ls.LEVEL_ORDER.append(tid)
+    15: 
+>>  16: 	chain.execute_next([])
+    17: 
+    18: 
+
+*** Hook file: mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 9 ---
+     7: 			return -2
+     8: 		return 1
+>>   9: 	return chain.execute_next([pos])
+    10: 
+    11: func generate_chunk(chain: ModLoaderHookChain, noise: Noise) -> void:
+
+--- mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 12 ---
+    10: 
+    11: func generate_chunk(chain: ModLoaderHookChain, noise: Noise) -> void:
+>>  12: 	chain.execute_next([noise])
+    13: 	var helper_script = load("res://mods-unpacked/gareth-abyssal_trench_mod/helpers/AbyssalTrenchHelper.gd")
+    14: 	if helper_script and helper_script.is_abyssal_level():
+
+--- mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 33 ---
+    31: 		damage = max(damage * 6.0, 35.0)
+    32: 
+>>  33: 	chain.execute_next([idx, damage])
+    34: 
+    35: func destroy_tile(chain: ModLoaderHookChain, idx: int, tile_properties: Dictionary) -> void:
+
+--- mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 49 ---
+    47: 
+    48: 	# Strictly preserve 2-argument signature: (idx: int, tile_properties: Dictionary)
+>>  49: 	chain.execute_next([idx, tile_properties])
+    50: 
+    51: 
+
+*** Hook file: mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scripts\Game.hooks.gd (Contains 'await': True) ***
+
+--- mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scripts\Game.hooks.gd : line 10 ---
+     8: 			game.target_stage = mine_scene
+     9: 
+>>  10: 	await chain.execute_next([target, targetPosition])
+    11: 
+    12: 
+
+*** Hook file: mods-unpacked\gareth-auto_ladder_mod\mods-unpacked\gareth-auto_ladder_mod\extensions\scripts\tile_map_layer_main.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-auto_ladder_mod\mods-unpacked\gareth-auto_ladder_mod\extensions\scripts\tile_map_layer_main.hooks.gd : line 4 ---
+     2: 
+     3: func damageTileCoords(chain: ModLoaderHookChain, coords: Vector2i, damage: float) -> void:
+>>   4: 	chain.execute_next([coords, damage])
+     5: 	var tm = chain.reference_object
+     6: 	if not is_instance_valid(tm):
+
+*** Hook file: mods-unpacked\gareth-buyable_vacuums_mod\mods-unpacked\gareth-buyable_vacuums_mod\extensions\scripts\equipment_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-buyable_vacuums_mod\mods-unpacked\gareth-buyable_vacuums_mod\extensions\scripts\equipment_manager.hooks.gd : line 4 ---
+     2: 
+     3: func generate_vacuum_cleaner(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var mgr = chain.reference_object
+     6: 	if not mgr or not mgr.bem:
+
+*** Hook file: mods-unpacked\gareth-chest_variance_mod\mods-unpacked\gareth-chest_variance_mod\extensions\scripts\Chest.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-chest_variance_mod\mods-unpacked\gareth-chest_variance_mod\extensions\scripts\Chest.hooks.gd : line 8 ---
+     6: 	var chest = chain.reference_object
+     7: 	if not is_instance_valid(chest):
+>>   8: 		chain.execute_next([])
+     9: 		return
+    10: 
+
+--- mods-unpacked\gareth-chest_variance_mod\mods-unpacked\gareth-chest_variance_mod\extensions\scripts\Chest.hooks.gd : line 34 ---
+    32: 	chest.loot_level = effective_level
+    33: 
+>>  34: 	chain.execute_next([])
+    35: 
+    36: 	# Scale passive upgrade multipliers to match effective tier
+
+--- mods-unpacked\gareth-chest_variance_mod\mods-unpacked\gareth-chest_variance_mod\extensions\scripts\Chest.hooks.gd : line 105 ---
+   103: 	if not is_instance_valid(chest) or not ("loot" in chest) or chest.loot == null:
+   104: 		return
+>> 105: 	chain.execute_next([])
+   106: 
+   107: 
+
+*** Hook file: mods-unpacked\gareth-collector_priority_mod\mods-unpacked\gareth-collector_priority_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-collector_priority_mod\mods-unpacked\gareth-collector_priority_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var settings = chain.reference_object
+     6: 	if not is_instance_valid(settings) or not ("tab_container" in settings):
+
+*** Hook file: mods-unpacked\gareth-collector_priority_mod\mods-unpacked\gareth-collector_priority_mod\extensions\scripts\loot_drops.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-collector_priority_mod\mods-unpacked\gareth-collector_priority_mod\extensions\scripts\loot_drops.hooks.gd : line 6 ---
+     4: 	var ld = chain.reference_object
+     5: 	if not is_instance_valid(ld) or not is_instance_valid(collector):
+>>   6: 		chain.execute_next([collector])
+     7: 		return
+     8: 
+
+--- mods-unpacked\gareth-collector_priority_mod\mods-unpacked\gareth-collector_priority_mod\extensions\scripts\loot_drops.hooks.gd : line 15 ---
+    13: 
+    14: 	if priority_mode == 0:
+>>  15: 		chain.execute_next([collector])
+    16: 		return
+    17: 
+
+--- mods-unpacked\gareth-collector_priority_mod\mods-unpacked\gareth-collector_priority_mod\extensions\scripts\loot_drops.hooks.gd : line 20 ---
+    18: 	var loots = ld.loot_drops.get_children()
+    19: 	if loots.is_empty():
+>>  20: 		chain.execute_next([collector])
+    21: 		return
+    22: 
+
+--- mods-unpacked\gareth-collector_priority_mod\mods-unpacked\gareth-collector_priority_mod\extensions\scripts\loot_drops.hooks.gd : line 37 ---
+    35: 		return
+    36: 
+>>  37: 	chain.execute_next([collector])
+    38: 
+    39: 
+
+*** Hook file: mods-unpacked\gareth-deep_layer_weapons_mod\mods-unpacked\gareth-deep_layer_weapons_mod\extensions\scripts\Chest.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-deep_layer_weapons_mod\mods-unpacked\gareth-deep_layer_weapons_mod\extensions\scripts\Chest.hooks.gd : line 3 ---
+     1: extends Object
+     2: func roll_loot(chain: ModLoaderHookChain) -> void:
+>>   3: 	chain.execute_next([])
+     4: 	var chest = chain.reference_object
+     5: 	if is_instance_valid(chest) and Gvars and Gvars.get("level") >= 50:
+
+*** Hook file: mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd : line 13 ---
+    11: 			ls.LEVEL_ORDER.append(105)
+    12: 
+>>  13: 	chain.execute_next([])
+    14: 
+    15: 
+
+*** Hook file: mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 11 ---
+     9: 		var diag = int((pos.x + pos.y) * 0.707)
+    10: 		return clampi(diag / 25, 1, 15)
+>>  11: 	return chain.execute_next([pos])
+    12: 
+    13: 
+
+*** Hook file: mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scripts\Game.hooks.gd (Contains 'await': True) ***
+
+--- mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scripts\Game.hooks.gd : line 9 ---
+     7: 			game.target_stage = load("res://scenes/Stages/MineRegion.tscn")
+     8: 	
+>>   9: 	await chain.execute_next([target, pos])
+    10: 
+    11: 
+
+*** Hook file: mods-unpacked\gareth-drone_workforce_mod\mods-unpacked\gareth-drone_workforce_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd (Contains 'await': True) ***
+
+--- mods-unpacked\gareth-drone_workforce_mod\mods-unpacked\gareth-drone_workforce_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	await chain.execute_next([])
+     5: 	var miner = chain.reference_object
+     6: 	if not is_instance_valid(miner): return
+
+*** Hook file: mods-unpacked\gareth-drone_workforce_mod\mods-unpacked\gareth-drone_workforce_mod\extensions\scripts\LootCollectorUFO.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-drone_workforce_mod\mods-unpacked\gareth-drone_workforce_mod\extensions\scripts\LootCollectorUFO.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var ufo = chain.reference_object
+     6: 	if not is_instance_valid(ufo): return
+
+*** Hook file: mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\resources\professions\scripts\profession.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\resources\professions\scripts\profession.hooks.gd : line 4 ---
+     2: 
+     3: func _profession_effect(chain: ModLoaderHookChain, data: Dictionary) -> Dictionary:
+>>   4: 	var res: Dictionary = chain.execute_next([data])
+     5: 	if res.has("unlocked_passives"):
+     6: 		for stat in ["drill_speed", "axe_speed", "gun_rate"]:
+
+*** Hook file: mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\equipment\axe.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\equipment\axe.hooks.gd : line 11 ---
+     9: 			if "rotation_speed" in axe and axe.on:
+    10: 				axe.rotation_speed = min(axe.rotation_speed * spd_mult, 13.0 * spd_mult)
+>>  11: 	chain.execute_next([delta])
+    12: 
+
+*** Hook file: mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\equipment\battleaxe.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\equipment\battleaxe.hooks.gd : line 11 ---
+     9: 			if "rotation_speed" in baxe and baxe.on:
+    10: 				baxe.rotation_speed = min(baxe.rotation_speed * spd_mult, 7.0 * spd_mult)
+>>  11: 	chain.execute_next([delta])
+    12: 
+
+*** Hook file: mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd : line 5 ---
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+     4: 	# Bypassed direct constant mutation to prevent Godot 4 read-only crash
+>>   5: 	chain.execute_next([])
+     6: 
+
+*** Hook file: mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\Machinery\drill_bit_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\Machinery\drill_bit_2.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var drill = chain.reference_object
+     6: 	if drill:
+
+--- mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\Machinery\drill_bit_2.hooks.gd : line 13 ---
+    11: 	if drill:
+    12: 		_apply_drill_speed(drill)
+>>  13: 	chain.execute_next([delta])
+    14: 
+    15: func mine_ores(chain: ModLoaderHookChain) -> void:
+
+--- mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scenes\Machinery\drill_bit_2.hooks.gd : line 18 ---
+    16: 	var drill = chain.reference_object
+    17: 	if not drill or not drill.tilemap or not drill.drill:
+>>  18: 		chain.execute_next([])
+    19: 		return
+    20: 
+
+*** Hook file: mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-dual_multipliers_mod\mods-unpacked\gareth-dual_multipliers_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd : line 10 ---
+     8: 
+     9: 	var scaled_cooldown: float = max(0.02, cooldown_time / rate_mult)
+>>  10: 	chain.execute_next([
+    11: 		scaled_cooldown, gun_shot_audio_stream, gun_recoil, bullet_count,
+    12: 		bullet_spread, bullet_speed, bullet_damage, bullet_max_distance,
+
+*** Hook file: mods-unpacked\gareth-elemental_transmutation_mod\mods-unpacked\gareth-elemental_transmutation_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-elemental_transmutation_mod\mods-unpacked\gareth-elemental_transmutation_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 11 ---
+     9: 	var had_burn: bool = chunk.burn_tiles.has(idx)
+    10: 
+>>  11: 	chain.execute_next([idx, tile_properties])
+    12: 
+    13: 	if not had_poison and not had_burn:
+
+*** Hook file: mods-unpacked\gareth-employee_passives_mod\mods-unpacked\gareth-employee_passives_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-employee_passives_mod\mods-unpacked\gareth-employee_passives_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd : line 30 ---
+    28: 			_vacuum_nearby_loot(miner, 52.0 * (1.0 + range_stat), 260.0 * (1.0 + speed_stat), delta)
+    29: 
+>>  30: 	chain.execute_next([delta])
+    31: 
+    32: func _vacuum_nearby_loot(miner: Node2D, radius: float, pull_speed: float, delta: float) -> void:
+
+*** Hook file: mods-unpacked\gareth-employee_passives_mod\mods-unpacked\gareth-employee_passives_mod\extensions\scripts\LootCollectorUFO.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-employee_passives_mod\mods-unpacked\gareth-employee_passives_mod\extensions\scripts\LootCollectorUFO.hooks.gd : line 4 ---
+     2: 
+     3: func _physics_process(chain: ModLoaderHookChain, delta: float) -> void:
+>>   4: 	chain.execute_next([delta])
+     5: 	var ufo = chain.reference_object
+     6: 	if not is_instance_valid(ufo):
+
+*** Hook file: mods-unpacked\gareth-employee_passives_mod\mods-unpacked\gareth-employee_passives_mod\extensions\scripts\loot_drops.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-employee_passives_mod\mods-unpacked\gareth-employee_passives_mod\extensions\scripts\loot_drops.hooks.gd : line 9 ---
+     7: 		if range_stat > 0.0 and ("collector_sample_live_limit" in ld):
+     8: 			ld.collector_sample_live_limit = int(round(25.0 * (1.0 + range_stat)))
+>>   9: 	chain.execute_next([collector])
+    10: 
+    11: func _get_passive_stat(stat_name: String) -> float:
+
+*** Hook file: mods-unpacked\gareth-excavation_frenzy_mod\mods-unpacked\gareth-excavation_frenzy_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-excavation_frenzy_mod\mods-unpacked\gareth-excavation_frenzy_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd : line 30 ---
+    28: 		combo_count = 0
+    29: 
+>>  30: 	chain.execute_next()
+    31: 
+
+*** Hook file: mods-unpacked\gareth-hardware_booster_mod\mods-unpacked\gareth-hardware_booster_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-hardware_booster_mod\mods-unpacked\gareth-hardware_booster_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 7 ---
+     5: 	# Always let vanilla generate chunk 0 (surface grass, cabin, stockpile & drop-off pit)
+     6: 	if not chunk or not ("chunk_pos" in chunk) or chunk.chunk_pos.y <= 0:
+>>   7: 		chain.execute_next([noise])
+     8: 		return
+     9: 
+
+--- mods-unpacked\gareth-hardware_booster_mod\mods-unpacked\gareth-hardware_booster_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 11 ---
+     9: 
+    10: 	# Only apply acceleration to deep subterranean chunks (Y > 0)
+>>  11: 	chain.execute_next([noise])
+    12: 
+    13: 
+
+*** Hook file: mods-unpacked\gareth-hardware_booster_mod\mods-unpacked\gareth-hardware_booster_mod\extensions\scenes\tilemaps\tile_map_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-hardware_booster_mod\mods-unpacked\gareth-hardware_booster_mod\extensions\scenes\tilemaps\tile_map_manager.hooks.gd : line 12 ---
+    10: 		return
+    11: 
+>>  12: 	chain.execute_next([global_posi, float(damage)])
+    13: 
+    14: 
+
+*** Hook file: mods-unpacked\gareth-hardware_booster_mod\mods-unpacked\gareth-hardware_booster_mod\extensions\scripts\LootCollectorUFO.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-hardware_booster_mod\mods-unpacked\gareth-hardware_booster_mod\extensions\scripts\LootCollectorUFO.hooks.gd : line 6 ---
+     4: 	var ufo = chain.reference_object
+     5: 	if not is_instance_valid(ufo) or not ("inventory" in ufo) or not ("maxInventoryCount" in ufo):
+>>   6: 		chain.execute_next([])
+     7: 		return
+     8: 
+
+*** Hook file: mods-unpacked\gareth-henry_the_hoover_mod\mods-unpacked\gareth-henry_the_hoover_mod\extensions\scenes\equipment\vacuum_cleaner.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-henry_the_hoover_mod\mods-unpacked\gareth-henry_the_hoover_mod\extensions\scenes\equipment\vacuum_cleaner.hooks.gd : line 34 ---
+    32: 				vac.set_meta("gobble_cooldown", 1.0)
+    33: 
+>>  34: 	chain.execute_next([delta])
+    35: 
+    36: 
+
+*** Hook file: mods-unpacked\gareth-leaderboard_mod\mods-unpacked\gareth-leaderboard_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-leaderboard_mod\mods-unpacked\gareth-leaderboard_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var settings = chain.reference_object
+     6: 	if not settings or not ("tab_container" in settings) or not settings.tab_container:
+
+*** Hook file: mods-unpacked\gareth-leaderboard_mod\mods-unpacked\gareth-leaderboard_mod\extensions\scripts\MainMenu.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-leaderboard_mod\mods-unpacked\gareth-leaderboard_mod\extensions\scripts\MainMenu.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var menu = chain.reference_object
+     6: 	if not menu:
+
+*** Hook file: mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd : line 9 ---
+     7: 			ls.LEVEL_ORDER.append(103)
+     8: 	
+>>   9: 	chain.execute_next([])
+    10: 	
+    11: 	if is_instance_valid(ls):
+
+*** Hook file: mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 9 ---
+     7: 			return -2
+     8: 		return 1
+>>   9: 	return chain.execute_next([pos])
+    10: 
+    11: func generate_chunk(chain: ModLoaderHookChain, noise: Noise) -> void:
+
+--- mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 12 ---
+    10: 
+    11: func generate_chunk(chain: ModLoaderHookChain, noise: Noise) -> void:
+>>  12: 	chain.execute_next([noise])
+    13: 	var helper_script = load("res://mods-unpacked/gareth-living_canvas_mod/helpers/LivingCanvasHelper.gd")
+    14: 	if helper_script and helper_script.is_canvas_level():
+
+--- mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 28 ---
+    26: 			if global_pos.y > 12:
+    27: 				damage *= 5.0
+>>  28: 	chain.execute_next([idx, damage])
+    29: 
+    30: 
+
+*** Hook file: mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scripts\Game.hooks.gd (Contains 'await': True) ***
+
+--- mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scripts\Game.hooks.gd : line 11 ---
+     9: 			game.target_stage = mine_scene
+    10: 
+>>  11: 	await chain.execute_next([target, targetPosition])
+    12: 
+    13: 
+
+*** Hook file: mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd : line 12 ---
+    10: 			if not ls.LEVEL_ORDER.has(helper.EXPEDITION_LEVEL_ID):
+    11: 				ls.LEVEL_ORDER.append(helper.EXPEDITION_LEVEL_ID)
+>>  12: 	chain.execute_next([])
+    13: 
+    14: 
+
+*** Hook file: mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\Stages\management_screen.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 4 ---
+     2: 
+     3: func load_equipment_shop(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	if Gvars.level == 101:
+     6: 		var ms = chain.reference_object
+
+*** Hook file: mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 9 ---
+     7: 			var helper = helper_script.new()
+     8: 			return helper.calculate_tier(pos)
+>>   9: 	return chain.execute_next([pos])
+    10: 
+    11: func generate_chunk(chain: ModLoaderHookChain, noise: Noise) -> void:
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 12 ---
+    10: 
+    11: func generate_chunk(chain: ModLoaderHookChain, noise: Noise) -> void:
+>>  12: 	chain.execute_next([noise])
+    13: 	if Gvars.level == 101:
+    14: 		var chunk = chain.reference_object
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 29 ---
+    27: 				var helper = helper_script.new()
+    28: 				helper.handle_tile_destroyed(chunk, idx, tile_properties)
+>>  29: 	chain.execute_next([idx, tile_properties])
+    30: 
+    31: func generate_chests(chain: ModLoaderHookChain, current_block_chest_locations: Array[Vector2i]) -> Array[Vector2i]:
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 32 ---
+    30: 
+    31: func generate_chests(chain: ModLoaderHookChain, current_block_chest_locations: Array[Vector2i]) -> Array[Vector2i]:
+>>  32: 	var locs: Array[Vector2i] = chain.execute_next([current_block_chest_locations])
+    33: 	if Gvars.level == 101:
+    34: 		var chunk = chain.reference_object
+
+*** Hook file: mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scripts\Chest.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scripts\Chest.hooks.gd : line 4 ---
+     2: 
+     3: func roll_loot(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	if Gvars.level == 101:
+     6: 		var chest = chain.reference_object
+
+*** Hook file: mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scripts\Game.hooks.gd (Contains 'await': True) ***
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scripts\Game.hooks.gd : line 14 ---
+    12: 			game.target_stage = game.MINE_REGION
+    13: 
+>>  14: 	await chain.execute_next([target, targetPosition])
+    15: 
+    16: 	if game:
+
+*** Hook file: mods-unpacked\gareth-martial_legends_mod\mods-unpacked\gareth-martial_legends_mod\extensions\resources\professions\scripts\martial_artist.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-martial_legends_mod\mods-unpacked\gareth-martial_legends_mod\extensions\resources\professions\scripts\martial_artist.hooks.gd : line 4 ---
+     2: 
+     3: func _profession_effect(chain: ModLoaderHookChain, _data: Dictionary) -> Dictionary:
+>>   4: 	var res: Dictionary = chain.execute_next([_data])
+     5: 	if res.has("unlocked_passives"):
+     6: 		if not "punch_damage" in res["unlocked_passives"]:
+
+*** Hook file: mods-unpacked\gareth-martial_legends_mod\mods-unpacked\gareth-martial_legends_mod\extensions\scenes\equipment\boxing_gloves.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-martial_legends_mod\mods-unpacked\gareth-martial_legends_mod\extensions\scenes\equipment\boxing_gloves.hooks.gd : line 6 ---
+     4: 
+     5: func attack_tile(chain: ModLoaderHookChain, count: float) -> void:
+>>   6: 	chain.execute_next([count])
+     7: 	var bg = chain.reference_object
+     8: 	if not bg or not bg.tilemap:
+
+*** Hook file: mods-unpacked\gareth-martial_legends_mod\mods-unpacked\gareth-martial_legends_mod\extensions\scenes\equipment\kick.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-martial_legends_mod\mods-unpacked\gareth-martial_legends_mod\extensions\scenes\equipment\kick.hooks.gd : line 17 ---
+    15: 					if "boxing_gloves_instance" in player and player.boxing_gloves_instance:
+    16: 						player.boxing_gloves_instance.attacks_per_second = 15.0
+>>  17: 	chain.execute_next([delta])
+    18: 
+    19: func damage_tiles(chain: ModLoaderHookChain, damage_idxes: Array[int]) -> void:
+
+--- mods-unpacked\gareth-martial_legends_mod\mods-unpacked\gareth-martial_legends_mod\extensions\scenes\equipment\kick.hooks.gd : line 20 ---
+    18: 
+    19: func damage_tiles(chain: ModLoaderHookChain, damage_idxes: Array[int]) -> void:
+>>  20: 	chain.execute_next([damage_idxes])
+    21: 	var kick = chain.reference_object
+    22: 	if not kick or not kick.tilemap:
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\resources\BuyEffects\Scripts\AddToInventory.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\resources\BuyEffects\Scripts\AddToInventory.hooks.gd : line 15 ---
+    13: func buy_effect(chain: ModLoaderHookChain, shop_item: Item, count: int) -> void:
+    14: 	if not shop_item:
+>>  15: 		chain.execute_next([shop_item, count])
+    16: 		return
+    17: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\resources\BuyEffects\Scripts\AddToInventory.hooks.gd : line 32 ---
+    30: 
+    31: 	# Pass exact vanilla signature: [Item, int]
+>>  32: 	chain.execute_next([shop_item, count])
+    33: 
+    34: 
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\resources\Inventories\Scripts\Inventory.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\resources\Inventories\Scripts\Inventory.hooks.gd : line 6 ---
+     4: 	var inv = chain.reference_object
+     5: 	if not is_instance_valid(inv):
+>>   6: 		chain.execute_next([])
+     7: 		return
+     8: 
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd : line 21 ---
+    19: 	var screen = chain.reference_object
+    20: 	if not is_instance_valid(screen) or not ("choose_between" in screen):
+>>  21: 		chain.execute_next([])
+    22: 		return
+    23: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd : line 70 ---
+    68: 	var screen = chain.reference_object
+    69: 	if not is_instance_valid(screen) or not screen.live or not ("choose_between" in screen):
+>>  70: 		chain.execute_next([])
+    71: 		return
+    72: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd : line 74 ---
+    72: 
+    73: 	if button_idx >= screen.choose_between.size():
+>>  74: 		chain.execute_next([])
+    75: 		return
+    76: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd : line 79 ---
+    77: 	var stat_name: String = str(screen.choose_between[button_idx])
+    78: 	if screen.ALL_PASSIVES.has(stat_name):
+>>  79: 		chain.execute_next([])
+    80: 		return
+    81: 
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\equipment_shop.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\equipment_shop.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var shop = chain.reference_object
+     6: 	if not is_instance_valid(shop):
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\passive_bonuses.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\passive_bonuses.hooks.gd : line 13 ---
+    11: 
+    12: func refresh(chain: ModLoaderHookChain) -> void:
+>>  13: 	chain.execute_next([])
+    14: 	var panel = chain.reference_object
+    15: 	if not is_instance_valid(panel) or not Gvars or not Gvars.passives:
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\shop_item_card.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\shop_item_card.hooks.gd : line 4 ---
+     2: 
+     3: func refreshDetails(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var card = chain.reference_object
+     6: 	if not is_instance_valid(card) or not ("item" in card) or not card.item:
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\shop_item_card.hooks.gd : line 20 ---
+    18: 	var card = chain.reference_object
+    19: 	if not is_instance_valid(card) or not ("item" in card) or not card.item:
+>>  20: 		chain.execute_next([])
+    21: 		return
+    22: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\shop_item_card.hooks.gd : line 36 ---
+    34: 
+    35: 	# For regular items, let vanilla buy_effect perform the single deduction
+>>  36: 	chain.execute_next([])
+    37: 
+    38: 
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Menus\profession_select.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Menus\profession_select.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var ps = chain.reference_object
+     6: 	if not ps or not ("professions" in ps) or not ps.professions:
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var settings = chain.reference_object
+     6: 	if not settings or not ("tab_container" in settings) or not settings.tab_container:
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Stages\management_screen.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 21 ---
+    19: 		_sort_equipment_catalog()
+    20: 
+>>  21: 	chain.execute_next([])
+    22: 
+    23: 	if is_instance_valid(screen):
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 31 ---
+    29: 		_ensure_bonus_filter_bar(screen)
+    30: 
+>>  31: 	chain.execute_next([])
+    32: 
+    33: 	if is_instance_valid(screen):
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd : line 23 ---
+    21: 	var cam = chain.reference_object
+    22: 	if not is_instance_valid(cam) or not (cam is Camera2D):
+>>  23: 		chain.execute_next([event])
+    24: 		return
+    25: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd : line 28 ---
+    26: 	var c2d: Camera2D = cam as Camera2D
+    27: 	if _is_typing_in_ui(c2d):
+>>  28: 		chain.execute_next([event])
+    29: 		return
+    30: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd : line 57 ---
+    55: 			return
+    56: 
+>>  57: 	chain.execute_next([event])
+    58: 
+    59: func _apply_safe_zoom(cam: Camera2D, amount: float) -> void:
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd : line 148 ---
+   146: 	var cam = chain.reference_object
+   147: 	if not is_instance_valid(cam) or not (cam is Camera2D):
+>> 148: 		chain.execute_next([delta])
+   149: 		return
+   150: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd : line 170 ---
+   168: 			Gvars.settings.camera_smoothing = 7.0
+   169: 
+>> 170: 	chain.execute_next([delta])
+   171: 
+   172: 	# Disable any stray Camera2D spawned inside equipment scenes (e.g. flamethrower.tscn, pet_dog.tscn)
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Gvars.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Gvars.hooks.gd : line 11 ---
+     9: 				clean_res.append(r)
+    10: 		gvars.resources_to_save = clean_res
+>>  11: 	chain.execute_next([])
+    12: 
+    13: func save_Gvars(chain: ModLoaderHookChain) -> Dictionary:
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Gvars.hooks.gd : line 14 ---
+    12: 
+    13: func save_Gvars(chain: ModLoaderHookChain) -> Dictionary:
+>>  14: 	var result: Dictionary = chain.execute_next([])
+    15: 	if not result.has("Gvars"):
+    16: 		result["Gvars"] = {}
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Gvars.hooks.gd : line 28 ---
+    26: 
+    27: func load_Gvars(chain: ModLoaderHookChain, save: Dictionary) -> void:
+>>  28: 	chain.execute_next([save])
+    29: 	var g = chain.reference_object
+    30: 	if not g or not save.has("Gvars") or not save["Gvars"].has("profession"):
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\MainMenu.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\MainMenu.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var menu = chain.reference_object
+     6: 	if not is_instance_valid(menu):
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\MainMenu.hooks.gd : line 130 ---
+   128: 	var menu = chain.reference_object
+   129: 	if not menu:
+>> 130: 		chain.execute_next([mode, prof, hard_modifier])
+   131: 		return
+   132: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\MainMenu.hooks.gd : line 147 ---
+   145: 
+   146: 		view.confirmed.connect(func():
+>> 147: 			chain.execute_next([mode, prof, hard_modifier])
+   148: 		)
+   149: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\MainMenu.hooks.gd : line 157 ---
+   155: 		menu.add_child(view)
+   156: 	else:
+>> 157: 		chain.execute_next([mode, prof, hard_modifier])
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\PauseMenu.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\PauseMenu.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var pause_menu = chain.reference_object
+     6: 	if not pause_menu:
+
+*** Hook file: mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Stockpile.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Stockpile.hooks.gd : line 8 ---
+     6: 	if not is_instance_valid(sp) or not ("player" in sp) or not is_instance_valid(sp.player) or not ("inventory" in sp.player) or not sp.player.inventory:
+     7: 		return
+>>   8: 	chain.execute_next([])
+     9: 
+    10: 
+
+*** Hook file: mods-unpacked\gareth-mod_settings_mod\mods-unpacked\gareth-mod_settings_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-mod_settings_mod\mods-unpacked\gareth-mod_settings_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd : line 6 ---
+     4: 
+     5: func _ready(chain: ModLoaderHookChain) -> void:
+>>   6: 	chain.execute_next([])
+     7: 	var settings := chain.reference_object as SettingsMenu
+     8: 	if not settings or not settings.tab_container:
+
+*** Hook file: mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 20 ---
+    18: 	if custom_levels.has(employee_enum):
+    19: 		return custom_levels[employee_enum]
+>>  20: 	return chain.execute_next([employee_enum])
+    21: 
+    22: func purchase_employee_level(chain: ModLoaderHookChain, employee_level: EmployeeLevel, count: float) -> float:
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 28 ---
+    26: 		if employee_level.level_name in mgr.locked_employees:
+    27: 			return 0.0
+>>  28: 	return chain.execute_next([employee_level, count])
+    29: 
+    30: func _cascade_locks(mgr) -> void:
+
+*** Hook file: mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 13 ---
+    11: 	var tooltip := chain.reference_object as EmployeeShopTooltip
+    12: 	if not tooltip:
+>>  13: 		chain.execute_next([])
+    14: 		return
+    15: 
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 20 ---
+    18: 
+    19: 	if not tooltip.employee_level:
+>>  20: 		chain.execute_next([])
+    21: 		return
+    22: 
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 32 ---
+    30: 		tooltip.text_label.text = info
+    31: 		return
+>>  32: 	chain.execute_next([])
+    33: 	_apply_click_through(tooltip)
+    34: 
+
+*** Hook file: mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 7 ---
+     5: 
+     6: func _ready(chain: ModLoaderHookChain) -> void:
+>>   7: 	chain.execute_next([])
+     8: 	var chart := chain.reference_object as OrganisationChart2
+     9: 	if not chart:
+
+*** Hook file: mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 20 ---
+    18: 	if custom_levels.has(employee_enum):
+    19: 		return custom_levels[employee_enum]
+>>  20: 	return chain.execute_next([employee_enum])
+    21: 
+    22: func purchase_employee_level(chain: ModLoaderHookChain, employee_level: EmployeeLevel, count: float) -> float:
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 28 ---
+    26: 		if employee_level.level_name in mgr.locked_employees:
+    27: 			return 0.0
+>>  28: 	return chain.execute_next([employee_level, count])
+    29: 
+    30: func _cascade_locks(mgr) -> void:
+
+*** Hook file: mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_level_icon_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_level_icon_2.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var icon := chain.reference_object as EmployeeLevelIcon2
+     6: 	if not icon:
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_level_icon_2.hooks.gd : line 16 ---
+    14: 	var icon := chain.reference_object as EmployeeLevelIcon2
+    15: 	if not icon or not tooltip_ins:
+>>  16: 		chain.execute_next([tooltip_ins])
+    17: 		return
+    18: 
+
+*** Hook file: mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 13 ---
+    11: 	var tooltip := chain.reference_object as EmployeeShopTooltip
+    12: 	if not tooltip:
+>>  13: 		chain.execute_next([])
+    14: 		return
+    15: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 20 ---
+    18: 
+    19: 	if not tooltip.employee_level:
+>>  20: 		chain.execute_next([])
+    21: 		return
+    22: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 33 ---
+    31: 		tooltip.text_label.text = info
+    32: 		return
+>>  33: 	chain.execute_next([])
+    34: 	_apply_click_through(tooltip)
+    35: 
+
+*** Hook file: mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 7 ---
+     5: 
+     6: func _ready(chain: ModLoaderHookChain) -> void:
+>>   7: 	chain.execute_next([])
+     8: 	var chart := chain.reference_object as OrganisationChart2
+     9: 	if not chart:
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 122 ---
+   120: 	var chart := chain.reference_object as OrganisationChart2
+   121: 	if not chart:
+>> 122: 		chain.execute_next([])
+   123: 		return
+   124: 	_cascade_and_update_visibility(chart)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 125 ---
+   123: 		return
+   124: 	_cascade_and_update_visibility(chart)
+>> 125: 	chain.execute_next([])
+   126: 	_cascade_and_update_visibility(chart)
+   127: 	chart.queue_redraw()
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 158 ---
+   156: 	var chart := chain.reference_object as OrganisationChart2
+   157: 	if not chart:
+>> 158: 		chain.execute_next([])
+   159: 		return
+   160: 
+
+*** Hook file: mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next()
+     5: 	var window = chain.reference_object
+     6: 	var helper = load("res://mods-unpacked/gareth-more_inventory_slots_mod/helpers/InventoryScrollHelper.gd")
+
+--- mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd : line 11 ---
+     9: 
+    10: func load_inventory(chain: ModLoaderHookChain) -> void:
+>>  11: 	chain.execute_next()
+    12: 	var window = chain.reference_object
+    13: 	var helper = load("res://mods-unpacked/gareth-more_inventory_slots_mod/helpers/InventoryScrollHelper.gd")
+
+*** Hook file: mods-unpacked\gareth-more_layer_shifts_mod\mods-unpacked\gareth-more_layer_shifts_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_layer_shifts_mod\mods-unpacked\gareth-more_layer_shifts_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 9 ---
+     7: 	var chunk = chain.reference_object
+     8: 	if not chunk or not ("upgrade_table" in chunk):
+>>   9: 		return chain.execute_next([lvl, rank])
+    10: 
+    11: 	var table: Array = chunk.upgrade_table
+
+*** Hook file: mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\resources\Quests\quest_rewards\reward_vacuum.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\resources\Quests\quest_rewards\reward_vacuum.hooks.gd : line 4 ---
+     2: 
+     3: func reward(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var rw = chain.reference_object
+     6: 	if not rw or not Gvars.quest_manager:
+
+*** Hook file: mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd : line 7 ---
+     5: 
+     6: func _ready(chain: ModLoaderHookChain) -> void:
+>>   7: 	chain.execute_next([])
+     8: 	var qsm := chain.reference_object as QuestSceneManager
+     9: 	if not qsm:
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd : line 17 ---
+    15: 	if qsm:
+    16: 		_setup_extended_mermaid_quests(qsm)
+>>  17: 	chain.execute_next([])
+    18: 
+    19: func _setup_extended_mermaid_quests(qsm: QuestSceneManager) -> void:
+
+*** Hook file: mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scripts\equipment_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scripts\equipment_manager.hooks.gd : line 4 ---
+     2: 
+     3: func generate_vacuum_cleaner(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var mgr = chain.reference_object
+     6: 	if not mgr or not mgr.bem:
+
+*** Hook file: mods-unpacked\gareth-multisave_mod\mods-unpacked\gareth-multisave_mod\extensions\scripts\Gvars.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-multisave_mod\mods-unpacked\gareth-multisave_mod\extensions\scripts\Gvars.hooks.gd : line 4 ---
+     2: 
+     3: func save_game(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var ssm = Gvars.get_node_or_null("/root/SaveSlotManager")
+     6: 	if ssm:
+
+--- mods-unpacked\gareth-multisave_mod\mods-unpacked\gareth-multisave_mod\extensions\scripts\Gvars.hooks.gd : line 13 ---
+    11: 	if ssm:
+    12: 		ssm.prepare_vanilla_from_active_slot()
+>>  13: 	chain.execute_next([])
+    14: 
+
+*** Hook file: mods-unpacked\gareth-multisave_mod\mods-unpacked\gareth-multisave_mod\extensions\scripts\MainMenu.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-multisave_mod\mods-unpacked\gareth-multisave_mod\extensions\scripts\MainMenu.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var menu = chain.reference_object
+     6: 	if not menu:
+
+*** Hook file: mods-unpacked\gareth-plasma_raygun_mod\mods-unpacked\gareth-plasma_raygun_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-plasma_raygun_mod\mods-unpacked\gareth-plasma_raygun_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd : line 32 ---
+    30: func _physics_process(chain: ModLoaderHookChain, delta: float) -> void:
+    31: 	if not _check_mod_status():
+>>  32: 		chain.execute_next([delta])
+    33: 		return
+    34: 
+
+--- mods-unpacked\gareth-plasma_raygun_mod\mods-unpacked\gareth-plasma_raygun_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd : line 35 ---
+    33: 		return
+    34: 
+>>  35: 	chain.execute_next([delta])
+    36: 
+    37: 
+
+*** Hook file: mods-unpacked\gareth-prospectors_beacon_mod\mods-unpacked\gareth-prospectors_beacon_mod\extensions\scenes\tilemaps\tile_map_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-prospectors_beacon_mod\mods-unpacked\gareth-prospectors_beacon_mod\extensions\scenes\tilemaps\tile_map_manager.hooks.gd : line 8 ---
+     6: 
+     7: func apply_tile_effects(chain: ModLoaderHookChain) -> void:
+>>   8: 	chain.execute_next()
+     9: 
+    10: 	var now: float = Time.get_ticks_msec() / 1000.0
+
+*** Hook file: mods-unpacked\gareth-prospectors_beacon_mod\mods-unpacked\gareth-prospectors_beacon_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-prospectors_beacon_mod\mods-unpacked\gareth-prospectors_beacon_mod\extensions\scripts\StateMachine\Player2\player_2.hooks.gd : line 8 ---
+     6: 
+     7: func _physics_process(chain: ModLoaderHookChain, delta: float) -> void:
+>>   8: 	chain.execute_next([delta])
+     9: 
+    10: 	var player := chain.reference_object as Player
+
+*** Hook file: mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd : line 4 ---
+     2: 
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var qm = chain.reference_object
+     6: 	if not is_instance_valid(qm): return
+
+*** Hook file: mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scenes\Stages\management_screen.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 4 ---
+     2: 
+     3: func load_bonus_shop(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var mgmt = chain.reference_object
+     6: 	if not is_instance_valid(mgmt) or not Gvars: return
+
+*** Hook file: mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scripts\Stockpile.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scripts\Stockpile.hooks.gd : line 20 ---
+    18: 						sp.interactable = true
+    19: 						
+>>  20: 	chain.execute_next([delta])
+    21: 
+    22: 
+
+*** Hook file: mods-unpacked\gareth-scrap_and_delivery_mod\mods-unpacked\gareth-scrap_and_delivery_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-scrap_and_delivery_mod\mods-unpacked\gareth-scrap_and_delivery_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd : line 4 ---
+     2: 
+     3: func load_inventory(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var grid = chain.reference_object
+     6: 	if is_instance_valid(grid):
+
+*** Hook file: mods-unpacked\gareth-seismic_hazards_mod\mods-unpacked\gareth-seismic_hazards_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-seismic_hazards_mod\mods-unpacked\gareth-seismic_hazards_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 6 ---
+     4: 	var reg = load("res://mods-unpacked/gareth-mod_manager_mod/scripts/mod_registry.gd")
+     5: 	if reg and not reg.is_mod_active_for_run("seismic_hazards"):
+>>   6: 		chain.execute_next([idx, tile_properties])
+     7: 		return
+     8: 
+
+--- mods-unpacked\gareth-seismic_hazards_mod\mods-unpacked\gareth-seismic_hazards_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 9 ---
+     7: 		return
+     8: 
+>>   9: 	chain.execute_next([idx, tile_properties])
+    10: 
+
+*** Hook file: mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\resources\EquipEffects\Scripts\tank.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\resources\EquipEffects\Scripts\tank.hooks.gd : line 11 ---
+     9: 	if is_instance_valid(player) and ("ready_to_shoot" in player):
+    10: 		player.ready_to_shoot = true
+>>  11: 	chain.execute_next([player, item])
+    12: 	var state = load(STATE_SCRIPT)
+    13: 	var item_id = item.itemID if (item and "itemID" in item) else ""
+
+--- mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\resources\EquipEffects\Scripts\tank.hooks.gd : line 25 ---
+    23: 	if player and "equipped_item_sprite" in player and player.equipped_item_sprite:
+    24: 		player.equipped_item_sprite.modulate = Color.WHITE
+>>  25: 	chain.execute_next([player])
+    26: 
+    27: func physics_process(chain: ModLoaderHookChain, player, delta: float) -> void:
+
+--- mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\resources\EquipEffects\Scripts\tank.hooks.gd : line 30 ---
+    28: 	var tank_eq = chain.reference_object
+    29: 	if not is_instance_valid(tank_eq) or not is_instance_valid(player):
+>>  30: 		chain.execute_next([player, delta])
+    31: 		return
+    32: 
+
+*** Hook file: mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\resources\professions\scripts\tanker.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\resources\professions\scripts\tanker.hooks.gd : line 4 ---
+     2: 
+     3: func _profession_effect(chain: ModLoaderHookChain, data: Dictionary) -> Dictionary:
+>>   4: 	var res: Dictionary = chain.execute_next([data])
+     5: 	if res.has("unlocked_passives"):
+     6: 		if not "fire_damage" in res["unlocked_passives"]:
+
+*** Hook file: mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\scenes\equipment\tank_bullet.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\scenes\equipment\tank_bullet.hooks.gd : line 6 ---
+     4: 
+     5: func _ready(chain: ModLoaderHookChain) -> void:
+>>   6: 	chain.execute_next([])
+     7: 	var bullet = chain.reference_object
+     8: 	if not bullet:
+
+--- mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\scenes\equipment\tank_bullet.hooks.gd : line 34 ---
+    32: 	var bullet = chain.reference_object
+    33: 	if not bullet or not bullet.tilemap or bullet.hit:
+>>  34: 		chain.execute_next([])
+    35: 		return
+    36: 
+
+--- mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\scenes\equipment\tank_bullet.hooks.gd : line 39 ---
+    37: 	var tank_id = bullet.get_meta("tank_id", "")
+    38: 	if tank_id == "" or (not "tank_fire" in tank_id and not "tank_poison" in tank_id and not "tank_uranium" in tank_id):
+>>  39: 		chain.execute_next([])
+    40: 		return
+    41: 
+
+*** Hook file: mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\scenes\Stages\management_screen.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-tank_arsenal_mod\mods-unpacked\gareth-tank_arsenal_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 8 ---
+     6: 	var state = load(STATE_SCRIPT)
+     7: 	state.ensure_catalog_registered()
+>>   8: 	chain.execute_next([])
+     9: 
+
+*** Hook file: mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\Interfaces\Menus\level_select.hooks.gd : line 12 ---
+    10: 			if not ls.LEVEL_ORDER.has(helper.FAULTLINE_LEVEL_ID):
+    11: 				ls.LEVEL_ORDER.append(helper.FAULTLINE_LEVEL_ID)
+>>  12: 	chain.execute_next([])
+    13: 
+    14: 
+
+*** Hook file: mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\Stages\management_screen.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 4 ---
+     2: 
+     3: func load_equipment_shop(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	if Gvars.level == 102:
+     6: 		var ms = chain.reference_object
+
+*** Hook file: mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 8 ---
+     6: 		if helper_script:
+     7: 			return helper_script.calculate_faultline_tier(pos)
+>>   8: 	return chain.execute_next([pos])
+     9: 
+    10: func generate_chunk(chain: ModLoaderHookChain, noise: Noise) -> void:
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 11 ---
+     9: 
+    10: func generate_chunk(chain: ModLoaderHookChain, noise: Noise) -> void:
+>>  11: 	chain.execute_next([noise])
+    12: 	if Gvars.level == 102:
+    13: 		var chunk = chain.reference_object
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 23 ---
+    21: 
+    22: func generate_chests(chain: ModLoaderHookChain, current_block_chest_locations: Array[Vector2i]) -> Array[Vector2i]:
+>>  23: 	var locs: Array[Vector2i] = chain.execute_next([current_block_chest_locations])
+    24: 	if Gvars.level == 102:
+    25: 		var chunk = chain.reference_object
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 33 ---
+    31: 
+    32: func destroy_tile(chain: ModLoaderHookChain, idx: int, tile_properties: Dictionary) -> void:
+>>  33: 	chain.execute_next([idx, tile_properties])
+    34: 
+    35: func apply_tile_effects(chain: ModLoaderHookChain) -> void:
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 36 ---
+    34: 
+    35: func apply_tile_effects(chain: ModLoaderHookChain) -> void:
+>>  36: 	chain.execute_next([])
+    37: 	var chunk = chain.reference_object
+    38: 	if chunk and ("level" in Gvars) and Gvars.level == 102:
+
+*** Hook file: mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scripts\Game.hooks.gd (Contains 'await': True) ***
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scripts\Game.hooks.gd : line 14 ---
+    12: 			game.target_stage = game.MINE_REGION
+    13: 
+>>  14: 	await chain.execute_next([target, targetPosition])
+    15: 
+    16: 	if game:
+
+*** Hook file: mods-unpacked\gareth-teletubbies_mod\mods-unpacked\gareth-teletubbies_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-teletubbies_mod\mods-unpacked\gareth-teletubbies_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd : line 4 ---
+     2: 
+     3: func _physics_process(chain: ModLoaderHookChain) -> void:
+>>   4: 	chain.execute_next([])
+     5: 	var miner = chain.reference_object
+     6: 	if not is_instance_valid(miner): return
+
+*** Hook file: mods-unpacked\gareth-teletubbies_mod\mods-unpacked\gareth-teletubbies_mod\extensions\scenes\equipment\vacuum_cleaner.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-teletubbies_mod\mods-unpacked\gareth-teletubbies_mod\extensions\scenes\equipment\vacuum_cleaner.hooks.gd : line 4 ---
+     2: 
+     3: func _physics_process(chain: ModLoaderHookChain, delta: float) -> void:
+>>   4: 	chain.execute_next([delta])
+     5: 	var vac = chain.reference_object
+     6: 	if not is_instance_valid(vac):
+
+*** Hook file: mods-unpacked\gareth-teletubbies_mod\mods-unpacked\gareth-teletubbies_mod\extensions\scenes\tilemaps\tile_map_manager.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-teletubbies_mod\mods-unpacked\gareth-teletubbies_mod\extensions\scenes\tilemaps\tile_map_manager.hooks.gd : line 6 ---
+     4: 
+     5: func _ready(chain: ModLoaderHookChain) -> void:
+>>   6: 	chain.execute_next([])
+     7: 	var tm = chain.reference_object
+     8: 	if not is_instance_valid(tm) or is_instance_valid(baby_sun):
+
+*** Hook file: mods-unpacked\gareth-vacuum_depot_mod\mods-unpacked\gareth-vacuum_depot_mod\extensions\scenes\equipment\vacuum_cleaner.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-vacuum_depot_mod\mods-unpacked\gareth-vacuum_depot_mod\extensions\scenes\equipment\vacuum_cleaner.hooks.gd : line 4 ---
+     2: 
+     3: func _physics_process(chain: ModLoaderHookChain, delta: float) -> void:
+>>   4: 	chain.execute_next([delta])
+     5: 	var vac = chain.reference_object
+     6: 	if vac and not vac.is_in_group("vacuum_cleaner"):
+
+*** Hook file: mods-unpacked\gareth-vacuum_depot_mod\mods-unpacked\gareth-vacuum_depot_mod\extensions\scripts\LootCollectorUFO.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-vacuum_depot_mod\mods-unpacked\gareth-vacuum_depot_mod\extensions\scripts\LootCollectorUFO.hooks.gd : line 8 ---
+     6: 	var ufo = chain.reference_object
+     7: 	if not is_instance_valid(ufo) or not ("inventory" in ufo) or not ("maxInventoryCount" in ufo):
+>>   8: 		chain.execute_next([])
+     9: 		return
+    10: 
+
+--- mods-unpacked\gareth-vacuum_depot_mod\mods-unpacked\gareth-vacuum_depot_mod\extensions\scripts\LootCollectorUFO.hooks.gd : line 32 ---
+    30: 	var ufo = chain.reference_object
+    31: 	if not is_instance_valid(ufo):
+>>  32: 		chain.execute_next([delta])
+    33: 		return
+    34: 
+
+--- mods-unpacked\gareth-vacuum_depot_mod\mods-unpacked\gareth-vacuum_depot_mod\extensions\scripts\LootCollectorUFO.hooks.gd : line 74 ---
+    72: 		ufo.baseCoords = DEFAULT_BASE
+    73: 
+>>  74: 	chain.execute_next([delta])
+    75: 
+    76: 
+
+*** Hook file: mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\gun.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\gun.hooks.gd : line 6 ---
+     4: 	if chain and chain.reference_object:
+     5: 		chain.reference_object.set_meta("equipped_item", item)
+>>   6: 	chain.execute_next([player, item])
+     7: 
+     8: func end(chain: ModLoaderHookChain, player) -> void:
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\gun.hooks.gd : line 11 ---
+     9: 	if chain and chain.reference_object:
+    10: 		chain.reference_object.set_meta("equipped_item", null)
+>>  11: 	chain.execute_next([player])
+    12: 
+    13: func physics_process(chain: ModLoaderHookChain, player, delta) -> void:
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\gun.hooks.gd : line 16 ---
+    14: 	var gun = chain.reference_object
+    15: 	if not gun:
+>>  16: 		chain.execute_next([player, delta])
+    17: 		return
+    18: 
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\gun.hooks.gd : line 21 ---
+    19: 	var stack: float = _get_gun_stack(gun, player)
+    20: 	if stack <= 1.0:
+>>  21: 		chain.execute_next([player, delta])
+    22: 		return
+    23: 
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\gun.hooks.gd : line 47 ---
+    45: 		ModLoaderLog.info("[Minigun Stacker x%d] Dmg: %.1f | Bullets: %d | Delay: %.4fs (~%.1f bursts/sec) | Forward Speed: %.0f" % [int(stack), scaled_damage, capped_count, scaled_cooldown, 1.0 / scaled_cooldown, scaled_speed], "gareth-weapon_stacker_mod")
+    46: 
+>>  47: 	chain.execute_next([player, delta])
+    48: 
+    49: 	gun.bullet_damage = orig_damage
+
+*** Hook file: mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\water_gun.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\water_gun.hooks.gd : line 6 ---
+     4: 	if chain and chain.reference_object:
+     5: 		chain.reference_object.set_meta("equipped_item", item)
+>>   6: 	chain.execute_next([player, item])
+     7: 
+     8: func end(chain: ModLoaderHookChain, player) -> void:
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\water_gun.hooks.gd : line 11 ---
+     9: 	if chain and chain.reference_object:
+    10: 		chain.reference_object.set_meta("equipped_item", null)
+>>  11: 	chain.execute_next([player])
+    12: 
+    13: func physics_process(chain: ModLoaderHookChain, player, delta) -> void:
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\water_gun.hooks.gd : line 16 ---
+    14: 	var water_gun = chain.reference_object
+    15: 	if not water_gun:
+>>  16: 		chain.execute_next([player, delta])
+    17: 		return
+    18: 
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\water_gun.hooks.gd : line 21 ---
+    19: 	var stack: float = _get_water_stack(water_gun, player)
+    20: 	if stack <= 1.0:
+>>  21: 		chain.execute_next([player, delta])
+    22: 		return
+    23: 
+
+--- mods-unpacked\gareth-weapon_stacker_mod\mods-unpacked\gareth-weapon_stacker_mod\extensions\resources\EquipEffects\Scripts\water_gun.hooks.gd : line 31 ---
+    29: 		ModLoaderLog.info("[WaterGun Stacker x%d] Spray Radius: %d | Pressure Dmg: %d" % [int(stack), scaled_radius, int(stack * 10)], "gareth-weapon_stacker_mod")
+    30: 
+>>  31: 	chain.execute_next([player, delta])
+    32: 
+    33: 	water_gun.radius = orig_radius
+
+*** Hook file: mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scenes\Stages\management_screen.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 6 ---
+     4: 
+     5: func _ready(chain: ModLoaderHookChain) -> void:
+>>   6:     chain.execute_next([])
+     7:     var screen = chain.reference_object
+     8:     if not is_instance_valid(screen) or not ("tab_container" in screen) or not is_instance_valid(screen.tab_container):
+
+*** Hook file: mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scripts\employee_spawner.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scripts\employee_spawner.hooks.gd : line 7 ---
+     5: 
+     6: func load_employees(chain: ModLoaderHookChain) -> void:
+>>   7:     chain.execute_next([])
+     8:     var spawner = chain.reference_object
+     9:     if not is_instance_valid(spawner):
+
+*** Hook file: mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scripts\Gvars.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scripts\Gvars.hooks.gd : line 4 ---
+     2: 
+     3: func save_Gvars(chain: ModLoaderHookChain) -> Dictionary:
+>>   4:     var result: Dictionary = chain.execute_next([])
+     5:     var reg := _get_registry()
+     6:     if reg and reg.has_method("export_save"):
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scripts\Gvars.hooks.gd : line 11 ---
+     9: 
+    10: func load_Gvars(chain: ModLoaderHookChain, save: Dictionary) -> void:
+>>  11:     chain.execute_next([save])
+    12:     var reg := _get_registry()
+    13:     if not reg:
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scripts\Gvars.hooks.gd : line 21 ---
+    19: 
+    20: func reset_resources(chain: ModLoaderHookChain) -> void:
+>>  21:     chain.execute_next([])
+    22:     var reg := _get_registry()
+    23:     if reg and reg.has_method("reset_counts"):
+
+*** Hook file: mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd : line 7 ---
+     5: 
+     6: func _process(chain: ModLoaderHookChain, delta: float) -> void:
+>>   7: 	chain.execute_next([delta])
+     8: 
+     9: 	var config = NanobotzAutoPassiveChooserMod.get_or_create_config()
+
+*** Hook file: mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd : line 6 ---
+     4: 
+     5: func _ready(chain: ModLoaderHookChain) -> void:
+>>   6: 	chain.execute_next()
+     7: 
+     8: 	var settings := chain.reference_object as SettingsMenu
+
+*** Hook file: mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scenes\tilemaps\tile_map_chunk.hooks.gd : line 24 ---
+    22:     ]
+    23:     
+>>  24:     chain.execute_next([idx, tile_properties])
+    25:     
+    26:     if not is_hard_tile:
+
+*** Hook file: mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scripts\Chest.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scripts\Chest.hooks.gd : line 18 ---
+    16: 		return
+    17: 
+>>  18: 	chain.execute_next()
+    19: 
+    20: 
+
+*** Hook file: mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scripts\StateMachine\Player2\player_2.hooks.gd (Contains 'await': False) ***
+
+--- mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scripts\StateMachine\Player2\player_2.hooks.gd : line 5 ---
+     3: 
+     4: func _ready(chain: ModLoaderHookChain) -> void:
+>>   5: 	chain.execute_next()
+     6: 
+     7: 	var player := chain.reference_object as Player
+
+==================================================================
+2. move_child() CALL SITES (CHECK FOR NON-DEFERRED add_child BEFORE IT)
+==================================================================
+
+--- mods-unpacked\gareth-leaderboard_mod\mods-unpacked\gareth-leaderboard_mod\extensions\scripts\MainMenu.hooks.gd : line 21 ---
+    15: 		lb_btn.pressed.connect(func():
+    16: 			var modal_script = load("res://mods-unpacked/gareth-leaderboard_mod/scenes/leaderboard_modal.gd")
+    17: 			var modal = modal_script.new()
+    18: 			menu.add_child(modal)
+    19: 		)
+    20: 		btn_grid.add_child(lb_btn)
+>>  21: 		btn_grid.move_child(lb_btn, 3)
+    22: 
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd : line 67 ---
+    61: 		vbox.add_child(desc)
+    62: 
+    63: 		tc.add_child(tab)
+    64: 		mm_tab = tab
+    65: 
+    66: 	# 2. Position Mod Manager at Index 6
+>>  67: 	tc.move_child(mm_tab, 6)
+    68: 
+    69: 	# 3. Align Leaderboard Tab at Index 7 and eliminate duplicate / unnamed tabs
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd : line 77 ---
+    71: 	for child in tc.get_children():
+    72: 		var c_name := child.name
+    73: 		if c_name.to_lower().contains("leaderboard"):
+    74: 			if not found_lb:
+    75: 				child.name = "Leaderboard"
+    76: 				child.set_name("Leaderboard")
+>>  77: 				tc.move_child(child, 7)
+    78: 				found_lb = true
+    79: 			else:
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 87 ---
+    81: 		_apply_filter(screen)
+    82: 	)
+    83: 	bar.add_child(chk)
+    84: 	chk_affordable = chk
+    85: 
+    86: 	v_box.add_child(bar)
+>>  87: 	v_box.move_child(bar, scroll.get_index())
+    88: 
+    89: func _ensure_bonus_filter_bar(screen: Node) -> void:
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Stages\management_screen.hooks.gd : line 126 ---
+   120: 		_apply_bonus_filter(screen)
+   121: 	)
+   122: 	bar.add_child(chk)
+   123: 	bonus_chk_affordable = chk
+   124: 
+   125: 	v_box.add_child(bar)
+>> 126: 	v_box.move_child(bar, scroll.get_index())
+   127: 
+   128: func _sort_equipment_catalog() -> void:
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\MainMenu.hooks.gd : line 96 ---
+    90: 					var view: Control = Control.new()
+    91: 					view.set_script(view_script)
+    92: 					view.is_pre_run_mode = false
+    93: 					menu.add_child(view)
+    94: 			)
+    95: 			btn_grid.add_child(mod_btn)
+>>  96: 			btn_grid.move_child(mod_btn, 2)
+    97: 
+    98: 		if not btn_grid.has_node("ModStoreButton"):
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\MainMenu.hooks.gd : line 111 ---
+   105: 				var store_script = load("res://mods-unpacked/gareth-mod_manager_mod/scenes/mod_store_view.gd")
+   106: 				if store_script:
+   107: 					var store_view = store_script.new()
+   108: 					menu.add_child(store_view)
+   109: 			)
+   110: 			btn_grid.add_child(store_btn)
+>> 111: 			btn_grid.move_child(store_btn, 3)
+   112: 
+   113: 		if not btn_grid.has_node("LeaderboardsButton"):
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\MainMenu.hooks.gd : line 125 ---
+   119: 				var modal_script = load("res://mods-unpacked/gareth-leaderboard_mod/scenes/leaderboard_modal.gd")
+   120: 				if modal_script:
+   121: 					var modal = modal_script.new()
+   122: 					menu.add_child(modal)
+   123: 			)
+   124: 			btn_grid.add_child(lb_btn)
+>> 125: 			btn_grid.move_child(lb_btn, 4)
+   126: 
+   127: func on_profession_selected(chain: ModLoaderHookChain, mode: int, prof: Object, hard_modifier: Object) -> void:
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\PauseMenu.hooks.gd : line 39 ---
+    33: 				var view = view_script.new()
+    34: 				view.is_pre_run_mode = false
+    35: 				pause_menu.add_child(view)
+    36: 			)
+    37: 			parent_box.add_child(mod_btn)
+    38: 			var r_idx = resume_btn.get_index()
+>>  39: 			parent_box.move_child(mod_btn, r_idx + 1)
+    40: 
+    41: 		if not parent_box.has_node("PauseLeaderboardsButton"):
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\PauseMenu.hooks.gd : line 63 ---
+    57: 				if lb_script:
+    58: 					var lb = lb_script.new()
+    59: 					pause_menu.add_child(lb)
+    60: 			)
+    61: 			parent_box.add_child(lb_btn)
+    62: 			var m_idx = parent_box.get_node("PauseModManagerButton").get_index()
+>>  63: 			parent_box.move_child(lb_btn, m_idx + 1)
+    64: 
+    65: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 23 ---
+    17: 		return
+    18: 
+    19: 	var wrapper := Control.new()
+    20: 	wrapper.name = "TreeWrapper"
+    21: 	wrapper.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    22: 	chart.add_child(wrapper)
+>>  23: 	chart.remove_child(vbox)
+    24: 	wrapper.add_child(vbox)
+    25: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 41 ---
+    35: 				to_remove.append(child)
+    36: 			else:
+    37: 				child.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+    38: 				child.custom_minimum_size = Vector2(0, 128)
+    39: 
+    40: 	for r in to_remove:
+>>  41: 		vbox.remove_child(r)
+    42: 		r.queue_free()
+    43: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 62 ---
+    56: 		abyssal = load("res://mods-unpacked/gareth-more_collectors_mod/levels/abyssal_collector.tres")
+    57: 		singularity = load("res://mods-unpacked/gareth-more_collectors_mod/levels/singularity_collector.tres")
+    58: 
+    59: 	var r9 := _create_grid_row(chart, titan, null, null)
+    60: 	r9.name = "Tier_9_Titan"
+    61: 	vbox.add_child(r9)
+>>  62: 	vbox.move_child(r9, 0)
+    63: 
+    64: 	var r8 := _create_grid_row(chart, md, null, null)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 67 ---
+    61: 	vbox.add_child(r9)
+    62: 	vbox.move_child(r9, 0)
+    63: 
+    64: 	var r8 := _create_grid_row(chart, md, null, null)
+    65: 	r8.name = "Tier_8_MD"
+    66: 	vbox.add_child(r8)
+>>  67: 	vbox.move_child(r8, 1)
+    68: 
+    69: 	var r7 := _create_grid_row(chart, cmo, quantum, singularity)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 72 ---
+    66: 	vbox.add_child(r8)
+    67: 	vbox.move_child(r8, 1)
+    68: 
+    69: 	var r7 := _create_grid_row(chart, cmo, quantum, singularity)
+    70: 	r7.name = "Tier_7_CMO"
+    71: 	vbox.add_child(r7)
+>>  72: 	vbox.move_child(r7, 2)
+    73: 
+    74: 	var r6 := _create_grid_row(chart, exec, vortex, abyssal)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 77 ---
+    71: 	vbox.add_child(r7)
+    72: 	vbox.move_child(r7, 2)
+    73: 
+    74: 	var r6 := _create_grid_row(chart, exec, vortex, abyssal)
+    75: 	r6.name = "Tier_6_Exec"
+    76: 	vbox.add_child(r6)
+>>  77: 	vbox.move_child(r6, 3)
+    78: 
+    79: 	vbox.add_theme_constant_override("separation", 4)
+
+--- mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\helpers\InventoryScrollHelper.gd : line 43 ---
+    37: 	var dims = _calculate_dimensions(window)
+    38: 	scroll.custom_minimum_size = dims
+    39: 
+    40: 	window.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    41: 	window.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+    42: 
+>>  43: 	parent.remove_child(window)
+    44: 	parent.add_child(scroll)
+    45: 	parent.move_child(scroll, idx)
+
+--- mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\helpers\InventoryScrollHelper.gd : line 45 ---
+    39: 
+    40: 	window.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    41: 	window.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+    42: 
+    43: 	parent.remove_child(window)
+    44: 	parent.add_child(scroll)
+>>  45: 	parent.move_child(scroll, idx)
+    46: 	scroll.add_child(window)
+    47: 
+
+--- mods-unpacked\gareth-multisave_mod\mods-unpacked\gareth-multisave_mod\extensions\scripts\MainMenu.hooks.gd : line 28 ---
+    22: 		var profile_btn := Button.new()
+    23: 		profile_btn.name = "SaveProfilesButton"
+    24: 		profile_btn.text = "Save Profiles"
+    25: 		profile_btn.custom_minimum_size = Vector2(0, 32)
+    26: 		profile_btn.pressed.connect(func(): _open_profiles_modal(menu))
+    27: 		btn_grid.add_child(profile_btn)
+>>  28: 		btn_grid.move_child(profile_btn, 1)
+    29: 
+    30: func _open_profiles_modal(menu: Control) -> void:
+
+--- mods-unpacked\gareth-scrap_and_delivery_mod\mods-unpacked\gareth-scrap_and_delivery_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd : line 46 ---
+    40: 			if mgr and mgr.has_method("open_store"):
+    41: 				mgr.open_store()
+    42: 	)
+    43: 	bar.add_child(btn_open_amazon)
+    44: 
+    45: 	parent.add_child(bar)
+>>  46: 	parent.move_child(bar, grid.get_index())
+    47: 
+    48: func _scrap_all_ores(grid: GridContainer) -> void:
+
+--- mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\scenes\passive_order.gd : line 41 ---
+    35: 	player_profession = profession_option.get_item_text(idx).to_lower()
+    36: 	clear_grid()
+    37: 	prepare_grid_and_reroll()
+    38: 
+    39: func clear_grid() -> void:
+    40: 	for child in grid.get_children():
+>>  41: 		grid.remove_child(child)
+    42: 		child.queue_free()
+    43: 
+
+--- mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\scenes\passive_order.gd : line 162 ---
+   156: 	for control in grid.get_children():
+   157: 		var parts = control.name.split("$")
+   158: 		if parts.size() > 1 and parts[1] == effect_name:
+   159: 			found_first = true
+   160: 			var new_pos := control_idx + child_offset + control_offset
+   161: 			if new_pos >= 0 and new_pos < grid.get_child_count():
+>> 162: 				grid.move_child(control, new_pos)
+   163: 				if not up:
+   164: 					control_idx -= 1
+
+==================================================================
+3. EMPLOYEE / WORKER ENUM & EmployeeManager REFERENCES
+==================================================================
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 111 ---
+   109: 	
+   110: 	# 3. Direct Workforce Ledger Persistence
+>> 111: 	var emp_mgr = Gvars.employee_manager
+   112: 	var rescued_title: String = "Expedition Specialist"
+   113: 	var chosen_emp: EmployeeLevel = null
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 113 ---
+   111: 	var emp_mgr = Gvars.employee_manager
+   112: 	var rescued_title: String = "Expedition Specialist"
+>> 113: 	var chosen_emp: EmployeeLevel = null
+   114: 	if emp_mgr and emp_mgr.ALL_EMPLOYEES.size() > 0:
+   115: 		chosen_emp = emp_mgr.ALL_EMPLOYEES[randi() % emp_mgr.ALL_EMPLOYEES.size()]
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 128 ---
+   126: 			if emp_mgr.locked_employees.has(curr.level_name):
+   127: 				emp_mgr.locked_employees.erase(curr.level_name)
+>> 128: 			if "upgrades_from" in curr and curr.upgrades_from != curr.EmployeeLevelNames.NOTHING:
+   129: 				curr = emp_mgr.get_employee_level_from_enum(curr.upgrades_from)
+   130: 			else:
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 129 ---
+   127: 				emp_mgr.locked_employees.erase(curr.level_name)
+   128: 			if "upgrades_from" in curr and curr.upgrades_from != curr.EmployeeLevelNames.NOTHING:
+>> 129: 				curr = emp_mgr.get_employee_level_from_enum(curr.upgrades_from)
+   130: 			else:
+   131: 				break
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 133 ---
+   131: 				break
+   132: 		
+>> 133: 		if EmployeeLevel.EmployeeLevelNames.keys().size() > chosen_emp.level_name:
+   134: 			rescued_title = EmployeeLevel.EmployeeLevelNames.keys()[chosen_emp.level_name].capitalize()
+   135: 		elif chosen_emp.get("level_name") != null:
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 134 ---
+   132: 		
+   133: 		if EmployeeLevel.EmployeeLevelNames.keys().size() > chosen_emp.level_name:
+>> 134: 			rescued_title = EmployeeLevel.EmployeeLevelNames.keys()[chosen_emp.level_name].capitalize()
+   135: 		elif chosen_emp.get("level_name") != null:
+   136: 			rescued_title = str(chosen_emp.level_name)
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 143 ---
+   141: 		var worker_instance = null
+   142: 		var is_collector: bool = false
+>> 143: 		if "type" in chosen_emp and chosen_emp.type == EmployeeLevel.EmployeeType.COLLECTOR:
+   144: 			is_collector = true
+   145: 		
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 150 ---
+   148: 			if ufo_scene:
+   149: 				worker_instance = ufo_scene.instantiate()
+>> 150: 				worker_instance.employee_level = chosen_emp
+   151: 				worker_instance.count = 1.0
+   152: 				worker_instance.global_position = global_position
+
+--- mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\entities\CryoPod.gd : line 157 ---
+   155: 			if miner_scene:
+   156: 				worker_instance = miner_scene.instantiate()
+>> 157: 				worker_instance.employee_level = chosen_emp
+   158: 				worker_instance.count = 1.0
+   159: 				var tm = get_tree().root.find_child("TileMapManager", true, false)
+
+--- mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\scenes\mod_store_view.gd : line 179 ---
+   177: 			{"id": "gareth-scrap_and_delivery_mod", "name": "In-Mine Scrap & Same-Day Drone Delivery", "tag": "v1.2.0", "desc": "Instantly sell 50% scrap and summon Amazon delivery drones with item platforms anywhere.", "cat": "Quality of Life", "author": "Gareth White"},
+   178: 			{"id": "gareth-collector_priority_mod", "name": "Collector UFO Retrieval Priority Settings", "tag": "v2.0.0", "desc": "Smart UFO collections: Closest-first, Quota priority, or Most-Valuable sorting.", "cat": "Workforce & Automation", "author": "Gareth White"},
+>> 179: 			{"id": "gareth-more_employees_mod", "name": "Organisation Chart Hierarchy Extender", "tag": "v2.0.0", "desc": "Expand workforce to five distinct tiers: Interns, Junior Miners, Engineers, Directors, Executives.", "cat": "Workforce & Automation", "author": "Gareth White"},
+   180: 			{"id": "gareth-multisave_mod", "name": "Multi-Save Slots Slots Slots Manager", "tag": "v2.2.0", "desc": "Provides six isolated career profiles, independent mod state storage, and hard-badge track stats.", "cat": "Quality of Life", "author": "Gareth White"},
+   181: 			{"id": "gareth-bouncing_ball_mod", "name": "Bouncing Ball Class Tier Pack", "tag": "v1.1.0", "desc": "Playful kinetic physical projectiles across 15 upgrade levels.", "cat": "Classes & Professions", "author": "Gareth White"},
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\mod_main.gd : line 12 ---
+    10: 	)
+    11: 	ModLoaderMod.install_script_hooks(
+>>  12: 		"res://resources/Employees/Scripts/employee_manager.gd",
+    13: 		mod_dir_path.path_join("extensions/resources/Employees/Scripts/employee_manager.hooks.gd")
+    14: 	)
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\mod_main.gd : line 13 ---
+    11: 	ModLoaderMod.install_script_hooks(
+    12: 		"res://resources/Employees/Scripts/employee_manager.gd",
+>>  13: 		mod_dir_path.path_join("extensions/resources/Employees/Scripts/employee_manager.hooks.gd")
+    14: 	)
+    15: 
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 17 ---
+    15: 			custom_levels[lvl.level_name] = lvl
+    16: 
+>>  17: func get_employee_level_from_enum(chain: ModLoaderHookChain, employee_enum: int) -> EmployeeLevel:
+    18: 	if custom_levels.has(employee_enum):
+    19: 		return custom_levels[employee_enum]
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 22 ---
+    20: 	return chain.execute_next([employee_enum])
+    21: 
+>>  22: func purchase_employee_level(chain: ModLoaderHookChain, employee_level: EmployeeLevel, count: float) -> float:
+    23: 	var mgr = chain.reference_object
+    24: 	if mgr:
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 26 ---
+    24: 	if mgr:
+    25: 		_cascade_locks(mgr)
+>>  26: 		if employee_level.level_name in mgr.locked_employees:
+    27: 			return 0.0
+    28: 	return chain.execute_next([employee_level, count])
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 28 ---
+    26: 		if employee_level.level_name in mgr.locked_employees:
+    27: 			return 0.0
+>>  28: 	return chain.execute_next([employee_level, count])
+    29: 
+    30: func _cascade_locks(mgr) -> void:
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 35 ---
+    33: 		changed = false
+    34: 		for lvl_name in custom_levels.keys():
+>>  35: 			var lvl: EmployeeLevel = custom_levels[lvl_name]
+    36: 			if lvl.upgrades_from in mgr.locked_employees:
+    37: 				if not (lvl.level_name in mgr.locked_employees):
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 19 ---
+    17: 	_apply_click_through(tooltip)
+    18: 
+>>  19: 	if not tooltip.employee_level:
+    20: 		chain.execute_next([])
+    21: 		return
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 23 ---
+    21: 		return
+    22: 
+>>  23: 	var lvl = tooltip.employee_level
+    24: 	if CUSTOM_NAMES.has(lvl.level_name):
+    25: 		var name_str: String = CUSTOM_NAMES[lvl.level_name]
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 3 ---
+     1: extends Object
+     2: 
+>>   3: const ICON2_SCENE = preload("res://scenes/Interfaces/Management/employee_level_icon_2.tscn")
+     4: const SPACER_SCENE = preload("res://scenes/Interfaces/Management/employee_level_icon_spacer.tscn")
+     5: 
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 4 ---
+     2: 
+     3: const ICON2_SCENE = preload("res://scenes/Interfaces/Management/employee_level_icon_2.tscn")
+>>   4: const SPACER_SCENE = preload("res://scenes/Interfaces/Management/employee_level_icon_spacer.tscn")
+     5: 
+     6: func _ready(chain: ModLoaderHookChain) -> void:
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 30 ---
+    28: 		var lvl = load(lvl_path)
+    29: 		if lvl:
+>>  30: 			var icon: EmployeeLevelIcon2 = ICON2_SCENE.instantiate()
+    31: 			icon.employee_level = lvl
+    32: 			icon.add_to_group("employee_icons")
+
+--- mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 31 ---
+    29: 		if lvl:
+    30: 			var icon: EmployeeLevelIcon2 = ICON2_SCENE.instantiate()
+>>  31: 			icon.employee_level = lvl
+    32: 			icon.add_to_group("employee_icons")
+    33: 			new_row.add_child(icon)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\mod_main.gd : line 16 ---
+    14: 	)
+    15: 	ModLoaderMod.install_script_hooks(
+>>  16: 		"res://scenes/Interfaces/Management/employee_level_icon_2.gd",
+    17: 		mod_dir_path.path_join("extensions/scenes/Interfaces/Management/employee_level_icon_2.hooks.gd")
+    18: 	)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\mod_main.gd : line 17 ---
+    15: 	ModLoaderMod.install_script_hooks(
+    16: 		"res://scenes/Interfaces/Management/employee_level_icon_2.gd",
+>>  17: 		mod_dir_path.path_join("extensions/scenes/Interfaces/Management/employee_level_icon_2.hooks.gd")
+    18: 	)
+    19: 	ModLoaderMod.install_script_hooks(
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\mod_main.gd : line 20 ---
+    18: 	)
+    19: 	ModLoaderMod.install_script_hooks(
+>>  20: 		"res://resources/Employees/Scripts/employee_manager.gd",
+    21: 		mod_dir_path.path_join("extensions/resources/Employees/Scripts/employee_manager.hooks.gd")
+    22: 	)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\mod_main.gd : line 21 ---
+    19: 	ModLoaderMod.install_script_hooks(
+    20: 		"res://resources/Employees/Scripts/employee_manager.gd",
+>>  21: 		mod_dir_path.path_join("extensions/resources/Employees/Scripts/employee_manager.hooks.gd")
+    22: 	)
+    23: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 17 ---
+    15: 			custom_levels[lvl.level_name] = lvl
+    16: 
+>>  17: func get_employee_level_from_enum(chain: ModLoaderHookChain, employee_enum: int) -> EmployeeLevel:
+    18: 	if custom_levels.has(employee_enum):
+    19: 		return custom_levels[employee_enum]
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 22 ---
+    20: 	return chain.execute_next([employee_enum])
+    21: 
+>>  22: func purchase_employee_level(chain: ModLoaderHookChain, employee_level: EmployeeLevel, count: float) -> float:
+    23: 	var mgr = chain.reference_object
+    24: 	if mgr:
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 26 ---
+    24: 	if mgr:
+    25: 		_cascade_locks(mgr)
+>>  26: 		if employee_level.level_name in mgr.locked_employees:
+    27: 			return 0.0
+    28: 	return chain.execute_next([employee_level, count])
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 28 ---
+    26: 		if employee_level.level_name in mgr.locked_employees:
+    27: 			return 0.0
+>>  28: 	return chain.execute_next([employee_level, count])
+    29: 
+    30: func _cascade_locks(mgr) -> void:
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd : line 35 ---
+    33: 		changed = false
+    34: 		for lvl_name in custom_levels.keys():
+>>  35: 			var lvl: EmployeeLevel = custom_levels[lvl_name]
+    36: 			if lvl.upgrades_from in mgr.locked_employees:
+    37: 				if not (lvl.level_name in mgr.locked_employees):
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_level_icon_2.hooks.gd : line 5 ---
+     3: func _ready(chain: ModLoaderHookChain) -> void:
+     4: 	chain.execute_next([])
+>>   5: 	var icon := chain.reference_object as EmployeeLevelIcon2
+     6: 	if not icon:
+     7: 		return
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_level_icon_2.hooks.gd : line 14 ---
+    12: 
+    13: func position_tooltip(chain: ModLoaderHookChain, tooltip_ins: Control) -> void:
+>>  14: 	var icon := chain.reference_object as EmployeeLevelIcon2
+    15: 	if not icon or not tooltip_ins:
+    16: 		chain.execute_next([tooltip_ins])
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 19 ---
+    17: 	_apply_click_through(tooltip)
+    18: 
+>>  19: 	if not tooltip.employee_level:
+    20: 		chain.execute_next([])
+    21: 		return
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\employee_shop_tooltip.hooks.gd : line 23 ---
+    21: 		return
+    22: 
+>>  23: 	var lvl = tooltip.employee_level
+    24: 	if CUSTOM_NAMES.has(lvl.level_name):
+    25: 		var name_str: String = CUSTOM_NAMES[lvl.level_name]
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 3 ---
+     1: extends Object
+     2: 
+>>   3: const ICON2_SCENE = preload("res://scenes/Interfaces/Management/employee_level_icon_2.tscn")
+     4: const SPACER_SCENE = preload("res://scenes/Interfaces/Management/employee_level_icon_spacer.tscn")
+     5: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 4 ---
+     2: 
+     3: const ICON2_SCENE = preload("res://scenes/Interfaces/Management/employee_level_icon_2.tscn")
+>>   4: const SPACER_SCENE = preload("res://scenes/Interfaces/Management/employee_level_icon_spacer.tscn")
+     5: 
+     6: func _ready(chain: ModLoaderHookChain) -> void:
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 31 ---
+    29: 			var has_icon := false
+    30: 			for sub in child.get_children():
+>>  31: 				if sub is EmployeeLevelIcon2:
+    32: 					has_icon = true
+    33: 					break
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 88 ---
+    86: 	ModLoaderLog.info("Workforce chart initialized cleanly.", "gareth-more_employees_mod")
+    87: 
+>>  88: func _create_grid_row(chart: OrganisationChart2, miner_lvl: EmployeeLevel, speed_col_lvl: EmployeeLevel, cap_col_lvl: EmployeeLevel) -> HBoxContainer:
+    89: 	var row := HBoxContainer.new()
+    90: 	row.alignment = BoxContainer.ALIGNMENT_CENTER
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 95 ---
+    93: 	for i in range(15):
+    94: 		if i == 9 and miner_lvl:
+>>  95: 			var icon: EmployeeLevelIcon2 = ICON2_SCENE.instantiate()
+    96: 			icon.employee_level = miner_lvl
+    97: 			icon.add_to_group("employee_icons")
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 96 ---
+    94: 		if i == 9 and miner_lvl:
+    95: 			var icon: EmployeeLevelIcon2 = ICON2_SCENE.instantiate()
+>>  96: 			icon.employee_level = miner_lvl
+    97: 			icon.add_to_group("employee_icons")
+    98: 			row.add_child(icon)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 102 ---
+   100: 			icon.try_to_sell.connect(chart.on_try_to_sell)
+   101: 		elif i == 11 and speed_col_lvl:
+>> 102: 			var icon: EmployeeLevelIcon2 = ICON2_SCENE.instantiate()
+   103: 			icon.employee_level = speed_col_lvl
+   104: 			icon.add_to_group("employee_icons")
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 103 ---
+   101: 		elif i == 11 and speed_col_lvl:
+   102: 			var icon: EmployeeLevelIcon2 = ICON2_SCENE.instantiate()
+>> 103: 			icon.employee_level = speed_col_lvl
+   104: 			icon.add_to_group("employee_icons")
+   105: 			row.add_child(icon)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 109 ---
+   107: 			icon.try_to_sell.connect(chart.on_try_to_sell)
+   108: 		elif i == 13 and cap_col_lvl:
+>> 109: 			var icon: EmployeeLevelIcon2 = ICON2_SCENE.instantiate()
+   110: 			icon.employee_level = cap_col_lvl
+   111: 			icon.add_to_group("employee_icons")
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 110 ---
+   108: 		elif i == 13 and cap_col_lvl:
+   109: 			var icon: EmployeeLevelIcon2 = ICON2_SCENE.instantiate()
+>> 110: 			icon.employee_level = cap_col_lvl
+   111: 			icon.add_to_group("employee_icons")
+   112: 			row.add_child(icon)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 130 ---
+   128: 
+   129: func _cascade_and_update_visibility(chart: OrganisationChart2) -> void:
+>> 130: 	var mgr = Gvars.employee_manager
+   131: 	if not mgr:
+   132: 		return
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 138 ---
+   136: 		changed = false
+   137: 		for icon in chart.all_employee_icons:
+>> 138: 			if not icon or not is_instance_valid(icon) or not icon.employee_level:
+   139: 				continue
+   140: 			var lvl = icon.employee_level
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 140 ---
+   138: 			if not icon or not is_instance_valid(icon) or not icon.employee_level:
+   139: 				continue
+>> 140: 			var lvl = icon.employee_level
+   141: 			if lvl.upgrades_from != EmployeeLevel.EmployeeLevelNames.NOTHING:
+   142: 				if lvl.upgrades_from in mgr.locked_employees:
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 141 ---
+   139: 				continue
+   140: 			var lvl = icon.employee_level
+>> 141: 			if lvl.upgrades_from != EmployeeLevel.EmployeeLevelNames.NOTHING:
+   142: 				if lvl.upgrades_from in mgr.locked_employees:
+   143: 					if not (lvl.level_name in mgr.locked_employees):
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 148 ---
+   146: 
+   147: 	for icon in chart.all_employee_icons:
+>> 148: 		if not icon or not is_instance_valid(icon) or not icon.employee_level:
+   149: 			continue
+   150: 		var is_locked = (icon.employee_level.level_name in mgr.locked_employees)
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 150 ---
+   148: 		if not icon or not is_instance_valid(icon) or not icon.employee_level:
+   149: 			continue
+>> 150: 		var is_locked = (icon.employee_level.level_name in mgr.locked_employees)
+   151: 		if is_locked:
+   152: 			icon.visible = false
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 164 ---
+   162: 		chart.register_all_employee_icons()
+   163: 
+>> 164: 	var mgr = Gvars.employee_manager
+   165: 	var points_lock: Array[Vector2] = []
+   166: 	var points_unlock: Array[Vector2] = []
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 169 ---
+   167: 
+   168: 	for icon in chart.all_employee_icons:
+>> 169: 		if not icon or not is_instance_valid(icon) or not icon.visible or not icon.employee_level:
+   170: 			continue
+   171: 		if mgr and (icon.employee_level.level_name in mgr.locked_employees):
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 171 ---
+   169: 		if not icon or not is_instance_valid(icon) or not icon.visible or not icon.employee_level:
+   170: 			continue
+>> 171: 		if mgr and (icon.employee_level.level_name in mgr.locked_employees):
+   172: 			continue
+   173: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 174 ---
+   172: 			continue
+   173: 
+>> 174: 		var upgrades_from = icon.employee_level.upgrades_from
+   175: 		if upgrades_from == EmployeeLevel.EmployeeLevelNames.NOTHING:
+   176: 			continue
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 175 ---
+   173: 
+   174: 		var upgrades_from = icon.employee_level.upgrades_from
+>> 175: 		if upgrades_from == EmployeeLevel.EmployeeLevelNames.NOTHING:
+   176: 			continue
+   177: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 179 ---
+   177: 
+   178: 		for icon_2 in chart.all_employee_icons:
+>> 179: 			if not icon_2 or not is_instance_valid(icon_2) or not icon_2.visible or not icon_2.employee_level:
+   180: 				continue
+   181: 			if mgr and (icon_2.employee_level.level_name in mgr.locked_employees):
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 181 ---
+   179: 			if not icon_2 or not is_instance_valid(icon_2) or not icon_2.visible or not icon_2.employee_level:
+   180: 				continue
+>> 181: 			if mgr and (icon_2.employee_level.level_name in mgr.locked_employees):
+   182: 				continue
+   183: 
+
+--- mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\scenes\Interfaces\Management\organisation_chart_2.hooks.gd : line 184 ---
+   182: 				continue
+   183: 
+>> 184: 			if icon_2.employee_level.level_name == upgrades_from:
+   185: 				var p1: Vector2
+   186: 				if icon_2.employee_node:
+
+--- mods-unpacked\gareth-multisave_mod\mods-unpacked\gareth-multisave_mod\scenes\save_slot_modal.gd : line 99 ---
+    97: 		if ssm and ssm.has_save(i):
+    98: 			var meta: Dictionary = ssm.get_slot_meta(i)
+>>  99: 			var prof: String = meta.get("profession", "Internship")
+   100: 			var day: int = int(meta.get("day", 1))
+   101: 			var cash: float = float(meta.get("cash", 0.0))
+
+--- mods-unpacked\gareth-multisave_mod\mods-unpacked\gareth-multisave_mod\scripts\save_slot_manager.gd : line 134 ---
+   132: 
+   133: func _generate_slot_meta(slot_id: int) -> void:
+>> 134: 	var prof_name := "Internship"
+   135: 	if Gvars and ("profession" in Gvars) and Gvars.profession:
+   136: 		if "profession_name" in Gvars.profession:
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 78 ---
+    76: 
+    77: func _resolve_wings_texture() -> Texture2D:
+>>  78:     if ResourceLoader.exists("res://scenes/Interfaces/Management/employee_level_icon_2.tscn"):
+    79:         var packed: PackedScene = load("res://scenes/Interfaces/Management/employee_level_icon_2.tscn")
+    80:         if packed:
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 79 ---
+    77: func _resolve_wings_texture() -> Texture2D:
+    78:     if ResourceLoader.exists("res://scenes/Interfaces/Management/employee_level_icon_2.tscn"):
+>>  79:         var packed: PackedScene = load("res://scenes/Interfaces/Management/employee_level_icon_2.tscn")
+    80:         if packed:
+    81:             var inst: Node = packed.instantiate()
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 200 ---
+   198:     _btn_recruit_1.focus_mode = Control.FOCUS_NONE
+   199:     _btn_recruit_1.text = "+1 Recruit (500g)"
+>> 200:     _btn_recruit_1.pressed.connect(func(): _execute_chain_buy_for("weapon_intern", 1))
+   201:     calc_hbox.add_child(_btn_recruit_1)
+   202: 
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 206 ---
+   204:     _btn_recruit_5.focus_mode = Control.FOCUS_NONE
+   205:     _btn_recruit_5.text = "+5"
+>> 206:     _btn_recruit_5.pressed.connect(func(): _execute_chain_buy_for("weapon_intern", 5))
+   207:     calc_hbox.add_child(_btn_recruit_5)
+   208: 
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 278 ---
+   276: 
+   277:     # Column 0: GO! Corner (Base Recruit)
+>> 278:     var intern_def: Dictionary = _registry.call("get_worker_def", "weapon_intern") if _registry else {}
+   279:     _build_set_column(
+   280:         "recruit",
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 281 ---
+   279:     _build_set_column(
+   280:         "recruit",
+>> 281:         str(intern_def.get("set_name", "GO! CORNER")),
+   282:         str(intern_def.get("region_sub", "UK & USA • Base Recruit")),
+   283:         intern_def.get("set_color", Color(0.16, 0.62, 0.30, 1.0)),
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 282 ---
+   280:         "recruit",
+   281:         str(intern_def.get("set_name", "GO! CORNER")),
+>> 282:         str(intern_def.get("region_sub", "UK & USA • Base Recruit")),
+   283:         intern_def.get("set_color", Color(0.16, 0.62, 0.30, 1.0)),
+   284:         bool(intern_def.get("text_dark", false)),
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 283 ---
+   281:         str(intern_def.get("set_name", "GO! CORNER")),
+   282:         str(intern_def.get("region_sub", "UK & USA • Base Recruit")),
+>> 283:         intern_def.get("set_color", Color(0.16, 0.62, 0.30, 1.0)),
+   284:         bool(intern_def.get("text_dark", false)),
+   285:         ["weapon_intern"],
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 284 ---
+   282:         str(intern_def.get("region_sub", "UK & USA • Base Recruit")),
+   283:         intern_def.get("set_color", Color(0.16, 0.62, 0.30, 1.0)),
+>> 284:         bool(intern_def.get("text_dark", false)),
+   285:         ["weapon_intern"],
+   286:         CARD_TOP_Y + ROW_STEP + 6.0
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 285 ---
+   283:         intern_def.get("set_color", Color(0.16, 0.62, 0.30, 1.0)),
+   284:         bool(intern_def.get("text_dark", false)),
+>> 285:         ["weapon_intern"],
+   286:         CARD_TOP_Y + ROW_STEP + 6.0
+   287:     )
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 754 ---
+   752:         ]).to_lower()
+   753:         var match_q: bool = query.is_empty() or (query in hay)
+>> 754:         var match_set: bool = selected_branch_id == "" or worker_id == "weapon_intern" or str(def.get("branch_id", "")) == selected_branch_id
+   755:         var match_aff: bool = (not _is_affordable_only) or can_chain_afford
+   756: 
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 793 ---
+   791:         return
+   792:     var cash: float = float(Gvars.CashCount) if Gvars else 0.0
+>> 793:     var rec_cnt: int = int(reg.call("get_count", "weapon_intern"))
+   794:     if is_instance_valid(_recruit_count_label):
+   795:         _recruit_count_label.text = "Recruits: %d" % rec_cnt
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_workers_chart.gd : line 836 ---
+   834:         var def: Dictionary = defs.get(worker_id, {})
+   835:         var parent_id: String = str(def.get("upgrades_from", ""))
+>> 836:         if parent_id == "" or parent_id == "weapon_intern" or not _cards_by_id.has(parent_id):
+   837:             continue
+   838:         var parent_card: Control = _cards_by_id[parent_id]["card"]
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_worker_registry.gd : line 162 ---
+   160: ]
+   161: 
+>> 162: const INTERN_DEF := {
+   163:     "id": "weapon_intern",
+   164:     "branch_id": "recruit",
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_worker_registry.gd : line 163 ---
+   161: 
+   162: const INTERN_DEF := {
+>> 163:     "id": "weapon_intern",
+   164:     "branch_id": "recruit",
+   165:     "name": "PASS GO! Recruit",
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_worker_registry.gd : line 195 ---
+   193: func _build_catalog() -> void:
+   194:     _nodes_by_id.clear()
+>> 195:     _nodes_by_id[str(INTERN_DEF["id"])] = INTERN_DEF.duplicate(true)
+   196: 
+   197:     for b in BRANCHES:
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_worker_registry.gd : line 200 ---
+   198:         var b_id: String = str(b.get("id", ""))
+   199:         var tiers: Array = b.get("tiers", [])
+>> 200:         var prev_id: String = str(INTERN_DEF["id"])
+   201:         for i in range(tiers.size()):
+   202:             var t: Dictionary = tiers[i]
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_worker_unit.gd : line 25 ---
+    23: 
+    24: func _resolve_wings_texture() -> Texture2D:
+>>  25:     if ResourceLoader.exists("res://scenes/Interfaces/Management/employee_level_icon_2.tscn"):
+    26:         var packed: PackedScene = load("res://scenes/Interfaces/Management/employee_level_icon_2.tscn")
+    27:         if packed:
+
+--- mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\scripts\weapon_worker_unit.gd : line 26 ---
+    24: func _resolve_wings_texture() -> Texture2D:
+    25:     if ResourceLoader.exists("res://scenes/Interfaces/Management/employee_level_icon_2.tscn"):
+>>  26:         var packed: PackedScene = load("res://scenes/Interfaces/Management/employee_level_icon_2.tscn")
+    27:         if packed:
+    28:             var inst: Node = packed.instantiate()
+
+--- mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\mod_main.gd : line 29 ---
+    27: 		return player.profession.profession_name.to_lower()
+    28: 	else:
+>>  29: 		return Gvars.get("profession_manager").INTERNSHIP.profession_name.to_lower()
+    30: 
+    31: 
+
+==================================================================
+4. QuestPoint / no_dialogue_left / interact_with_quest REFERENCES
+==================================================================
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd : line 68 ---
+    66: 	if not mermaid:
+    67: 		for node in tree.get_nodes_in_group("quest_points"):
+>>  68: 			if node is QuestPoint and node.quest_giver and node.quest_giver.name == "MermaidNPC":
+    69: 				mermaid = node.quest_giver
+    70: 				break
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd : line 79 ---
+    77: 		quests_node = mermaid.get_parent()
+    78: 
+>>  79: 	# 5. Inject QuestPoints
+    80: 	_build_quest_point(qsm, quests_node, mermaid, 100, 5, 101,
+    81: 		"res://resources/Items/Gems/Uranium.tres", 60,
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd : line 101 ---
+    99: 
+   100: func _build_quest_point(qsm: QuestSceneManager, parent_node: Node, mermaid: NPC, q_id: int, target_lvl: int, next_q: int, gem_path: String, count_req: int, start_txt: String, end_txt: String) -> void:
+>> 101: 	var qp_name := "QuestPointTabatha%d" % (q_id - 94)
+   102: 	if parent_node.has_node(qp_name):
+   103: 		return
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd : line 105 ---
+   103: 		return
+   104: 
+>> 105: 	var qp: QuestPoint = QUEST_POINT_SCENE.instantiate()
+   106: 	qp.name = qp_name
+   107: 	qp.quest = q_id
+
+--- mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd : line 130 ---
+   128: 	qp.add_to_group("quest_points")
+   129: 	qsm.all_quest_points[q_id] = qp
+>> 130: 	if not mermaid.no_dialogue_left.is_connected(qp.interact_with_quest): mermaid.no_dialogue_left.connect(qp.interact_with_quest)
+   131: 	qp.refresh_state.call_deferred()
+   132: 
+
+==================================================================
+5. create_tween() CALL SITES (CHECK FOR EARLY RETURN OR EMPTY LOOP)
+==================================================================
+
+--- mods-unpacked\gareth-bouncing_ball_mod\mods-unpacked\gareth-bouncing_ball_mod\scripts\bouncing_ball_equip.gd : line 82 ---
+    80: 		var orig_pos = weapon_visual.position
+    81: 		weapon_visual.position -= dir * 3.0
+>>  82: 		var tween = player.create_tween()
+    83: 		tween.tween_property(weapon_visual, "position", orig_pos, 0.08)
+    84: 
+    85: 	var proj_script = load("res://mods-unpacked/gareth-bouncing_ball_mod/scripts/bouncing_ball_projectile.gd")
+    86: 	var proj := CharacterBody2D.new()
+    87: 	proj.set_script(proj_script)
+    88: 
+    89: 	var dmg_mult: float = 1.0 + _get_passive_stat("ball_blast_damage")
+    90: 	proj.damage = damage * dmg_mult
+
+--- mods-unpacked\gareth-bouncing_ball_mod\mods-unpacked\gareth-bouncing_ball_mod\scripts\bouncing_ball_projectile.gd : line 161 ---
+   159: 	if parent:
+   160: 		parent.add_child(ring)
+>> 161: 		var tween = ring.create_tween()
+   162: 		if tween:
+   163: 			tween.set_parallel(true)
+   164: 			ring.scale = Vector2(0.15, 0.15)
+   165: 			tween.tween_property(ring, "scale", Vector2(1.0, 1.0), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+   166: 			tween.tween_property(ring, "modulate:a", 0.0, 0.24)
+   167: 			tween.set_parallel(false)
+   168: 			tween.tween_callback(ring.queue_free)
+
+--- mods-unpacked\gareth-chrono_industrialist_mod\mods-unpacked\gareth-chrono_industrialist_mod\scripts\chrono_industrialist_equip.gd : line 93 ---
+    91: 	if weapon_visual and is_instance_valid(weapon_visual):
+    92: 		weapon_visual.position -= dir * 3.0
+>>  93: 		var tween = player.create_tween()
+    94: 		tween.tween_property(weapon_visual, "position", Vector2(4, 2), 0.05)
+    95: 
+    96: 	var tilemap = player.tilemap
+    97: 	if not tilemap:
+    98: 		return
+    99: 
+   100: 	var is_stasis_shockwave: bool = (_strike_count % 10 == 0)
+   101: 	var dmg_mult: float = 1.0 + _get_passive_stat("chrono_shockwave_damage")
+
+--- mods-unpacked\gareth-chrono_industrialist_mod\mods-unpacked\gareth-chrono_industrialist_mod\scripts\chrono_industrialist_equip.gd : line 145 ---
+   143: 	parent.add_child(ripple)
+   144: 
+>> 145: 	var tween = parent.create_tween()
+   146: 	tween.tween_property(ripple, "scale", Vector2(3.5, 3.5), 0.14)
+   147: 	tween.tween_property(ripple, "modulate:a", 0.0, 0.14)
+   148: 	tween.tween_callback(ripple.queue_free)
+
+--- mods-unpacked\gareth-debt_executioner_mod\mods-unpacked\gareth-debt_executioner_mod\scripts\debt_executioner_equip.gd : line 97 ---
+    95: 	if weapon_visual and is_instance_valid(weapon_visual):
+    96: 		weapon_visual.position -= dir * 2.0
+>>  97: 		var tween = player.create_tween()
+    98: 		tween.tween_property(weapon_visual, "position", Vector2(4, 2), 0.04)
+    99: 
+   100: 	var tilemap = player.tilemap
+   101: 	if not tilemap:
+   102: 		return
+   103: 
+   104: 	var dmg_mult: float = 1.0 + _get_passive_stat("exec_damage")
+   105: 	var eff_dmg: float = damage * dmg_mult
+
+--- mods-unpacked\gareth-debt_executioner_mod\mods-unpacked\gareth-debt_executioner_mod\scripts\debt_executioner_equip.gd : line 141 ---
+   139: 	parent.add_child(tracer)
+   140: 
+>> 141: 	var tween = parent.create_tween()
+   142: 	tween.tween_property(tracer, "modulate:a", 0.0, 0.06)
+   143: 	tween.tween_callback(tracer.queue_free)
+   144: 
+   145: func _spawn_spark(player: Node2D, at_pos: Vector2) -> void:
+   146: 	var parent = player.get_parent()
+   147: 	if not parent:
+   148: 		parent = player
+   149: 	var spark := Line2D.new()
+
+--- mods-unpacked\gareth-debt_executioner_mod\mods-unpacked\gareth-debt_executioner_mod\scripts\debt_executioner_equip.gd : line 158 ---
+   156: 		spark.add_point(at_pos + Vector2(cos(ang), sin(ang)) * 4.0)
+   157: 	parent.add_child(spark)
+>> 158: 	var tween = parent.create_tween()
+   159: 	tween.tween_property(spark, "scale", Vector2(1.8, 1.8), 0.06)
+   160: 	tween.tween_callback(spark.queue_free)
+
+--- mods-unpacked\gareth-donkey_kong_mod\mods-unpacked\gareth-donkey_kong_mod\scripts\gorilla_surface_spawner.gd : line 132 ---
+   130: 			bonk.play()
+   131: 
+>> 132: 			var tw = p_node.create_tween()
+   133: 			tw.tween_interval(2.5)
+   134: 			tw.tween_callback(func():
+   135: 				if is_instance_valid(p_node):
+   136: 					if "able_to_mine" in p_node:
+   137: 						p_node.able_to_mine = true
+   138: 					if p_node.has_node("StateMachine"):
+   139: 						p_node.get_node("StateMachine").set_physics_process(true)
+   140: 				toast.queue_free()
+
+--- mods-unpacked\gareth-donkey_kong_mod\mods-unpacked\gareth-donkey_kong_mod\scripts\gorilla_surface_spawner.gd : line 149 ---
+   147: 
+   148: 	scene.add_child(barrel)
+>> 149: 	var b_tween = barrel.create_tween()
+   150: 	b_tween.parallel().tween_property(barrel, "global_position:x", 160.0, 4.0)
+   151: 	b_tween.parallel().tween_property(barrel, "global_position:y", 680.0, 6.0)
+   152: 	b_tween.parallel().tween_property(barrel, "rotation", 14.0, 6.0)
+   153: 	b_tween.tween_callback(barrel.queue_free)
+
+--- mods-unpacked\gareth-emergency_deposit_mod\mods-unpacked\gareth-emergency_deposit_mod\scripts\emergency_deposit_controller.gd : line 217 ---
+   215:     if banked_entries.is_empty():
+   216:         return
+>> 217:     var tween := stockpile.create_tween()
+   218:     for entry in banked_entries:
+   219:         stockpile.call("sendItemToInventory", entry["item"], int(entry["count"]), tween)
+   220:     if tween and tween.is_valid() and not tween.is_running():
+   221:         tween.kill()
+
+--- mods-unpacked\gareth-grav_dreadnought_mod\mods-unpacked\gareth-grav_dreadnought_mod\scripts\grav_dreadnought_equip.gd : line 184 ---
+   182: 	parent.add_child(ring)
+   183: 
+>> 184: 	var tween = parent.create_tween()
+   185: 	tween.tween_property(ring, "scale", Vector2(2.4, 2.4), 0.10)
+   186: 	tween.tween_property(ring, "modulate:a", 0.0, 0.10)
+   187: 	tween.tween_callback(ring.queue_free)
+
+--- mods-unpacked\gareth-grenade_mod\mods-unpacked\gareth-grenade_mod\scripts\bouncing_grenade.gd : line 62 ---
+    60: 	_audio.play()
+    61: 	visible = false
+>>  62: 	var t = get_tree().create_tween()
+    63: 	t.tween_interval(0.6)
+    64: 	t.tween_callback(queue_free)
+
+--- mods-unpacked\gareth-jedi_class_mod\mods-unpacked\gareth-jedi_class_mod\scripts\jedi_saber_equip.gd : line 95 ---
+    93: 		_swing_animating = true
+    94: 		weapon_visual.rotation = base_angle - 1.1
+>>  95: 		var tween = player.create_tween()
+    96: 		tween.tween_property(weapon_visual, "rotation", base_angle + 1.1, 0.09)
+    97: 		tween.tween_callback(func(): _swing_animating = false)
+    98: 
+    99: 	var tilemap = player.tilemap
+   100: 	if not tilemap:
+   101: 		return
+   102: 
+   103: 	var dmg_mult: float = 1.0 + _get_passive_stat("jedi_saber_damage")
+
+--- mods-unpacked\gareth-jedi_class_mod\mods-unpacked\gareth-jedi_class_mod\scripts\jedi_saber_equip.gd : line 136 ---
+   134: 	parent.add_child(arc)
+   135: 
+>> 136: 	var tween = parent.create_tween()
+   137: 	tween.tween_property(arc, "modulate:a", 0.0, 0.08)
+   138: 	tween.tween_callback(arc.queue_free)
+
+--- mods-unpacked\gareth-knight_class_mod\mods-unpacked\gareth-knight_class_mod\scripts\knight_sword_equip.gd : line 96 ---
+    94: 	if sword_visual and is_instance_valid(sword_visual):
+    95: 		var center_angle: float = dir.angle()
+>>  96: 		var tween = player.create_tween()
+    97: 		sword_visual.rotation = center_angle - deg_to_rad(65)
+    98: 		var tween_time: float = max(0.04, 0.14 / speed_mult)
+    99: 		tween.tween_property(sword_visual, "rotation", center_angle + deg_to_rad(65), tween_time)
+   100: 		tween.tween_callback(func(): is_swinging = false)
+   101: 
+   102: 	var tilemap = player.tilemap
+   103: 	if tilemap:
+   104: 		var cells_damaged: Array[Vector2i] = []
+
+--- mods-unpacked\gareth-leaderboard_mod\mods-unpacked\gareth-leaderboard_mod\scripts\record_celebrator.gd : line 17 ---
+    15: 	tree.root.add_child(toast)
+    16: 
+>>  17: 	var tw = tree.create_tween()
+    18: 	tw.tween_interval(4.0)
+    19: 	tw.tween_callback(toast.queue_free)
+
+--- mods-unpacked\gareth-scrap_and_delivery_mod\mods-unpacked\gareth-scrap_and_delivery_mod\scripts\amazon_delivery_manager.gd : line 360 ---
+   358: 
+   359: 	var target_y = p.global_position.y - 12.0
+>> 360: 	var tween = tree.create_tween()
+   361: 	tween.tween_property(crate, "global_position:y", target_y, 1.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+   362: 	tween.tween_callback(func():
+   363: 		if item.itemBuyEffect:
+   364: 			# Prevent double-charge cash checks from failing inside buy_effect
+   365: 			var original_price = 0.0
+   366: 			if "itemBuyPrice" in item:
+   367: 				original_price = item.itemBuyPrice
+   368: 				item.itemBuyPrice = 0.0
+
+--- mods-unpacked\gareth-scrap_and_delivery_mod\mods-unpacked\gareth-scrap_and_delivery_mod\scripts\amazon_delivery_manager.gd : line 464 ---
+   462: 		var tree = get_tree()
+   463: 		if tree:
+>> 464: 			var tw = tree.create_tween()
+   465: 			tw.tween_interval(3.0)
+   466: 			tw.tween_callback(func():
+   467: 				if is_instance_valid(toast_label):
+   468: 					toast_label.visible = false
+   469: 			)
+   470: 
+   471: 
+   472: 
+
+--- mods-unpacked\gareth-sinclairity_class_mod\mods-unpacked\gareth-sinclairity_class_mod\scripts\sinclairity_equip.gd : line 150 ---
+   148: 		spark.add_point(at_pos + Vector2(cos(ang), sin(ang)) * 4.0)
+   149: 	parent.add_child(spark)
+>> 150: 	var tween = parent.create_tween()
+   151: 	tween.tween_property(spark, "scale", Vector2(2.0, 2.0), 0.08)
+   152: 	tween.tween_callback(spark.queue_free)
+
+--- mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\entities\MagmaSiphon.gd : line 342 ---
+   340: 	
+   341: 	# Expanding Shockwave Ring
+>> 342: 	var tw = create_tween()
+   343: 	fx_radius = 8.0
+   344: 	fx_alpha = 1.0
+   345: 	var target_radius = 120.0 if is_explosion else 75.0
+   346: 	tw.tween_property(self, "fx_radius", target_radius, 0.52).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+   347: 	tw.parallel().tween_property(self, "fx_alpha", 0.0, 0.52)
+   348: 	tw.tween_callback(func(): queue_redraw())
+   349: 
+   350: func _draw() -> void:
+
+--- mods-unpacked\gareth-tectonic_fracker_mod\mods-unpacked\gareth-tectonic_fracker_mod\scripts\tectonic_fracker_equip.gd : line 93 ---
+    91: 		var orig_pos = weapon_visual.position
+    92: 		weapon_visual.position -= dir * 5.0
+>>  93: 		var tween = player.create_tween()
+    94: 		tween.tween_property(weapon_visual, "position", orig_pos, 0.08)
+    95: 
+    96: 	var tilemap = player.tilemap
+    97: 	if not tilemap:
+    98: 		return
+    99: 
+   100: 	var max_reach: float = 140.0
+   101: 	var hit_cell = null
+
+--- mods-unpacked\gareth-tectonic_fracker_mod\mods-unpacked\gareth-tectonic_fracker_mod\scripts\tectonic_fracker_equip.gd : line 161 ---
+   159: 	parent.add_child(beam)
+   160: 
+>> 161: 	var tween = parent.create_tween()
+   162: 	tween.set_parallel(true)
+   163: 	tween.tween_property(beam, "width", 14.0, 0.12)
+   164: 	tween.tween_property(beam, "modulate:a", 0.0, 0.12)
+   165: 	tween.set_parallel(false)
+   166: 	tween.tween_callback(beam.queue_free)
+   167: 
+   168: func _spawn_impact_ring(player: Node2D, at_pos: Vector2) -> void:
+   169: 	var parent = player.get_parent()
+
+--- mods-unpacked\gareth-tectonic_fracker_mod\mods-unpacked\gareth-tectonic_fracker_mod\scripts\tectonic_fracker_equip.gd : line 182 ---
+   180: 	parent.add_child(ring)
+   181: 
+>> 182: 	var tween = parent.create_tween()
+   183: 	tween.set_parallel(true)
+   184: 	tween.tween_property(ring, "scale", Vector2(3.5, 3.5), 0.16)
+   185: 	tween.tween_property(ring, "modulate:a", 0.0, 0.16)
+   186: 	tween.set_parallel(false)
+   187: 	tween.tween_callback(ring.queue_free)
+
+--- mods-unpacked\gareth-teletubbies_mod\mods-unpacked\gareth-teletubbies_mod\extensions\scenes\tilemaps\tile_map_manager.hooks.gd : line 29 ---
+    27: 
+    28: 	# Gentle sky bobbing
+>>  29: 	var tw = baby_sun.create_tween().set_loops()
+    30: 	tw.tween_property(spr, "rotation", 0.15, 3.0)
+    31: 	tw.tween_property(spr, "rotation", -0.15, 3.0)
+    32: 
+    33: 
+
+--- mods-unpacked\gareth-void_siphon_mod\mods-unpacked\gareth-void_siphon_mod\scripts\void_siphon_equip.gd : line 129 ---
+   127: 	parent.add_child(ring)
+   128: 
+>> 129: 	var tween = parent.create_tween()
+   130: 	tween.set_parallel(true)
+   131: 	tween.tween_property(ring, "scale", Vector2(0.1, 0.1), 0.18)
+   132: 	tween.tween_property(ring, "modulate:a", 0.0, 0.18)
+   133: 	tween.set_parallel(false)
+   134: 	tween.tween_callback(ring.queue_free)
+
+==================================================================
+6. ACTIVE STEAM MODS FOLDER & THIRD-PARTY .ZIP INSPECTION (READ-ONLY)
+==================================================================
+Active game mods folder: C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods
+Installed mod zips (70):
+  - der_floh-effect_spread_mod.zip (6.5 KB, LastWrite: 2026-09-06 18:37:19)
+  - der_floh-game_limits_mod.zip (11.2 KB, LastWrite: 2026-09-06 18:37:19)
+  - der_floh-no_holes_mod.zip (4.1 KB, LastWrite: 2026-09-06 18:37:19)
+  - der_floh-ore_value_mod.zip (7.3 KB, LastWrite: 2026-09-06 18:37:19)
+  - der_floh-passive_drop_mod.zip (12.5 KB, LastWrite: 2026-09-13 12:41:59)
+  - der_floh-pickaxeaoe_mod.zip (4.3 KB, LastWrite: 2026-09-06 18:37:19)
+  - gareth-abyssal_trench_mod.zip (19.1 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-auto_ladder_mod.zip (1.8 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-beyond_onyx_mod.zip (4.4 KB, LastWrite: 2026-11-23 20:38:34)
+  - gareth-bouncing_ball_mod.zip (15.1 KB, LastWrite: 2026-11-23 17:22:27)
+  - gareth-buyable_vacuums_mod.zip (6.2 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-chest_variance_mod.zip (4.0 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-chrono_industrialist_mod.zip (13.9 KB, LastWrite: 2026-11-23 17:22:27)
+  - gareth-collector_priority_mod.zip (3.1 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-custom_classes_mod.zip (5.6 KB, LastWrite: 2026-11-23 20:24:04)
+  - gareth-debt_executioner_mod.zip (13.4 KB, LastWrite: 2026-11-23 17:22:27)
+  - gareth-diagonal_map_mod.zip (4.0 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-donkey_kong_mod.zip (3.3 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-dual_multipliers_mod.zip (6.4 KB, LastWrite: 2026-11-23 20:21:13)
+  - gareth-elemental_airstrikes_mod.zip (9.6 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-elemental_transmutation_mod.zip (3.7 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-emergency_deposit_mod.zip (4.0 KB, LastWrite: 2026-11-25 17:08:00)
+  - gareth-employee_passives_mod.zip (4.0 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-endgame_arsenal_mod.zip (3.0 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-excavation_frenzy_mod.zip (3.3 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-game_speed_mod.zip (2.9 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-grav_dreadnought_mod.zip (13.8 KB, LastWrite: 2026-11-23 17:22:28)
+  - gareth-grenade_mod.zip (23.2 KB, LastWrite: 2026-11-23 17:22:28)
+  - gareth-hardware_booster_mod.zip (3.2 KB, LastWrite: 2026-11-04 17:09:51)
+  - gareth-heavy_bombs_mod.zip (3.5 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-heavy_turrets_mod.zip (4.9 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-henry_the_hoover_mod.zip (3.1 KB, LastWrite: 2026-11-02 18:47:36)
+  - gareth-hydrogen_bomb_mod.zip (21.8 KB, LastWrite: 2026-11-23 17:22:28)
+  - gareth-infini_platform_mod.zip (5.3 KB, LastWrite: 2026-11-01 12:51:34)
+  - gareth-jedi_class_mod.zip (12.4 KB, LastWrite: 2026-11-23 20:14:44)
+  - gareth-knight_class_mod.zip (20.0 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-laser_beam_mod.zip (4.9 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-leaderboard_mod.zip (8.9 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-living_canvas_mod.zip (3,009.8 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-lost_expedition_mod.zip (12.4 KB, LastWrite: 2026-11-25 17:12:20)
+  - gareth-martial_legends_mod.zip (12.4 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-mod_manager_mod.zip (32.3 KB, LastWrite: 2026-11-25 17:48:18)
+  - gareth-mod_settings_mod.zip (5.2 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-more_collectors_mod.zip (7.8 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-more_drills_mod.zip (6.8 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-more_employees_mod.zip (10.4 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-more_inventory_slots_mod.zip (15.6 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-more_inventory_stacks_mod.zip (9.4 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-more_layer_shifts_mod.zip (7.8 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-more_mortars_mod.zip (6.4 KB, LastWrite: 2026-11-01 12:51:35)
+  - gareth-more_nukes_mod.zip (20.4 KB, LastWrite: 2026-11-23 17:22:28)
+  - gareth-more_vacuum_quests_mod.zip (9.1 KB, LastWrite: 2026-11-23 20:17:24)
+  - gareth-multisave_mod.zip (12.1 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-neutron_bomb_mod.zip (20.9 KB, LastWrite: 2026-11-23 17:22:28)
+  - gareth-plasma_raygun_mod.zip (3.2 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-prospectors_beacon_mod.zip (4.3 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-reach_expansion_mod.zip (3.3 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-scrap_and_delivery_mod.zip (7.8 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-seismic_hazards_mod.zip (3.4 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-sinclairity_class_mod.zip (13.4 KB, LastWrite: 2026-11-23 17:22:28)
+  - gareth-tank_arsenal_mod.zip (43.5 KB, LastWrite: 2026-11-25 17:12:20)
+  - gareth-tectonic_faultline_mod.zip (20.5 KB, LastWrite: 2026-11-25 17:12:20)
+  - gareth-tectonic_fracker_mod.zip (14.4 KB, LastWrite: 2026-11-23 17:22:28)
+  - gareth-tick_upgrade_mod.zip (2.9 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-vacuum_depot_mod.zip (4.0 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-void_siphon_mod.zip (13.9 KB, LastWrite: 2026-11-23 17:22:28)
+  - gareth-water_spirit_mod.zip (23.3 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-weapon_stacker_mod.zip (4.7 KB, LastWrite: 2026-11-01 12:51:36)
+  - gareth-weapon_workers_mod.zip (19.9 KB, LastWrite: 2026-11-25 17:40:53)
+  - NanobotZ-AutoPassiveChooser.zip (12.3 KB, LastWrite: 2026-11-02 16:59:45)
+
+Scanning installed .zip scripts for 'execute_next' + 'await' or 'move_child'...
+  [ZIP HIT] der_floh-effect_spread_mod.zip -> mods-unpacked/der_floh-effect_spread_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L7: chain.execute_next()
+      L12: settings.tab_container.add_child(tab_node)
+  [ZIP HIT] der_floh-effect_spread_mod.zip -> mods-unpacked/der_floh-effect_spread_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L32: chain.execute_next([idx, tile_properties])
+  [ZIP HIT] der_floh-game_limits_mod.zip -> mods-unpacked/der_floh-game_limits_mod/extensions/scenes/equipment/electric_shock.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L14: chain.execute_next([_delta])
+      L53: # Vanilla method fully replaced — chain.execute_next() intentionally omitted.
+  [ZIP HIT] der_floh-game_limits_mod.zip -> mods-unpacked/der_floh-game_limits_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L7: chain.execute_next()
+      L12: settings.tab_container.add_child(tab_node)
+  [ZIP HIT] der_floh-game_limits_mod.zip -> mods-unpacked/der_floh-game_limits_mod/extensions/scenes/ManagersInScene/mortar_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L13: chain.execute_next([pos, dmg])
+      L37: mm.add_child(instance)
+      L68: # chain.execute_next() intentionally omitted — this fully replaces vanilla
+  [ZIP HIT] der_floh-game_limits_mod.zip -> mods-unpacked/der_floh-game_limits_mod/extensions/scenes/tilemaps/tile_map_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L16: chain.execute_next()
+      L61: # chain.execute_next() intentionally omitted — this fully replaces vanilla
+  [ZIP HIT] der_floh-game_limits_mod.zip -> mods-unpacked/der_floh-game_limits_mod/extensions/scripts/PauseMenu.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L8: chain.execute_next()
+      L18: chain.execute_next()
+  [ZIP HIT] der_floh-no_holes_mod.zip -> mods-unpacked/der_floh-no_holes_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L34: chain.execute_next([noise])
+  [ZIP HIT] der_floh-ore_value_mod.zip -> mods-unpacked/der_floh-ore_value_mod/extensions/scenes/Interfaces/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L7: chain.execute_next()
+      L12: settings.tab_container.add_child(tab_node)
+  [ZIP HIT] der_floh-ore_value_mod.zip -> mods-unpacked/der_floh-ore_value_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L7: chain.execute_next()
+      L12: settings.tab_container.add_child(tab_node)
+  [ZIP HIT] der_floh-passive_drop_mod.zip -> mods-unpacked/der_floh-passive_drop_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L7: chain.execute_next()
+      L12: settings.tab_container.add_child(tab_node)
+  [ZIP HIT] der_floh-passive_drop_mod.zip -> mods-unpacked/der_floh-passive_drop_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L32: chain.execute_next([idx, tile_properties])
+      L96: chain.execute_next([current_block_chest_locations])
+  [ZIP HIT] der_floh-passive_drop_mod.zip -> mods-unpacked/der_floh-passive_drop_mod/extensions/scripts/Chest.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L9: chain.execute_next()
+  [ZIP HIT] der_floh-pickaxeaoe_mod.zip -> mods-unpacked/der_floh-pickaxeaoe_mod/extensions/scripts/StateMachine/Player2/player_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L30: chain.execute_next()
+      L97: # chain.execute_next() is intentionally omitted — this fully replaces the vanilla method.
+  [ZIP HIT] gareth-abyssal_trench_mod.zip -> mods-unpacked/gareth-abyssal_trench_mod/extensions/scenes/Interfaces/Menus/level_select.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-abyssal_trench_mod.zip -> mods-unpacked/gareth-abyssal_trench_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-abyssal_trench_mod.zip -> mods-unpacked/gareth-abyssal_trench_mod/extensions/scripts/Game.hooks.gd | execute_next=True, await=True, move_child=False, create_tween=False
+      L10: await chain.execute_next([target, targetPosition])
+  [ZIP HIT] gareth-auto_ladder_mod.zip -> mods-unpacked/gareth-auto_ladder_mod/extensions/scripts/tile_map_layer_main.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-bouncing_ball_mod.zip -> mods-unpacked/gareth-bouncing_ball_mod/scripts/bouncing_ball_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-bouncing_ball_mod.zip -> mods-unpacked/gareth-bouncing_ball_mod/scripts/bouncing_ball_projectile.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-buyable_vacuums_mod.zip -> mods-unpacked/gareth-buyable_vacuums_mod/extensions/scripts/equipment_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-chest_variance_mod.zip -> mods-unpacked/gareth-chest_variance_mod/extensions/scripts/Chest.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-chrono_industrialist_mod.zip -> mods-unpacked/gareth-chrono_industrialist_mod/scripts/chrono_industrialist_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-collector_priority_mod.zip -> mods-unpacked/gareth-collector_priority_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-collector_priority_mod.zip -> mods-unpacked/gareth-collector_priority_mod/extensions/scripts/loot_drops.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-debt_executioner_mod.zip -> mods-unpacked/gareth-debt_executioner_mod/scripts/debt_executioner_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-diagonal_map_mod.zip -> mods-unpacked/gareth-diagonal_map_mod/extensions/scenes/Interfaces/Menus/level_select.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-diagonal_map_mod.zip -> mods-unpacked/gareth-diagonal_map_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-diagonal_map_mod.zip -> mods-unpacked/gareth-diagonal_map_mod/extensions/scripts/Game.hooks.gd | execute_next=True, await=True, move_child=False, create_tween=False
+      L9: await chain.execute_next([target, pos])
+  [ZIP HIT] gareth-donkey_kong_mod.zip -> mods-unpacked/gareth-donkey_kong_mod/scripts/gorilla_surface_spawner.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-dual_multipliers_mod.zip -> mods-unpacked/gareth-dual_multipliers_mod/extensions/resources/professions/scripts/profession.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-dual_multipliers_mod.zip -> mods-unpacked/gareth-dual_multipliers_mod/extensions/scenes/equipment/axe.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-dual_multipliers_mod.zip -> mods-unpacked/gareth-dual_multipliers_mod/extensions/scenes/equipment/battleaxe.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-dual_multipliers_mod.zip -> mods-unpacked/gareth-dual_multipliers_mod/extensions/scenes/Interfaces/in_game/choose_passive.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-dual_multipliers_mod.zip -> mods-unpacked/gareth-dual_multipliers_mod/extensions/scenes/Machinery/drill_bit_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-dual_multipliers_mod.zip -> mods-unpacked/gareth-dual_multipliers_mod/extensions/scripts/StateMachine/Player2/player_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-elemental_transmutation_mod.zip -> mods-unpacked/gareth-elemental_transmutation_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-emergency_deposit_mod.zip -> mods-unpacked/gareth-emergency_deposit_mod/scripts/emergency_deposit_controller.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-employee_passives_mod.zip -> mods-unpacked/gareth-employee_passives_mod/extensions/scenes/AutoMiners/employee_miner_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-employee_passives_mod.zip -> mods-unpacked/gareth-employee_passives_mod/extensions/scripts/loot_drops.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-employee_passives_mod.zip -> mods-unpacked/gareth-employee_passives_mod/extensions/scripts/LootCollectorUFO.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-excavation_frenzy_mod.zip -> mods-unpacked/gareth-excavation_frenzy_mod/extensions/scripts/StateMachine/Player2/player_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-grav_dreadnought_mod.zip -> mods-unpacked/gareth-grav_dreadnought_mod/scripts/grav_dreadnought_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-grenade_mod.zip -> mods-unpacked/gareth-grenade_mod/scripts/bouncing_grenade.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-hardware_booster_mod.zip -> mods-unpacked/gareth-hardware_booster_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-hardware_booster_mod.zip -> mods-unpacked/gareth-hardware_booster_mod/extensions/scenes/tilemaps/tile_map_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-hardware_booster_mod.zip -> mods-unpacked/gareth-hardware_booster_mod/extensions/scripts/LootCollectorUFO.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-henry_the_hoover_mod.zip -> mods-unpacked/gareth-henry_the_hoover_mod/extensions/scenes/equipment/vacuum_cleaner.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-jedi_class_mod.zip -> mods-unpacked/gareth-jedi_class_mod/scripts/jedi_saber_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-knight_class_mod.zip -> mods-unpacked/gareth-knight_class_mod/scripts/knight_sword_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-leaderboard_mod.zip -> mods-unpacked/gareth-leaderboard_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-leaderboard_mod.zip -> mods-unpacked/gareth-leaderboard_mod/extensions/scripts/MainMenu.hooks.gd | execute_next=True, await=False, move_child=True, create_tween=False
+      L4: chain.execute_next([])
+      L18: menu.add_child(modal)
+      L20: btn_grid.add_child(lb_btn)
+      L21: btn_grid.move_child(lb_btn, 3)
+  [ZIP HIT] gareth-leaderboard_mod.zip -> mods-unpacked/gareth-leaderboard_mod/scripts/record_celebrator.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-living_canvas_mod.zip -> mods-unpacked/gareth-living_canvas_mod/extensions/scenes/Interfaces/Menus/level_select.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-living_canvas_mod.zip -> mods-unpacked/gareth-living_canvas_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-living_canvas_mod.zip -> mods-unpacked/gareth-living_canvas_mod/extensions/scripts/Game.hooks.gd | execute_next=True, await=True, move_child=False, create_tween=False
+      L11: await chain.execute_next([target, targetPosition])
+  [ZIP HIT] gareth-lost_expedition_mod.zip -> mods-unpacked/gareth-lost_expedition_mod/extensions/scenes/Interfaces/Menus/level_select.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-lost_expedition_mod.zip -> mods-unpacked/gareth-lost_expedition_mod/extensions/scenes/Stages/management_screen.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-lost_expedition_mod.zip -> mods-unpacked/gareth-lost_expedition_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-lost_expedition_mod.zip -> mods-unpacked/gareth-lost_expedition_mod/extensions/scripts/Chest.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-lost_expedition_mod.zip -> mods-unpacked/gareth-lost_expedition_mod/extensions/scripts/Game.hooks.gd | execute_next=True, await=True, move_child=False, create_tween=False
+      L14: await chain.execute_next([target, targetPosition])
+  [ZIP HIT] gareth-martial_legends_mod.zip -> mods-unpacked/gareth-martial_legends_mod/extensions/resources/professions/scripts/martial_artist.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-martial_legends_mod.zip -> mods-unpacked/gareth-martial_legends_mod/extensions/scenes/equipment/boxing_gloves.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-martial_legends_mod.zip -> mods-unpacked/gareth-martial_legends_mod/extensions/scenes/equipment/kick.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/resources/BuyEffects/Scripts/AddToInventory.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/resources/Inventories/Scripts/Inventory.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scenes/Interfaces/in_game/choose_passive.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scenes/Interfaces/Management/equipment_shop.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scenes/Interfaces/Management/passive_bonuses.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scenes/Interfaces/Management/shop_item_card.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scenes/Interfaces/Menus/profession_select.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=True, create_tween=False
+      L4: chain.execute_next([])
+      L26: tab.add_child(margin)
+      L33: margin.add_child(vbox)
+      L41: header_bar.add_child(h_lbl)
+      L50: settings.add_child(view)
+      L52: header_bar.add_child(launch_full_btn)
+      L53: vbox.add_child(header_bar)
+      L56: vbox.add_child(sep)
+      L61: vbox.add_child(desc)
+      L63: tc.add_child(tab)
+      L67: tc.move_child(mm_tab, 6)
+      L77: tc.move_child(child, 7)
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scenes/Stages/management_screen.hooks.gd | execute_next=True, await=False, move_child=True, create_tween=False
+      L21: chain.execute_next([])
+      L31: chain.execute_next([])
+      L58: bar.add_child(search)
+      L72: bar.add_child(sort_btn)
+      L83: bar.add_child(chk)
+      L86: v_box.add_child(bar)
+      L87: v_box.move_child(bar, scroll.get_index())
+      L111: bar.add_child(search)
+      L122: bar.add_child(chk)
+      L125: v_box.add_child(bar)
+      L126: v_box.move_child(bar, scroll.get_index())
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Gvars.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scripts/MainMenu.hooks.gd | execute_next=True, await=False, move_child=True, create_tween=False
+      L4: chain.execute_next([])
+      L33: menu.add_child(plaque_container)
+      L40: plaque_container.add_child(chain_l)
+      L47: plaque_container.add_child(chain_r)
+      L71: wood_panel.add_child(plaque_label)
+      L73: plaque_container.add_child(wood_panel)
+      L93: menu.add_child(view)
+      L95: btn_grid.add_child(mod_btn)
+      L96: btn_grid.move_child(mod_btn, 2)
+      L108: menu.add_child(store_view)
+      L110: btn_grid.add_child(store_btn)
+      L111: btn_grid.move_child(store_btn, 3)
+      L122: menu.add_child(modal)
+      L124: btn_grid.add_child(lb_btn)
+      L125: btn_grid.move_child(lb_btn, 4)
+      L130: chain.execute_next([mode, prof, hard_modifier])
+      L147: chain.execute_next([mode, prof, hard_modifier])
+      L155: menu.add_child(view)
+      L157: chain.execute_next([mode, prof, hard_modifier])
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scripts/PauseMenu.hooks.gd | execute_next=True, await=False, move_child=True, create_tween=False
+      L4: chain.execute_next([])
+      L35: pause_menu.add_child(view)
+      L37: parent_box.add_child(mod_btn)
+      L39: parent_box.move_child(mod_btn, r_idx + 1)
+      L59: pause_menu.add_child(lb)
+      L61: parent_box.add_child(lb_btn)
+      L63: parent_box.move_child(lb_btn, m_idx + 1)
+  [ZIP HIT] gareth-mod_manager_mod.zip -> mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Stockpile.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-mod_settings_mod.zip -> mods-unpacked/gareth-mod_settings_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_collectors_mod.zip -> mods-unpacked/gareth-more_collectors_mod/extensions/resources/Employees/Scripts/employee_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_collectors_mod.zip -> mods-unpacked/gareth-more_collectors_mod/extensions/scenes/Interfaces/Management/employee_shop_tooltip.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_collectors_mod.zip -> mods-unpacked/gareth-more_collectors_mod/extensions/scenes/Interfaces/Management/organisation_chart_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_employees_mod.zip -> mods-unpacked/gareth-more_employees_mod/extensions/resources/Employees/Scripts/employee_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_employees_mod.zip -> mods-unpacked/gareth-more_employees_mod/extensions/scenes/Interfaces/Management/employee_level_icon_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_employees_mod.zip -> mods-unpacked/gareth-more_employees_mod/extensions/scenes/Interfaces/Management/employee_shop_tooltip.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_employees_mod.zip -> mods-unpacked/gareth-more_employees_mod/extensions/scenes/Interfaces/Management/organisation_chart_2.hooks.gd | execute_next=True, await=False, move_child=True, create_tween=False
+      L7: chain.execute_next([])
+      L22: chart.add_child(wrapper)
+      L23: chart.remove_child(vbox)
+      L24: wrapper.add_child(vbox)
+      L41: vbox.remove_child(r)
+      L61: vbox.add_child(r9)
+      L62: vbox.move_child(r9, 0)
+      L66: vbox.add_child(r8)
+      L67: vbox.move_child(r8, 1)
+      L71: vbox.add_child(r7)
+      L72: vbox.move_child(r7, 2)
+      L76: vbox.add_child(r6)
+      L77: vbox.move_child(r6, 3)
+      L98: row.add_child(icon)
+      L105: row.add_child(icon)
+      L112: row.add_child(icon)
+      L116: row.add_child(SPACER_SCENE.instantiate())
+      L122: chain.execute_next([])
+      L125: chain.execute_next([])
+      L158: chain.execute_next([])
+  [ZIP HIT] gareth-more_inventory_slots_mod.zip -> mods-unpacked/gareth-more_inventory_slots_mod/extensions/scenes/Interfaces/InventoryWindow.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_inventory_slots_mod.zip -> mods-unpacked/gareth-more_inventory_slots_mod/helpers/InventoryScrollHelper.gd | execute_next=False, await=False, move_child=True, create_tween=False
+      L43: parent.remove_child(window)
+      L44: parent.add_child(scroll)
+      L45: parent.move_child(scroll, idx)
+      L46: scroll.add_child(window)
+  [ZIP HIT] gareth-more_layer_shifts_mod.zip -> mods-unpacked/gareth-more_layer_shifts_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_vacuum_quests_mod.zip -> mods-unpacked/gareth-more_vacuum_quests_mod/extensions/resources/Quests/quest_rewards/reward_vacuum.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_vacuum_quests_mod.zip -> mods-unpacked/gareth-more_vacuum_quests_mod/extensions/scenes/NPCs/quest_scene_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-more_vacuum_quests_mod.zip -> mods-unpacked/gareth-more_vacuum_quests_mod/extensions/scripts/equipment_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-multisave_mod.zip -> mods-unpacked/gareth-multisave_mod/extensions/scripts/Gvars.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-multisave_mod.zip -> mods-unpacked/gareth-multisave_mod/extensions/scripts/MainMenu.hooks.gd | execute_next=True, await=False, move_child=True, create_tween=False
+      L4: chain.execute_next([])
+      L27: btn_grid.add_child(profile_btn)
+      L28: btn_grid.move_child(profile_btn, 1)
+      L53: menu.add_child(modal)
+  [ZIP HIT] gareth-plasma_raygun_mod.zip -> mods-unpacked/gareth-plasma_raygun_mod/extensions/scripts/StateMachine/Player2/player_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-prospectors_beacon_mod.zip -> mods-unpacked/gareth-prospectors_beacon_mod/extensions/scenes/tilemaps/tile_map_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-prospectors_beacon_mod.zip -> mods-unpacked/gareth-prospectors_beacon_mod/extensions/scripts/StateMachine/Player2/player_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-reach_expansion_mod.zip -> mods-unpacked/gareth-reach_expansion_mod/extensions/scenes/NPCs/quest_scene_manager.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-reach_expansion_mod.zip -> mods-unpacked/gareth-reach_expansion_mod/extensions/scenes/Stages/management_screen.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-reach_expansion_mod.zip -> mods-unpacked/gareth-reach_expansion_mod/extensions/scripts/Stockpile.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-scrap_and_delivery_mod.zip -> mods-unpacked/gareth-scrap_and_delivery_mod/extensions/scenes/Interfaces/InventoryWindow.hooks.gd | execute_next=True, await=False, move_child=True, create_tween=False
+      L4: chain.execute_next([])
+      L30: bar.add_child(btn_scrap_ores)
+      L43: bar.add_child(btn_open_amazon)
+      L45: parent.add_child(bar)
+      L46: parent.move_child(bar, grid.get_index())
+  [ZIP HIT] gareth-scrap_and_delivery_mod.zip -> mods-unpacked/gareth-scrap_and_delivery_mod/scripts/amazon_delivery_manager.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-seismic_hazards_mod.zip -> mods-unpacked/gareth-seismic_hazards_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-sinclairity_class_mod.zip -> mods-unpacked/gareth-sinclairity_class_mod/scripts/sinclairity_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-tank_arsenal_mod.zip -> mods-unpacked/gareth-tank_arsenal_mod/extensions/resources/EquipEffects/Scripts/tank.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-tank_arsenal_mod.zip -> mods-unpacked/gareth-tank_arsenal_mod/extensions/resources/professions/scripts/tanker.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-tank_arsenal_mod.zip -> mods-unpacked/gareth-tank_arsenal_mod/extensions/scenes/equipment/tank_bullet.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-tank_arsenal_mod.zip -> mods-unpacked/gareth-tank_arsenal_mod/extensions/scenes/Stages/management_screen.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-tectonic_faultline_mod.zip -> mods-unpacked/gareth-tectonic_faultline_mod/entities/MagmaSiphon.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-tectonic_faultline_mod.zip -> mods-unpacked/gareth-tectonic_faultline_mod/extensions/scenes/Interfaces/Menus/level_select.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-tectonic_faultline_mod.zip -> mods-unpacked/gareth-tectonic_faultline_mod/extensions/scenes/Stages/management_screen.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-tectonic_faultline_mod.zip -> mods-unpacked/gareth-tectonic_faultline_mod/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-tectonic_faultline_mod.zip -> mods-unpacked/gareth-tectonic_faultline_mod/extensions/scripts/Game.hooks.gd | execute_next=True, await=True, move_child=False, create_tween=False
+      L14: await chain.execute_next([target, targetPosition])
+  [ZIP HIT] gareth-tectonic_fracker_mod.zip -> mods-unpacked/gareth-tectonic_fracker_mod/scripts/tectonic_fracker_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-vacuum_depot_mod.zip -> mods-unpacked/gareth-vacuum_depot_mod/extensions/scenes/equipment/vacuum_cleaner.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-vacuum_depot_mod.zip -> mods-unpacked/gareth-vacuum_depot_mod/extensions/scripts/LootCollectorUFO.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-void_siphon_mod.zip -> mods-unpacked/gareth-void_siphon_mod/scripts/void_siphon_equip.gd | execute_next=False, await=False, move_child=False, create_tween=True
+  [ZIP HIT] gareth-weapon_stacker_mod.zip -> mods-unpacked/gareth-weapon_stacker_mod/extensions/resources/EquipEffects/Scripts/gun.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-weapon_stacker_mod.zip -> mods-unpacked/gareth-weapon_stacker_mod/extensions/resources/EquipEffects/Scripts/water_gun.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-weapon_workers_mod.zip -> mods-unpacked/gareth-weapon_workers_mod/extensions/scenes/Stages/management_screen.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-weapon_workers_mod.zip -> mods-unpacked/gareth-weapon_workers_mod/extensions/scripts/employee_spawner.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] gareth-weapon_workers_mod.zip -> mods-unpacked/gareth-weapon_workers_mod/extensions/scripts/Gvars.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+  [ZIP HIT] NanobotZ-AutoPassiveChooser.zip -> mods-unpacked/nanobotz-autopassivechooser/extensions/scenes/Interfaces/in_game/choose_passive.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L7: chain.execute_next([delta])
+      L59: player.add_child(effect_text)
+  [ZIP HIT] NanobotZ-AutoPassiveChooser.zip -> mods-unpacked/nanobotz-autopassivechooser/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L6: chain.execute_next()
+      L11: settings.tab_container.add_child(tab_node)
+  [ZIP HIT] NanobotZ-AutoPassiveChooser.zip -> mods-unpacked/nanobotz-autopassivechooser/extensions/scenes/tilemaps/tile_map_chunk.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L24: chain.execute_next([idx, tile_properties])
+  [ZIP HIT] NanobotZ-AutoPassiveChooser.zip -> mods-unpacked/nanobotz-autopassivechooser/extensions/scripts/Chest.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L14: player.add_child(effect_text)
+      L18: chain.execute_next()
+  [ZIP HIT] NanobotZ-AutoPassiveChooser.zip -> mods-unpacked/nanobotz-autopassivechooser/extensions/scripts/StateMachine/Player2/player_2.hooks.gd | execute_next=True, await=False, move_child=False, create_tween=False
+      L5: chain.execute_next()
+  [ZIP HIT] NanobotZ-AutoPassiveChooser.zip -> mods-unpacked/nanobotz-autopassivechooser/scenes/passive_order.gd | execute_next=False, await=False, move_child=True, create_tween=False
+      L41: grid.remove_child(child)
+      L142: grid.add_child(new_control)
+      L162: grid.move_child(control, new_pos)

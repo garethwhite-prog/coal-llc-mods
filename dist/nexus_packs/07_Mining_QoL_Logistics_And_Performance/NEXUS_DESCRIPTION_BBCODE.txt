@@ -1,0 +1,37 @@
+[size=4][b]Mining QoL, Logistics & Performance[/b][/size]
+Emergency ore teleportation beacon (F6/G), auto-ladders, infinite platforms, expanded reach and inventory, chest variance, elemental transmutation, prospector beacon, game speed controls, and chunk bounds protection.
+
+[size=3][b]Included Mods (11)[/b][/size]
+[list]
+[*] [b]gareth-emergency_deposit_mod[/b] (v1.0.1) - Emergency ore teleportation beacon: banks carried ore to the stockpile from anywhere in the mine, but only 25% survives transit.
+[*] [b]gareth-auto_ladder_mod[/b] (v1.0.0) - Automatically deploys ladders in the exact center column of the mine (or sky) when blocks are mined.
+[*] [b]gareth-infini_platform_mod[/b] (v1.0.0) - Adds the InfiniPlatform: builds a continuous bridge horizontally left and right across open gaps up to walls (max 200 blocks).
+[*] [b]gareth-reach_expansion_mod[/b] (v1.0.0) - Subtly expands the player's interaction and collection reach by 1 tile. Pick up ore, deposit at the stockpile, and converse with NPCs (like Tabatha the Mermaid) from further away. Appears as a rare, non-exponential upgrade in the bonus shop.
+[*] [b]gareth-more_inventory_slots_mod[/b] (v1.1.0) - Adds Tiers 4 through 10 of inventory slot expansions with exponentially scaling capacities (+20 to +250 slots) and prices, inserted directly after Slot 3.
+[*] [b]gareth-more_inventory_stacks_mod[/b] (v1.1.0) - Adds Tiers 7 through 16 of inventory stack upgrades, scaling from 75 Trillion up to 50 Septillion, inserted directly adjacent to Stack 6.
+[*] [b]gareth-chest_variance_mod[/b] (v1.0.0) - Dynamic chest tier variance, weighted class weapon seeding, and dangerous booby-trap explosions.
+[*] [b]gareth-elemental_transmutation_mod[/b] (v1.1.0) - When a tile with poison, fire or water effects is destroyed while still having ticks left, those effects spread to nearby ores in a configurable radius.
+[*] [b]gareth-prospectors_beacon_mod[/b] (v1.1.0) - When a tile with poison, fire or water effects is destroyed while still having ticks left, those effects spread to nearby ores in a configurable radius.
+[*] [b]gareth-game_speed_mod[/b] (v1.0.0) - Adjust game simulation speed (0.5x, 0.75x, 1.0x, 1.5x, 2.0x) via on-screen HUD or hotkeys ([ / ]), plus emergency day finish (F8).
+[*] [b]gareth-hardware_booster_mod[/b] (v1.0.0) - Accelerates terrain generation and heavy calculations using Godot 4 WorkerThreadPool across multi-core CPUs.
+[/list]
+
+[size=3][b]Installation (Vortex or Manual)[/b][/size]
+[list=1]
+[*]Install [url=https://www.nexusmods.com/coalllc/mods/28][b]Gareths Core Framework and Save Suite[/b][/url] first (required dependency).
+[*]Install either the [b]All-In-One (AIO)[/b] Main File or pick individual mod zips under Optional Files via [b]Vortex[/b] (with Der-Floh's Coal LLC Support extension), or extract [code]mods-unpacked/[/code] into your Coal LLC game directory.
+[/list]
+
+[size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+
+[size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] (Required Base)
+[*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics & Performance[/b][/url]
+[/list]

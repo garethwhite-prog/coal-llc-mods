@@ -1,0 +1,205 @@
+=== FIX QUESTPOINT.REFRESH_STATE NIL MONITORING ERROR ===
+Timestamp: 2026-11-30 15:57:16
+Repo: C:\Dev\coal-llc-mods | DryRun: False
+
+--- 1. Inspecting Vanilla quest_scene_manager.gd & quest_point.gd from _dump ---
+
+[VANILLA scenes/NPCs/quest_scene_manager.gd]
+    1: class_name QuestSceneManager
+    2: extends Control
+    3: 
+    4: const SIDE_QUEST = preload("res://scenes/Interfaces/in_game/side_quest.tscn")
+    5: 
+    6: var all_quest_points: Dictionary[QuestManager.Quests, QuestPoint]
+    7: var quest_manager: QuestManager
+    8: 
+    9: func _ready() -> void :
+   10:     await Engine.get_main_loop().process_frame
+   11:     quest_manager = Gvars.quest_manager
+   12:     quest_manager.quest_states_updated.connect(refresh_all_quest_points)
+   13:     for quest_point in get_tree().get_nodes_in_group("quest_points"):
+   14:         if quest_point is QuestPoint:
+   15:             all_quest_points[quest_point.quest] = quest_point
+   16:     refresh_all_quest_points()
+   17: 
+   18: 
+   19: func refresh_all_quest_points():
+   20:     var quests = Gvars.quest_manager.quests
+   21:     for quest in all_quest_points.keys():
+   22:         if quest in quests:
+   23:             all_quest_points[quest].state = quests[quest]["state"]
+   24:             all_quest_points[quest].count_so_far = quests[quest]["count_so_far"]
+   25:             all_quest_points[quest].refresh_state()
+   26:     quests_on_sidebar()
+   27: 
+   28: 
+   29: func quests_on_sidebar():
+   30:     for child in get_children():
+   31:         child.queue_free()
+   32:     for quest in all_quest_points.keys():
+   33:         if all_quest_points[quest].state == QuestManager.States.STARTED:
+   34:             var instance = SIDE_QUEST.instantiate()
+   35:             instance.quest_point = all_quest_points[quest]
+   36:             add_child(instance)
+
+[VANILLA scenes/NPCs/quest_point.gd]
+    1: class_name QuestPoint
+    2: extends Node2D
+    3: 
+    4: 
+    5: const QUEST_AVAILABLE = preload("res://assets/UI/quest_available.png")
+    6: const QUEST_COMPLETE = preload("res://assets/UI/quest_complete.png")
+    7: const QUEST_STARTED = preload("res://assets/UI/quest_started.png")
+    8: const QUEST_UNAVAILABLE = preload("res://assets/UI/quest_unavailable.png")
+    9: 
+   10: 
+   11: @export var quest: QuestManager.Quests
+   12: @export var quest_giver: NPC
+   13: @export_multiline var quest_start_dialogue: String
+   14: @export_multiline var quest_complete_dialogue: String
+   15: @export var quest_item: Item
+   16: @export var count_so_far: int
+   17: @export var count_required: int
+   18: @export var quest_reward: QuestReward
+   19: @export var state: QuestManager.States
+   20: 
+   21: @onready var quest_marker: Sprite2D = %QuestMarker
+   22: @onready var area: Area2D = %Area
+   23: @onready var quest_complete: AudioStreamPlayer2D = $QuestComplete
+   24: 
+   25: var _in_range: bool = false
+   26: var quest_manager: QuestManager
+   27: 
+   28: func _ready() -> void :
+   29:     quest_manager = Gvars.quest_manager
+   30:     quest_giver.no_dialogue_left.connect(interact_with_quest)
+   31:     apply_profession_effects()
+   32: 
+   33: 
+   34: func _physics_process(delta: float) -> void :
+   35:     global_position = quest_giver.global_position
+   36:     refresh_state()
+   37: 
+   38: 
+   39: 
+   40: 
+   41: 
+   42: func interact_with_quest():
+   43:     if quest_giver.is_giving_quest:
+   44:         match state:
+   45:             QuestManager.States.UNAVAILABLE_CHAIN:
+   46:                 pass
+   47:             QuestManager.States.UNAVAILABLE:
+   48:                 pass
+   49:             QuestManager.States.AVAILABLE:
+   50:                 play_dialogue(quest_start_dialogue, Dialogue.Emotion.NEUTRAL)
+   51:                 quest_giver.is_giving_quest = false
+   52:                 quest_manager.change_quest_state(quest, QuestManager.States.STARTED, count_so_far)
+   53:             QuestManager.States.STARTED:
+   54:                 var delivered_count: int = remove_items()
+   55:                 count_so_far += delivered_count
+   56:                 if count_so_far >= count_required:
+   57:                     play_dialogue(quest_complete_dialogue, Dialogue.Emotion.HAPPY)
+   58:                     quest_giver.is_giving_quest = false
+   59:                     quest_reward.reward()
+   60:                     quest_manager.change_quest_state(quest, QuestManager.States.COMPLETE, count_so_far)
+   61:                     quest_complete.play()
+   62:                 else:
+   63:                     quest_giver.is_giving_quest = false
+   64:                     quest_manager.change_quest_state(quest, QuestManager.States.STARTED, count_so_far)
+   65:             QuestManager.States.COMPLETE:
+   66:                 pass
+   67: 
+   68: 
+   69: func check_item_count() -> bool:
+   70:     var player_inventory: Inventory = load("res://resources/Inventories/PlayerInventory.tres")
+   71:     var item_count: int = player_inventory.count_item(quest_item)
+   72:     if item_count < (count_required - count_so_far):
+   73:         return false
+   74:     else:
+   75:         return true
+   76: 
+   77: 
+   78: func remove_items() -> int:
+   79:     var player_inventory: Inventory = load("res://resources/Inventories/PlayerInventory.tres")
+   80:     var item_count: int = player_inventory.count_item(quest_item)
+   81:     var delivery_count: int = 0
+   82:     if item_count < (count_required - count_so_far):
+   83:         delivery_count = item_count
+   84:     else:
+   85:         delivery_count = (count_required - count_so_far)
+   86:     player_inventory.sellFromInventory(quest_item, delivery_count)
+   87:     return delivery_count
+   88: 
+   89: 
+   90: func play_dialogue(text: String, emotion: Dialogue.Emotion):
+   91:     var dialogue: Dialogue = Dialogue.new()
+   92:     dialogue.character = quest_giver.character
+   93:     dialogue.dialogueText = text
+   94:     dialogue.emotion = emotion
+   95:     dialogue.is_repeated = false
+   96:     Bus.PlayDialogue.emit(dialogue)
+   97: 
+   98: 
+   99: func refresh_state():
+  100:     match state:
+  101:         QuestManager.States.UNAVAILABLE_CHAIN:
+  102:             area.monitoring = false
+  103:             quest_marker.visible = false
+  104:             quest_giver.quest_override = false
+  105:         QuestManager.States.UNAVAILABLE:
+  106:             area.monitoring = false
+  107:             quest_marker.visible = true
+  108:             quest_marker.texture = QUEST_UNAVAILABLE
+  109:             quest_giver.quest_override = false
+  110:         QuestManager.States.AVAILABLE:
+  111:             area.monitoring = true
+  112:             quest_marker.visible = true
+  113:             quest_marker.texture = QUEST_AVAILABLE
+  114:             quest_giver.quest_override = true
+  115:         QuestManager.States.STARTED:
+  116:             area.monitoring = true
+  117:             quest_marker.visible = true
+  118:             if check_item_count():
+  119:                 quest_marker.texture = QUEST_COMPLETE
+  120:                 quest_giver.quest_override = true
+  121:             else:
+  122:                 quest_marker.texture = QUEST_STARTED
+  123:                 quest_giver.quest_override = false
+  124:         QuestManager.States.COMPLETE:
+  125:             area.monitoring = false
+  126:             quest_marker.visible = false
+  127:             quest_giver.quest_override = false
+  128: 
+  129: 
+  130: func _on_area_body_entered(body: Node2D) -> void :
+  131:     if body is Player:
+  132:         _in_range = true
+  133: 
+  134: 
+  135: func _on_area_body_exited(body: Node2D) -> void :
+  136:     if body is Player:
+  137:         _in_range = false
+  138: 
+  139: 
+  140: func apply_profession_effects():
+  141:     var data = {
+  142:         "straight_to_stockpile": false
+  143:         }
+  144:     data = Gvars.profession._profession_effect(data)
+  145:     if data["straight_to_stockpile"]:
+  146:         quest_manager.change_quest_state(quest, QuestManager.States.UNAVAILABLE_CHAIN, count_so_far)
+
+  [VERIFIED] quest_point.gd:102 confirmed: area.monitoring = false
+
+--- 2. Patching quest_scene_manager.hooks.gd (gareth-more_vacuum_quests_mod) ---
+  [INDENT CHECK PASSED] Pure tab indentation verified on quest_scene_manager.hooks.gd
+  [PATCHED] mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd
+
+--- 3. Repacking gareth-more_vacuum_quests_mod.zip ---
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-more_vacuum_quests_mod.zip
+
+=== COMPLETE (No double-launch required: hooked method signatures unchanged!) ===

@@ -118,7 +118,7 @@ func _spawn_orbital_shell(player) -> void:
 	if weapon_visual and weapon_visual.texture:
 		shell_node.texture = weapon_visual.texture
 		shell_node.scale = Vector2(0.45, 0.45)
-	player.get_parent().add_child(shell_node)
+	player.get_parent().call_deferred("add_child", shell_node)
 
 	_orbiting_shells.append({
 		"node": shell_node,

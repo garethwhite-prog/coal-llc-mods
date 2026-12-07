@@ -27,7 +27,7 @@ func start(player, item):
 	beam_line.z_index = 50
 	beam_line.width = beam_width
 	beam_line.visible = false
-	player.get_parent().add_child(beam_line)
+	player.get_parent().call_deferred("add_child", beam_line)
 
 	if ResourceLoader.exists("res://assets/sound/sound effects/laser.wav"):
 		audio_player = AudioStreamPlayer2D.new()

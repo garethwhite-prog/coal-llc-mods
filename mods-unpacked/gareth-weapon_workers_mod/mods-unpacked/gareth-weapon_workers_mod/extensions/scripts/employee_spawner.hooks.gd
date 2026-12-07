@@ -4,6 +4,9 @@ const UNIT_SCRIPT_PATH := "res://mods-unpacked/gareth-weapon_workers_mod/scripts
 const MAX_ACTIVE_WEAPON_ENTITIES: int = 36
 
 func load_employees(chain: ModLoaderHookChain) -> void:
+    var _sp = chain.reference_object
+    if is_instance_valid(_sp) and ("employee_manager" in _sp) and _sp.employee_manager:
+        _sp.employee_manager.employees.erase(EmployeeLevel.EmployeeLevelNames.NOTHING)
     chain.execute_next([])
     var spawner = chain.reference_object
     if not is_instance_valid(spawner):

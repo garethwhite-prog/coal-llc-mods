@@ -3,16 +3,18 @@ extends Object
 const QUEST_POINT_SCENE = preload("res://scenes/NPCs/quest_point.tscn")
 const CUST_REWARD_SCRIPT = preload("res://mods-unpacked/gareth-more_vacuum_quests_mod/scripts/custom_vacuum_reward.gd")
 
+var _pending_qps: Dictionary = {}
+
 func _ready(chain: ModLoaderHookChain) -> void:
-	chain.execute_next([])
+	await chain.execute_next_async([])
 	var qsm := chain.reference_object as QuestSceneManager
-	if not qsm:
+	if not is_instance_valid(qsm):
 		return
 	_setup_extended_mermaid_quests(qsm)
 
 func refresh_all_quest_points(chain: ModLoaderHookChain) -> void:
 	var qsm := chain.reference_object as QuestSceneManager
-	if qsm:
+	if is_instance_valid(qsm):
 		_setup_extended_mermaid_quests(qsm)
 	chain.execute_next([])
 
@@ -99,6 +101,15 @@ func _setup_extended_mermaid_quests(qsm: QuestSceneManager) -> void:
 
 func _build_quest_point(qsm: QuestSceneManager, parent_node: Node, mermaid: NPC, q_id: int, target_lvl: int, next_q: int, gem_path: String, count_req: int, start_txt: String, end_txt: String) -> void:
 	var qp_name := "QuestPointTabatha%d" % (q_id - 94)
+	if qsm.all_quest_points.has(q_id) and is_instance_valid(qsm.all_quest_points[q_id]):
+		var existing_qp: QuestPoint = qsm.all_quest_points[q_id]
+		var qm_sync = Gvars.quest_manager
+		if qm_sync and qm_sync.quests.has(q_id):
+			existing_qp.state = qm_sync.quests[q_id]["state"]
+			existing_qp.count_so_far = qm_sync.quests[q_id]["count_so_far"]
+		return
+	if _pending_qps.has(q_id) and is_instance_valid(_pending_qps[q_id]):
+		return
 	if parent_node.has_node(qp_name):
 		return
 
@@ -124,9 +135,22 @@ func _build_quest_point(qsm: QuestSceneManager, parent_node: Node, mermaid: NPC,
 		qp.state = QuestManager.States.UNAVAILABLE_CHAIN
 		qp.count_so_far = 0
 
-	parent_node.call_deferred("add_child", qp)
+	if parent_node.is_node_ready():
+		parent_node.add_child(qp)
+		qp.add_to_group("quest_points")
+		qsm.all_quest_points[q_id] = qp
+		qp.refresh_state()
+	else:
+		_pending_qps[q_id] = qp
+		_finalize_qp_deferred.call_deferred(qsm, parent_node, qp, q_id)
+
+func _finalize_qp_deferred(qsm: QuestSceneManager, parent_node: Node, qp: QuestPoint, q_id: int) -> void:
+	_pending_qps.erase(q_id)
+	if not is_instance_valid(qsm) or not is_instance_valid(parent_node) or not is_instance_valid(qp):
+		if is_instance_valid(qp):
+			qp.queue_free()
+		return
+	parent_node.add_child(qp)
 	qp.add_to_group("quest_points")
 	qsm.all_quest_points[q_id] = qp
-	if not mermaid.no_dialogue_left.is_connected(qp.interact_with_quest): mermaid.no_dialogue_left.connect(qp.interact_with_quest)
-	qp.refresh_state.call_deferred()
-
+	qp.refresh_state()

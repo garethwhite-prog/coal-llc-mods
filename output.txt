@@ -1,1 +1,834 @@
---- 1. RESTORING MOD STORE VIEW (CANVASLAYER BASELINE) ---
+[INDENT CHECK PASSED] Pure tab indentation verified on mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd
+[PATCHED] C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd
+[REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-mod_manager_mod.zip
+[REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-mod_manager_mod.zip
+[REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-mod_manager_mod.zip
+[REPACKED ZIP] C:\Dev\coal-llc-mods\dist\gareth-mod_manager_mod.zip
+_Config Activity Rules = 
+DATATABLE(
+    "Scope",            STRING,
+    "Activity Channel", STRING,
+    "Rule Type",        STRING,
+    "Field",            STRING,
+    "Match Type",       STRING,
+    "Value",            STRING,
+    {
+        // --- GIVE HOPE ---
+        { "OneOff", "Give Hope",     "Include",           "CostCentre",    "Equals",    "Give Hope" },
+        { "OneOff", "Give Hope",     "Include",           "CostCentre",    "Equals",    "National Mob RI" },
+        { "OneOff", "Give Hope",     "Exclude",           "CampaignName",  "Contains",  "Regular giving" },
+        { "Both",   "Give Hope",     "Target",            "Channel",       "Equals",    "GIVE HOPE" },
+
+        { "RG",     "Give Hope",     "Include",           "CostCentre",    "Equals",    "Give Hope" },
+        { "RG",     "Give Hope",     "Include",           "CostCentre",    "Equals",    "National Mob RI" },
+        { "RG",     "Give Hope",     "Include",           "CampaignName",  "Contains",  "Give Hope" },
+        { "RG",     "Give Hope",     "Target Campaign",   "Channel",       "Equals",    "TCS ONLY CHANNELS (GIVE HOPE)" },
+
+        // --- CHRISTINGLE ---
+        { "OneOff", "Christingle",   "Include",           "CostCentre",    "Equals",    "RFD Inc-Christingle" },
+        { "OneOff", "Christingle",   "Include",           "CostCentre",    "Equals",    "RFD Christingle Gift Aid" },
+        { "OneOff", "Christingle",   "Include",           "ActivityName",  "Equals",    "Christingle" },
+        { "OneOff", "Christingle",   "Include",           "CampaignName",  "Contains",  "Christingle" },
+
+        { "RG",     "Christingle",   "Include",           "CostCentre",    "Equals",    "RFD Inc-Christingle" },
+        { "RG",     "Christingle",   "Include",           "CostCentre",    "Equals",    "RFD Christingle Gift Aid" },
+
+        // --- DRTV ---
+        { "Both",   "DRTV",          "Include",           "CostCentre",    "Equals",    "ATTRACTION - DRTV" },
+        { "Both",   "DRTV",          "Target",            "Channel",       "Equals",    "DRTV" },
+
+        // --- DOOR DROP ---
+        { "Both",   "Door Drop",     "Include",           "CostCentre",    "Equals",    "ATTRACTION - DOOR DROPS" },
+        { "Both",   "Door Drop",     "Include",           "CostCentre",    "Equals",    "DM-Door Drop" },
+        { "Both",   "Door Drop",     "Target",            "Channel",       "Equals",    "Door Drop" },
+
+        // --- PAM ---
+        { "Both",   "PAM",           "Include",           "CostCentre",    "Equals",    "ATTRACTION - PARTIALLY ADDRESSED MAIL" },
+        { "Both",   "PAM",           "Target",            "Channel",       "Equals",    "PAM" },
+
+        // --- FACE TO FACE ---
+        { "Both",   "Face to Face",  "Include",           "CostCentre",    "Equals",    "DM-Face to face" },
+        { "Both",   "Face to Face",  "Target",            "Channel",       "Equals",    "Fact to Face" },
+        { "Both",   "Face to Face",  "Target",            "Channel",       "Equals",    "Face to Face" },
+
+        // --- DM ---
+        { "Both",   "DM",            "Include",           "CostCentre",    "Equals",    "DM-Appeals" },
+        { "Both",   "DM",            "Include",           "CostCentre",    "Equals",    "Trust Mailing UNRES" },
+        { "Both",   "DM",            "Include",           "CampaignName",  "Contains",  "Newsletter" },
+        { "OneOff", "DM",            "Include",           "CampaignName",  "Contains",  "DMMV27F03" },
+        { "Both",   "DM",            "Include",           "CampaignName",  "Contains",  "DMMV27M03" },
+        { "Both",   "DM",            "Include",           "CampaignName",  "Contains",  "DMMV27M04" },
+        { "OneOff", "DM",            "Include",           "CampaignName",  "Contains",  "DMMV27F05" },
+        { "RG",     "DM",            "Include",           "CampaignName",  "Contains",  "DMMV27F04" },
+        { "RG",     "DM",            "Include",           "CampaignName",  "Contains",  "DMMV27F06" },
+        { "OneOff", "DM",            "Include",           "CampaignName",  "Contains",  "DMMV26M03" },
+        { "OneOff", "DM",            "Include",           "CampaignName",  "Contains",  "DMMV24M03" },
+        { "OneOff", "DM",            "Include",           "CampaignName",  "Contains",  "DMMV19B" },
+        { "Both",   "DM",            "Target",            "Channel",       "Equals",    "DM DONATIONS" },
+
+        // --- EMAIL ---
+        { "OneOff", "Email",         "Include",           "utm_medium",    "Equals",    "email" },
+        { "OneOff", "Email",         "Include",           "CampaignName",  "Contains",  "DMMV27E08" },
+        { "OneOff", "Email",         "Include",           "CampaignName",  "Contains",  "DMMV27E09" },
+        { "OneOff", "Email",         "Include",           "CampaignName",  "Contains",  "DMMV27E10" },
+        { "OneOff", "Email",         "Include",           "CampaignName",  "Contains",  "DMMV27E11" },
+        { "OneOff", "Email",         "Include",           "CampaignName",  "Contains",  "DMMV27E12" },
+        { "Both",   "Email",         "Target",            "Channel",       "Equals",    "EMAIL DONATIONS" },
+
+        { "RG",     "Email",         "Include",           "ChannelMedium", "Equals",    "Email" },
+
+        // --- ONLINE TOTAL ---
+        { "OneOff", "Online TOTAL",  "Include",           "utm_source",    "Not Blank", "" },
+        { "OneOff", "Online TOTAL",  "Include",           "en_page_id",    "Not Blank", "" },
+        { "OneOff", "Online TOTAL",  "Include",           "CostCentre",    "Equals",    "Christmas Digital" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CostCentre",    "Equals",    "Give Hope" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CostCentre",    "Equals",    "National Mob RI" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CostCentre",    "Equals",    "RFD Inc-Christingle" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CostCentre",    "Equals",    "RFD Christingle Gift Aid" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "ActivityName",  "Equals",    "Christingle" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Contains",  "Give Hope" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Contains",  "Christingle" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Equals",    "MDUNRES - P&P - Major Donor Unrestricted" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Equals",    "RFBX27 - Income from box collections 2026-27" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Equals",    "DMMV27E08 Christmas Appeal Email 1" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Equals",    "RFCE27LLH - London Landmarks Half Marathon 2027" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Equals",    "DMMV27F03 Christmas Main DM 2026 OO QR Code" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Contains",  "DMMV27F05" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Contains",  "DMMV27E09" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Contains",  "DMMV27E10" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Contains",  "DMMV27E11" },
+        { "OneOff", "Online TOTAL",  "Exclude",           "CampaignName",  "Contains",  "DMMV27E12" },
+        { "Both",   "Online TOTAL",  "Target",            "Channel",       "Equals",    "BEYOND CHANNELS" },
+        { "Both",   "Online TOTAL",  "Target",            "Channel",       "Equals",    "UNATTRIBUTED BEYOND" },
+
+        { "RG",     "Online TOTAL",  "Include",           "ChannelMedium", "Equals",    "Online/Web" },
+        { "RG",     "Online TOTAL",  "Exclude",           "CostCentre",    "Equals",    "Give Hope" },
+        { "RG",     "Online TOTAL",  "Exclude",           "CostCentre",    "Equals",    "National Mob RI" },
+        { "RG",     "Online TOTAL",  "Exclude",           "CampaignName",  "Contains",  "Give Hope" },
+
+        // --- LEGACY ---
+        { "Both",   "Legacy",        "Include",           "CampaignName",  "Contains",  "Legacy Donations" },
+
+        // --- HOUSE BOX ---
+        { "Both",   "House Box",     "Include",           "CampaignName",  "Contains",  "House Box" },
+        { "Both",   "House Box",     "Include",           "CampaignName",  "Contains",  "Box Collection" },
+
+        // --- LOTTERY ---
+        { "Both",   "Lottery",       "Include",           "CampaignName",  "Contains",  "Lottery" },
+
+        // --- P&P DONATIONS ---
+        { "Both",   "P&P Donations", "Include",           "CampaignName",  "Contains",  "P&P" },
+
+        // --- POST (with fail-safe exclusions) ---
+        { "Both",   "Post",          "Include",           "ChannelMedium", "Equals",    "Post" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "Give Hope" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "National Mob RI" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "RFD Inc-Christingle" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "RFD Christingle Gift Aid" },
+        { "Both",   "Post",          "Exclude",           "ActivityName",  "Equals",    "Christingle" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "Christingle" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "ATTRACTION - DRTV" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "ATTRACTION - DOOR DROPS" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "DM-Door Drop" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "ATTRACTION - PARTIALLY ADDRESSED MAIL" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "DM-Face to face" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "DM-Appeals" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "Trust Mailing UNRES" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "Newsletter" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27F03" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27M03" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27M04" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27F05" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27F04" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27F06" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV26M03" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV24M03" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV19B" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27E08" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27E09" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27E10" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27E11" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "DMMV27E12" },
+        { "Both",   "Post",          "Exclude",           "CostCentre",    "Equals",    "Christmas Digital" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "Legacy Donations" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "House Box" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "Box Collection" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "Lottery" },
+        { "Both",   "Post",          "Exclude",           "CampaignName",  "Contains",  "P&P" },
+
+        // --- OTHER (Catch-All) ---
+        { "Both",   "Other",         "Include Remainder", "",              "",          "" }
+    }
+)
+
+
+
+
+Activity Nr OneOff Donations (CTD) = VAR CurrentChannel = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR _SelectedDate  = MAX('Dim_Date'[Date])
+VAR _CampaignStart = DATE(2026, 11, 4)
+VAR _AllOneOffRules = FILTER('_Config Activity Rules', '_Config Activity Rules'[Scope] IN { "OneOff", "Both" })
+VAR _ChannelRules   = FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] = CurrentChannel && '_Config Activity Rules'[Rule Type] IN { "Include", "Include All", "Include Remainder", "Exclude" })
+VAR _HasIncludeAll       = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include All")))
+VAR _HasIncludeRemainder = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include Remainder")))
+VAR _HasAnyRules         = NOT(ISEMPTY(_ChannelRules))
+RETURN
+IF(
+	_SelectedDate < _CampaignStart,
+	BLANK(),
+	IF(
+		ISBLANK(CurrentChannel),
+		CALCULATE([Donations # OneOff], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= _CampaignStart, 'Dim_Date'[Date] <= _SelectedDate),
+		IF(
+			NOT(_HasAnyRules),
+			BLANK(),
+			VAR _ActiveCamps =
+				CALCULATETABLE(
+					SUMMARIZE('Fact_Donation', 'Dim_Campaign'[DimCampaignKey], 'Dim_Campaign'[CostCentre], 'Dim_Campaign'[ActivityName], 'Dim_Campaign'[CampaignName], 'Dim_Campaign'[ChannelMedium]),
+					REMOVEFILTERS('Dim_Date'),
+					'Dim_Date'[Date] >= _CampaignStart,
+					'Dim_Date'[Date] <= _SelectedDate
+				)
+			VAR _ActiveUtms =
+				CALCULATETABLE(
+					SUMMARIZE('Fact_Donation', 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]),
+					REMOVEFILTERS('Dim_Date'),
+					'Dim_Date'[Date] >= _CampaignStart,
+					'Dim_Date'[Date] <= _SelectedDate
+				)
+			RETURN
+				IF(
+					ISEMPTY(_ActiveCamps),
+					BLANK(),
+					VAR _OtherChannels = DISTINCT(SELECTCOLUMNS(FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] <> CurrentChannel && '_Config Activity Rules'[Rule Type] = "Include"), "OtherChannel", '_Config Activity Rules'[Activity Channel]))
+					VAR _ValidPairs =
+						FILTER(
+							CROSSJOIN(_ActiveCamps, _ActiveUtms),
+							VAR _CostCentre = 'Dim_Campaign'[CostCentre]
+							VAR _ActivityName = 'Dim_Campaign'[ActivityName]
+							VAR _CampaignName = 'Dim_Campaign'[CampaignName]
+							VAR _ChannelMedium = 'Dim_Campaign'[ChannelMedium]
+							VAR _UtmMedium = 'Fact_Donation'[utm_medium]
+							VAR _UtmSource = 'Fact_Donation'[utm_source]
+							VAR _EnPageIdRaw = 'Fact_Donation'[en_page_id]
+							VAR _EnPageId = IF(ISBLANK(_EnPageIdRaw), BLANK(), "" & _EnPageIdRaw)
+							VAR _MatchInc = NOT(ISEMPTY(FILTER(_ChannelRules,
+								VAR _IsInc = '_Config Activity Rules'[Rule Type] = "Include"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsInc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							VAR _MatchRem = IF(_HasIncludeRemainder, ISEMPTY(FILTER(_OtherChannels,
+								VAR _OtherCh = [OtherChannel]
+								VAR _OInc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+									VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Include"
+									VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+									VAR _Target = '_Config Activity Rules'[Value]
+									RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+								)))
+								VAR _OExc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+									VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Exclude"
+									VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+									VAR _Target = '_Config Activity Rules'[Value]
+									RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+								)))
+								RETURN _OInc && NOT(_OExc)
+							)), FALSE())
+							VAR _MatchExc = NOT(ISEMPTY(FILTER(_ChannelRules,
+								VAR _IsExc = '_Config Activity Rules'[Rule Type] = "Exclude"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsExc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							RETURN (_HasIncludeAll || _MatchInc || _MatchRem) && NOT(_MatchExc)
+						)
+					VAR _FilterTuples = SELECTCOLUMNS(_ValidPairs, "DimCampaignKey", 'Dim_Campaign'[DimCampaignKey], "utm_medium", 'Fact_Donation'[utm_medium], "utm_source", 'Fact_Donation'[utm_source], "en_page_id", 'Fact_Donation'[en_page_id])
+				RETURN
+					IF(
+						ISEMPTY(_FilterTuples),
+						BLANK(),
+						CALCULATE(
+							[Donations # OneOff],
+						REMOVEFILTERS('Dim_Date'),
+						'Dim_Date'[Date] >= _CampaignStart,
+						'Dim_Date'[Date] <= _SelectedDate,
+							KEEPFILTERS(TREATAS(_FilterTuples, 'Fact_Donation'[DimCampaignKey], 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]))
+						)
+					)
+				)
+		)
+	)
+)
+
+
+
+
+Activity Nr OneOff Donations (Month) = VAR CurrentChannel = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR _SelectedDate  = MAX('Dim_Date'[Date])
+VAR _MonthStart    = DATE(YEAR(_SelectedDate), MONTH(_SelectedDate), 1)
+VAR _AllOneOffRules = FILTER('_Config Activity Rules', '_Config Activity Rules'[Scope] IN { "OneOff", "Both" })
+VAR _ChannelRules   = FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] = CurrentChannel && '_Config Activity Rules'[Rule Type] IN { "Include", "Include All", "Include Remainder", "Exclude" })
+VAR _HasIncludeAll       = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include All")))
+VAR _HasIncludeRemainder = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include Remainder")))
+VAR _HasAnyRules         = NOT(ISEMPTY(_ChannelRules))
+RETURN
+IF(
+	ISBLANK(CurrentChannel),
+	CALCULATE([Donations # OneOff], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= _MonthStart, 'Dim_Date'[Date] <= _SelectedDate),
+	IF(
+		NOT(_HasAnyRules),
+		BLANK(),
+		VAR _ActiveCamps =
+			CALCULATETABLE(
+				SUMMARIZE('Fact_Donation', 'Dim_Campaign'[DimCampaignKey], 'Dim_Campaign'[CostCentre], 'Dim_Campaign'[ActivityName], 'Dim_Campaign'[CampaignName], 'Dim_Campaign'[ChannelMedium]),
+				REMOVEFILTERS('Dim_Date'),
+				'Dim_Date'[Date] >= _MonthStart,
+				'Dim_Date'[Date] <= _SelectedDate
+			)
+		VAR _ActiveUtms =
+			CALCULATETABLE(
+				SUMMARIZE('Fact_Donation', 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]),
+				REMOVEFILTERS('Dim_Date'),
+				'Dim_Date'[Date] >= _MonthStart,
+				'Dim_Date'[Date] <= _SelectedDate
+			)
+		RETURN
+			IF(
+				ISEMPTY(_ActiveCamps),
+				BLANK(),
+				VAR _OtherChannels = DISTINCT(SELECTCOLUMNS(FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] <> CurrentChannel && '_Config Activity Rules'[Rule Type] = "Include"), "OtherChannel", '_Config Activity Rules'[Activity Channel]))
+				VAR _ValidPairs =
+					FILTER(
+						CROSSJOIN(_ActiveCamps, _ActiveUtms),
+						VAR _CostCentre = 'Dim_Campaign'[CostCentre]
+						VAR _ActivityName = 'Dim_Campaign'[ActivityName]
+						VAR _CampaignName = 'Dim_Campaign'[CampaignName]
+						VAR _ChannelMedium = 'Dim_Campaign'[ChannelMedium]
+						VAR _UtmMedium = 'Fact_Donation'[utm_medium]
+						VAR _UtmSource = 'Fact_Donation'[utm_source]
+						VAR _EnPageIdRaw = 'Fact_Donation'[en_page_id]
+						VAR _EnPageId = IF(ISBLANK(_EnPageIdRaw), BLANK(), "" & _EnPageIdRaw)
+						VAR _MatchInc = NOT(ISEMPTY(FILTER(_ChannelRules,
+							VAR _IsInc = '_Config Activity Rules'[Rule Type] = "Include"
+							VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+							VAR _Target = '_Config Activity Rules'[Value]
+							RETURN _IsInc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+						)))
+						VAR _MatchRem = IF(_HasIncludeRemainder, ISEMPTY(FILTER(_OtherChannels,
+							VAR _OtherCh = [OtherChannel]
+							VAR _OInc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+								VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Include"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							VAR _OExc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+								VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Exclude"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							RETURN _OInc && NOT(_OExc)
+						)), FALSE())
+						VAR _MatchExc = NOT(ISEMPTY(FILTER(_ChannelRules,
+							VAR _IsExc = '_Config Activity Rules'[Rule Type] = "Exclude"
+							VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+							VAR _Target = '_Config Activity Rules'[Value]
+							RETURN _IsExc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+						)))
+						RETURN (_HasIncludeAll || _MatchInc || _MatchRem) && NOT(_MatchExc)
+					)
+				VAR _FilterTuples = SELECTCOLUMNS(_ValidPairs, "DimCampaignKey", 'Dim_Campaign'[DimCampaignKey], "utm_medium", 'Fact_Donation'[utm_medium], "utm_source", 'Fact_Donation'[utm_source], "en_page_id", 'Fact_Donation'[en_page_id])
+			RETURN
+				IF(
+					ISEMPTY(_FilterTuples),
+					BLANK(),
+					CALCULATE(
+						[Donations # OneOff],
+					REMOVEFILTERS('Dim_Date'),
+					'Dim_Date'[Date] >= _MonthStart,
+					'Dim_Date'[Date] <= _SelectedDate,
+						KEEPFILTERS(TREATAS(_FilterTuples, 'Fact_Donation'[DimCampaignKey], 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]))
+					)
+				)
+			)
+	)
+)
+
+
+
+
+Activity Nr OneOff Donors (Month) = VAR CurrentChannel = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR _SelectedDate  = MAX('Dim_Date'[Date])
+VAR _MonthStart    = DATE(YEAR(_SelectedDate), MONTH(_SelectedDate), 1)
+VAR _AllOneOffRules = FILTER('_Config Activity Rules', '_Config Activity Rules'[Scope] IN { "OneOff", "Both" })
+VAR _ChannelRules   = FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] = CurrentChannel && '_Config Activity Rules'[Rule Type] IN { "Include", "Include All", "Include Remainder", "Exclude" })
+VAR _HasIncludeAll       = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include All")))
+VAR _HasIncludeRemainder = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include Remainder")))
+VAR _HasAnyRules         = NOT(ISEMPTY(_ChannelRules))
+RETURN
+IF(
+	ISBLANK(CurrentChannel),
+	CALCULATE([Donors # OneOff], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= _MonthStart, 'Dim_Date'[Date] <= _SelectedDate),
+	IF(
+		NOT(_HasAnyRules),
+		BLANK(),
+		VAR _ActiveCamps =
+			CALCULATETABLE(
+				SUMMARIZE('Fact_Donation', 'Dim_Campaign'[DimCampaignKey], 'Dim_Campaign'[CostCentre], 'Dim_Campaign'[ActivityName], 'Dim_Campaign'[CampaignName], 'Dim_Campaign'[ChannelMedium]),
+				REMOVEFILTERS('Dim_Date'),
+				'Dim_Date'[Date] >= _MonthStart,
+				'Dim_Date'[Date] <= _SelectedDate
+			)
+		VAR _ActiveUtms =
+			CALCULATETABLE(
+				SUMMARIZE('Fact_Donation', 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]),
+				REMOVEFILTERS('Dim_Date'),
+				'Dim_Date'[Date] >= _MonthStart,
+				'Dim_Date'[Date] <= _SelectedDate
+			)
+		RETURN
+			IF(
+				ISEMPTY(_ActiveCamps),
+				BLANK(),
+				VAR _OtherChannels = DISTINCT(SELECTCOLUMNS(FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] <> CurrentChannel && '_Config Activity Rules'[Rule Type] = "Include"), "OtherChannel", '_Config Activity Rules'[Activity Channel]))
+				VAR _ValidPairs =
+					FILTER(
+						CROSSJOIN(_ActiveCamps, _ActiveUtms),
+						VAR _CostCentre = 'Dim_Campaign'[CostCentre]
+						VAR _ActivityName = 'Dim_Campaign'[ActivityName]
+						VAR _CampaignName = 'Dim_Campaign'[CampaignName]
+						VAR _ChannelMedium = 'Dim_Campaign'[ChannelMedium]
+						VAR _UtmMedium = 'Fact_Donation'[utm_medium]
+						VAR _UtmSource = 'Fact_Donation'[utm_source]
+						VAR _EnPageIdRaw = 'Fact_Donation'[en_page_id]
+						VAR _EnPageId = IF(ISBLANK(_EnPageIdRaw), BLANK(), "" & _EnPageIdRaw)
+						VAR _MatchInc = NOT(ISEMPTY(FILTER(_ChannelRules,
+							VAR _IsInc = '_Config Activity Rules'[Rule Type] = "Include"
+							VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+							VAR _Target = '_Config Activity Rules'[Value]
+							RETURN _IsInc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+						)))
+						VAR _MatchRem = IF(_HasIncludeRemainder, ISEMPTY(FILTER(_OtherChannels,
+							VAR _OtherCh = [OtherChannel]
+							VAR _OInc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+								VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Include"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							VAR _OExc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+								VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Exclude"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							RETURN _OInc && NOT(_OExc)
+						)), FALSE())
+						VAR _MatchExc = NOT(ISEMPTY(FILTER(_ChannelRules,
+							VAR _IsExc = '_Config Activity Rules'[Rule Type] = "Exclude"
+							VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+							VAR _Target = '_Config Activity Rules'[Value]
+							RETURN _IsExc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+						)))
+						RETURN (_HasIncludeAll || _MatchInc || _MatchRem) && NOT(_MatchExc)
+					)
+				VAR _FilterTuples = SELECTCOLUMNS(_ValidPairs, "DimCampaignKey", 'Dim_Campaign'[DimCampaignKey], "utm_medium", 'Fact_Donation'[utm_medium], "utm_source", 'Fact_Donation'[utm_source], "en_page_id", 'Fact_Donation'[en_page_id])
+			RETURN
+				IF(
+					ISEMPTY(_FilterTuples),
+					BLANK(),
+					CALCULATE(
+						[Donors # OneOff],
+					REMOVEFILTERS('Dim_Date'),
+					'Dim_Date'[Date] >= _MonthStart,
+					'Dim_Date'[Date] <= _SelectedDate,
+						KEEPFILTERS(TREATAS(_FilterTuples, 'Fact_Donation'[DimCampaignKey], 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]))
+					)
+				)
+			)
+	)
+)
+
+
+
+
+Activity Value OneOff (CTD) = VAR CurrentChannel = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR _SelectedDate  = MAX('Dim_Date'[Date])
+VAR _CampaignStart = DATE(2026, 11, 4)
+VAR _AllOneOffRules = FILTER('_Config Activity Rules', '_Config Activity Rules'[Scope] IN { "OneOff", "Both" })
+VAR _ChannelRules   = FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] = CurrentChannel && '_Config Activity Rules'[Rule Type] IN { "Include", "Include All", "Include Remainder", "Exclude" })
+VAR _HasIncludeAll       = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include All")))
+VAR _HasIncludeRemainder = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include Remainder")))
+VAR _HasAnyRules         = NOT(ISEMPTY(_ChannelRules))
+RETURN
+IF(
+	_SelectedDate < _CampaignStart,
+	BLANK(),
+	IF(
+		ISBLANK(CurrentChannel),
+		CALCULATE([Amount £ OneOff], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= _CampaignStart, 'Dim_Date'[Date] <= _SelectedDate),
+		IF(
+			NOT(_HasAnyRules),
+			BLANK(),
+			VAR _ActiveCamps =
+				CALCULATETABLE(
+					SUMMARIZE('Fact_Donation', 'Dim_Campaign'[DimCampaignKey], 'Dim_Campaign'[CostCentre], 'Dim_Campaign'[ActivityName], 'Dim_Campaign'[CampaignName], 'Dim_Campaign'[ChannelMedium]),
+					REMOVEFILTERS('Dim_Date'),
+					'Dim_Date'[Date] >= _CampaignStart,
+					'Dim_Date'[Date] <= _SelectedDate
+				)
+			VAR _ActiveUtms =
+				CALCULATETABLE(
+					SUMMARIZE('Fact_Donation', 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]),
+					REMOVEFILTERS('Dim_Date'),
+					'Dim_Date'[Date] >= _CampaignStart,
+					'Dim_Date'[Date] <= _SelectedDate
+				)
+			RETURN
+				IF(
+					ISEMPTY(_ActiveCamps),
+					BLANK(),
+					VAR _OtherChannels = DISTINCT(SELECTCOLUMNS(FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] <> CurrentChannel && '_Config Activity Rules'[Rule Type] = "Include"), "OtherChannel", '_Config Activity Rules'[Activity Channel]))
+					VAR _ValidPairs =
+						FILTER(
+							CROSSJOIN(_ActiveCamps, _ActiveUtms),
+							VAR _CostCentre = 'Dim_Campaign'[CostCentre]
+							VAR _ActivityName = 'Dim_Campaign'[ActivityName]
+							VAR _CampaignName = 'Dim_Campaign'[CampaignName]
+							VAR _ChannelMedium = 'Dim_Campaign'[ChannelMedium]
+							VAR _UtmMedium = 'Fact_Donation'[utm_medium]
+							VAR _UtmSource = 'Fact_Donation'[utm_source]
+							VAR _EnPageIdRaw = 'Fact_Donation'[en_page_id]
+							VAR _EnPageId = IF(ISBLANK(_EnPageIdRaw), BLANK(), "" & _EnPageIdRaw)
+							VAR _MatchInc = NOT(ISEMPTY(FILTER(_ChannelRules,
+								VAR _IsInc = '_Config Activity Rules'[Rule Type] = "Include"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsInc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							VAR _MatchRem = IF(_HasIncludeRemainder, ISEMPTY(FILTER(_OtherChannels,
+								VAR _OtherCh = [OtherChannel]
+								VAR _OInc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+									VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Include"
+									VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+									VAR _Target = '_Config Activity Rules'[Value]
+									RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+								)))
+								VAR _OExc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+									VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Exclude"
+									VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+									VAR _Target = '_Config Activity Rules'[Value]
+									RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+								)))
+								RETURN _OInc && NOT(_OExc)
+							)), FALSE())
+							VAR _MatchExc = NOT(ISEMPTY(FILTER(_ChannelRules,
+								VAR _IsExc = '_Config Activity Rules'[Rule Type] = "Exclude"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsExc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							RETURN (_HasIncludeAll || _MatchInc || _MatchRem) && NOT(_MatchExc)
+						)
+					VAR _FilterTuples = SELECTCOLUMNS(_ValidPairs, "DimCampaignKey", 'Dim_Campaign'[DimCampaignKey], "utm_medium", 'Fact_Donation'[utm_medium], "utm_source", 'Fact_Donation'[utm_source], "en_page_id", 'Fact_Donation'[en_page_id])
+				RETURN
+					IF(
+						ISEMPTY(_FilterTuples),
+						BLANK(),
+						CALCULATE(
+							[Amount £ OneOff],
+						REMOVEFILTERS('Dim_Date'),
+						'Dim_Date'[Date] >= _CampaignStart,
+						'Dim_Date'[Date] <= _SelectedDate,
+							KEEPFILTERS(TREATAS(_FilterTuples, 'Fact_Donation'[DimCampaignKey], 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]))
+						)
+					)
+				)
+		)
+	)
+)
+
+
+Activity Value OneOff (Month) = VAR CurrentChannel = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR _SelectedDate  = MAX('Dim_Date'[Date])
+VAR _MonthStart    = DATE(YEAR(_SelectedDate), MONTH(_SelectedDate), 1)
+VAR _AllOneOffRules = FILTER('_Config Activity Rules', '_Config Activity Rules'[Scope] IN { "OneOff", "Both" })
+VAR _ChannelRules   = FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] = CurrentChannel && '_Config Activity Rules'[Rule Type] IN { "Include", "Include All", "Include Remainder", "Exclude" })
+VAR _HasIncludeAll       = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include All")))
+VAR _HasIncludeRemainder = NOT(ISEMPTY(FILTER(_ChannelRules, '_Config Activity Rules'[Rule Type] = "Include Remainder")))
+VAR _HasAnyRules         = NOT(ISEMPTY(_ChannelRules))
+RETURN
+IF(
+	ISBLANK(CurrentChannel),
+	CALCULATE([Amount £ OneOff], REMOVEFILTERS('Dim_Date'), 'Dim_Date'[Date] >= _MonthStart, 'Dim_Date'[Date] <= _SelectedDate),
+	IF(
+		NOT(_HasAnyRules),
+		BLANK(),
+		VAR _ActiveCamps =
+			CALCULATETABLE(
+				SUMMARIZE('Fact_Donation', 'Dim_Campaign'[DimCampaignKey], 'Dim_Campaign'[CostCentre], 'Dim_Campaign'[ActivityName], 'Dim_Campaign'[CampaignName], 'Dim_Campaign'[ChannelMedium]),
+				REMOVEFILTERS('Dim_Date'),
+				'Dim_Date'[Date] >= _MonthStart,
+				'Dim_Date'[Date] <= _SelectedDate
+			)
+		VAR _ActiveUtms =
+			CALCULATETABLE(
+				SUMMARIZE('Fact_Donation', 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]),
+				REMOVEFILTERS('Dim_Date'),
+				'Dim_Date'[Date] >= _MonthStart,
+				'Dim_Date'[Date] <= _SelectedDate
+			)
+		RETURN
+			IF(
+				ISEMPTY(_ActiveCamps),
+				BLANK(),
+				VAR _OtherChannels = DISTINCT(SELECTCOLUMNS(FILTER(_AllOneOffRules, '_Config Activity Rules'[Activity Channel] <> CurrentChannel && '_Config Activity Rules'[Rule Type] = "Include"), "OtherChannel", '_Config Activity Rules'[Activity Channel]))
+				VAR _ValidPairs =
+					FILTER(
+						CROSSJOIN(_ActiveCamps, _ActiveUtms),
+						VAR _CostCentre = 'Dim_Campaign'[CostCentre]
+						VAR _ActivityName = 'Dim_Campaign'[ActivityName]
+						VAR _CampaignName = 'Dim_Campaign'[CampaignName]
+						VAR _ChannelMedium = 'Dim_Campaign'[ChannelMedium]
+						VAR _UtmMedium = 'Fact_Donation'[utm_medium]
+						VAR _UtmSource = 'Fact_Donation'[utm_source]
+						VAR _EnPageIdRaw = 'Fact_Donation'[en_page_id]
+						VAR _EnPageId = IF(ISBLANK(_EnPageIdRaw), BLANK(), "" & _EnPageIdRaw)
+						VAR _MatchInc = NOT(ISEMPTY(FILTER(_ChannelRules,
+							VAR _IsInc = '_Config Activity Rules'[Rule Type] = "Include"
+							VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+							VAR _Target = '_Config Activity Rules'[Value]
+							RETURN _IsInc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+						)))
+						VAR _MatchRem = IF(_HasIncludeRemainder, ISEMPTY(FILTER(_OtherChannels,
+							VAR _OtherCh = [OtherChannel]
+							VAR _OInc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+								VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Include"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							VAR _OExc = NOT(ISEMPTY(FILTER(_AllOneOffRules,
+								VAR _IsCh = '_Config Activity Rules'[Activity Channel] = _OtherCh && '_Config Activity Rules'[Rule Type] = "Exclude"
+								VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+								VAR _Target = '_Config Activity Rules'[Value]
+								RETURN _IsCh && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+							)))
+							RETURN _OInc && NOT(_OExc)
+						)), FALSE())
+						VAR _MatchExc = NOT(ISEMPTY(FILTER(_ChannelRules,
+							VAR _IsExc = '_Config Activity Rules'[Rule Type] = "Exclude"
+							VAR _Val = SWITCH('_Config Activity Rules'[Field], "CostCentre", _CostCentre, "ActivityName", _ActivityName, "CampaignName", _CampaignName, "ChannelMedium", _ChannelMedium, "utm_medium", _UtmMedium, "utm_source", _UtmSource, "en_page_id", _EnPageId)
+							VAR _Target = '_Config Activity Rules'[Value]
+							RETURN _IsExc && SWITCH('_Config Activity Rules'[Match Type], "Equals", NOT(ISBLANK(_Target)) && _Target <> "" && _Val = _Target, "Contains", NOT(ISBLANK(_Target)) && _Target <> "" && CONTAINSSTRING(_Val, _Target), "Not Blank", NOT(ISBLANK(_Val)) && _Val <> "", FALSE())
+						)))
+						RETURN (_HasIncludeAll || _MatchInc || _MatchRem) && NOT(_MatchExc)
+					)
+				VAR _FilterTuples = SELECTCOLUMNS(_ValidPairs, "DimCampaignKey", 'Dim_Campaign'[DimCampaignKey], "utm_medium", 'Fact_Donation'[utm_medium], "utm_source", 'Fact_Donation'[utm_source], "en_page_id", 'Fact_Donation'[en_page_id])
+			RETURN
+				IF(
+					ISEMPTY(_FilterTuples),
+					BLANK(),
+					CALCULATE(
+						[Amount £ OneOff],
+					REMOVEFILTERS('Dim_Date'),
+					'Dim_Date'[Date] >= _MonthStart,
+					'Dim_Date'[Date] <= _SelectedDate,
+						KEEPFILTERS(TREATAS(_FilterTuples, 'Fact_Donation'[DimCampaignKey], 'Fact_Donation'[utm_medium], 'Fact_Donation'[utm_source], 'Fact_Donation'[en_page_id]))
+					)
+				)
+			)
+	)
+)
+
+
+
+
+
+
+Activity Target OneOff (Month) = 
+VAR CurrentChannel = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR _SelectedDate  = MAX('Dim_Date'[Date])
+VAR _MonthStart    = DATE(YEAR(_SelectedDate), MONTH(_SelectedDate), 1)
+VAR _TargetChannels = SELECTCOLUMNS(FILTER('_Config Activity Rules', '_Config Activity Rules'[Scope] IN { "OneOff", "Both" } && '_Config Activity Rules'[Activity Channel] = CurrentChannel && '_Config Activity Rules'[Rule Type] = "Target"), "Channel", '_Config Activity Rules'[Value])
+RETURN
+IF(
+    ISBLANK(CurrentChannel),
+    CALCULATE(SUM('Total_TCS_Cash_Targets'[Revenue]), REMOVEFILTERS('Dim_Date'), 'Total_TCS_Cash_Targets'[Target_Date] = _MonthStart, 'Total_TCS_Cash_Targets'[Channel] = "TOTAL"),
+    IF(COUNTROWS(_TargetChannels) = 0, BLANK(), CALCULATE(SUM('Total_TCS_Cash_Targets'[Revenue]), REMOVEFILTERS('Dim_Date'), 'Total_TCS_Cash_Targets'[Target_Date] = _MonthStart, TREATAS(_TargetChannels, 'Total_TCS_Cash_Targets'[Channel])))
+)
+
+
+
+
+Activity Target OneOff (Total Campaign) = 
+VAR CurrentChannel = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR _CampaignStart = DATE(2026, 11, 1)
+VAR _CampaignEnd   = DATE(2027, 3, 31)
+VAR _TargetChannels = SELECTCOLUMNS(FILTER('_Config Activity Rules', '_Config Activity Rules'[Scope] IN { "OneOff", "Both" } && '_Config Activity Rules'[Activity Channel] = CurrentChannel && '_Config Activity Rules'[Rule Type] = "Target"), "Channel", '_Config Activity Rules'[Value])
+RETURN
+IF(
+    ISBLANK(CurrentChannel),
+    CALCULATE(SUM('Total_TCS_Cash_Targets'[Revenue]), REMOVEFILTERS('Dim_Date'), 'Total_TCS_Cash_Targets'[Target_Date] >= _CampaignStart, 'Total_TCS_Cash_Targets'[Target_Date] <= _CampaignEnd, 'Total_TCS_Cash_Targets'[Channel] = "TOTAL"),
+    IF(COUNTROWS(_TargetChannels) = 0, BLANK(), CALCULATE(SUM('Total_TCS_Cash_Targets'[Revenue]), REMOVEFILTERS('Dim_Date'), 'Total_TCS_Cash_Targets'[Target_Date] >= _CampaignStart, 'Total_TCS_Cash_Targets'[Target_Date] <= _CampaignEnd, TREATAS(_TargetChannels, 'Total_TCS_Cash_Targets'[Channel])))
+)
+
+
+
+
+Activity Target RG (Month) = 
+VAR CurrentChannel      = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR SelectedGranularity = SELECTEDVALUE('Dim_Time_Granularity'[Granularity], "Monthly")
+VAR _SelectedDate       = MAX('Dim_Date'[Date])
+VAR _SelectedWeekNo     = CALCULATE(MAX('Dim_Date'[CalendarYearAndWeekNo]), 'Dim_Date'[Date] = _SelectedDate)
+
+VAR _MonthStart         = DATE(YEAR(_SelectedDate), MONTH(_SelectedDate), 1)
+VAR _MonthEnd           = EOMONTH(_MonthStart, 0)
+VAR _DaysInMonth        = (_MonthEnd - _MonthStart) + 1
+
+VAR _StartDate =
+    SWITCH(
+        SelectedGranularity,
+        "Weekly", CALCULATE(MIN('Dim_Date'[Date]), REMOVEFILTERS('Dim_Date'), 'Dim_Date'[CalendarYearAndWeekNo] = _SelectedWeekNo),
+        "Monthly", _MonthStart
+    )
+
+VAR _EndDate =
+    SWITCH(
+        SelectedGranularity,
+        "Weekly", CALCULATE(MAX('Dim_Date'[Date]), REMOVEFILTERS('Dim_Date'), 'Dim_Date'[CalendarYearAndWeekNo] = _SelectedWeekNo),
+        "Monthly", _SelectedDate
+    )
+
+VAR _DaysInPeriod    = (_EndDate - _StartDate) + 1
+VAR _ProrationFactor = DIVIDE(_DaysInPeriod, _DaysInMonth, 1)
+
+VAR _TargetChannels =
+    SELECTCOLUMNS(
+        FILTER(
+            '_Config Activity Rules',
+            '_Config Activity Rules'[Scope] IN { "RG", "Both" }
+                && '_Config Activity Rules'[Activity Channel] = CurrentChannel
+                && '_Config Activity Rules'[Rule Type] = "Target"
+        ),
+        "Channel", '_Config Activity Rules'[Value]
+    )
+
+VAR MonthlyTarget =
+    IF(
+        ISBLANK(CurrentChannel),
+        CALCULATE(
+            SUM('Total_TCS_RG_Targets'[Revenue]),
+            REMOVEFILTERS('Dim_Date'),
+            'Total_TCS_RG_Targets'[Target_Date] = _MonthStart,
+            'Total_TCS_RG_Targets'[Channel] = "TOTAL"
+        ),
+        IF(
+            ISEMPTY(_TargetChannels),
+            BLANK(),
+            CALCULATE(
+                SUM('Total_TCS_RG_Targets'[Revenue]),
+                REMOVEFILTERS('Dim_Date'),
+                'Total_TCS_RG_Targets'[Target_Date] = _MonthStart,
+                TREATAS(_TargetChannels, 'Total_TCS_RG_Targets'[Channel])
+            )
+        )
+    )
+
+RETURN
+IF(
+    SelectedGranularity = "Weekly",
+    MonthlyTarget * _ProrationFactor,
+    MonthlyTarget
+)
+
+
+
+
+Activity Target RG (Total Campaign) = 
+VAR CurrentChannel = SELECTEDVALUE('Dim_Activity_Channel'[Activity Channel])
+VAR _CampaignStart = DATE(2026, 11, 1)
+VAR _CampaignEnd   = DATE(2027, 3, 31)
+
+VAR _CampaignTargetChannels =
+    SELECTCOLUMNS(
+        FILTER(
+            '_Config Activity Rules',
+            '_Config Activity Rules'[Scope] IN { "RG", "Both" }
+                && '_Config Activity Rules'[Activity Channel] = CurrentChannel
+                && '_Config Activity Rules'[Rule Type] = "Target Campaign"
+        ),
+        "Channel", '_Config Activity Rules'[Value]
+    )
+
+VAR _DefaultTargetChannels =
+    SELECTCOLUMNS(
+        FILTER(
+            '_Config Activity Rules',
+            '_Config Activity Rules'[Scope] IN { "RG", "Both" }
+                && '_Config Activity Rules'[Activity Channel] = CurrentChannel
+                && '_Config Activity Rules'[Rule Type] = "Target"
+        ),
+        "Channel", '_Config Activity Rules'[Value]
+    )
+
+RETURN
+IF(
+    ISBLANK(CurrentChannel),
+    CALCULATE(
+        SUM('Total_TCS_RG_Targets'[Revenue]),
+        REMOVEFILTERS('Dim_Date'),
+        'Total_TCS_RG_Targets'[Target_Date] >= _CampaignStart,
+        'Total_TCS_RG_Targets'[Target_Date] <= _CampaignEnd,
+        'Total_TCS_RG_Targets'[Channel] = "TOTAL"
+    ),
+    IF(
+        NOT(ISEMPTY(_CampaignTargetChannels)),
+        CALCULATE(
+            SUM('Total_TCS_RG_Targets'[Revenue]),
+            REMOVEFILTERS('Dim_Date'),
+            'Total_TCS_RG_Targets'[Target_Date] >= _CampaignStart,
+            'Total_TCS_RG_Targets'[Target_Date] <= _CampaignEnd,
+            TREATAS(_CampaignTargetChannels, 'Total_TCS_RG_Targets'[Channel])
+        ),
+        IF(
+            ISEMPTY(_DefaultTargetChannels),
+            BLANK(),
+            CALCULATE(
+                SUM('Total_TCS_RG_Targets'[Revenue]),
+                REMOVEFILTERS('Dim_Date'),
+                'Total_TCS_RG_Targets'[Target_Date] >= _CampaignStart,
+                'Total_TCS_RG_Targets'[Target_Date] <= _CampaignEnd,
+                TREATAS(_DefaultTargetChannels, 'Total_TCS_RG_Targets'[Channel])
+            )
+        )
+    )
+)
+
+
+
+
+Activity Avg OneOff Donation (Month) = 
+DIVIDE(
+    [Activity Value OneOff (Month)], 
+    [Activity Nr OneOff Donations (Month)], 
+    0
+)
+
+
+
+
+Activity % Progress to Total Target = 
+-- 5. % Progress to Total Target
+DIVIDE([Activity Value OneOff (CTD)], [Activity Target OneOff (Total Campaign)], BLANK())
+
+
+
+Activity % Progress to Total Target (RG) = 
+-- 9. % Progress to Total Target (RG)
+DIVIDE(
+    [Activity RG Income (CTD)], 
+    [Activity Target RG (Total Campaign)], 
+    BLANK()
+)

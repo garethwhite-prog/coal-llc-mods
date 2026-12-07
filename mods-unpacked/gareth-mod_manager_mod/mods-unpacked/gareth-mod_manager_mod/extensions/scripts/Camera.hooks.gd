@@ -3,33 +3,42 @@ extends Object
 const MIN_ZOOM: float = 0.50
 const MAX_ZOOM: float = 2.40
 const ZOOM_STEP: float = 0.08
+const CAMERA_BOUND: int = 100000000
+
+var _pan_offset: Vector2 = Vector2.ZERO
+var _last_cam_id: int = 0
+
+func _is_typing_in_ui(cam: Node) -> bool:
+	var vp: Viewport = cam.get_viewport()
+	if not vp:
+		return false
+	var focus_owner: Control = vp.gui_get_focus_owner()
+	return (focus_owner is LineEdit) or (focus_owner is TextEdit)
 
 func _unhandled_input(chain: ModLoaderHookChain, event: InputEvent) -> void:
 	var cam = chain.reference_object
-	if not is_instance_valid(cam):
+	if not is_instance_valid(cam) or not (cam is Camera2D):
 		chain.execute_next([event])
 		return
 
-	# Intercept and clamp mouse wheel and touchpad gestures before vanilla executes
-	if event.is_action_pressed("zoomIn") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed):
-		_apply_safe_zoom(cam, ZOOM_STEP)
-		return
-	elif event.is_action_pressed("zoomOut") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed):
-		_apply_safe_zoom(cam, -ZOOM_STEP)
-		return
-	elif event is InputEventPanGesture:
-		_apply_safe_zoom(cam, event.delta.y * 0.04)
-		return
-	elif event is InputEventKey and event.pressed:
-		if event.keycode == KEY_0 or event.keycode == KEY_KP_0:
-			_reset_zoom(cam)
-			return
-		elif event.keycode == KEY_MINUS or event.keycode == KEY_KP_SUBTRACT:
-			_apply_safe_zoom(cam, -0.15)
-			return
-		elif event.keycode == KEY_EQUAL or event.keycode == KEY_KP_ADD:
-			_apply_safe_zoom(cam, 0.15)
-			return
+	var c2d: Camera2D = cam as Camera2D
+	if not _is_typing_in_ui(c2d):
+		if event.is_action_pressed("zoomIn") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed):
+			_apply_safe_zoom(c2d, ZOOM_STEP)
+		elif event.is_action_pressed("zoomOut") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed):
+			_apply_safe_zoom(c2d, -ZOOM_STEP)
+		elif event is InputEventPanGesture:
+			_apply_safe_zoom(c2d, event.delta.y * 0.04)
+		elif event is InputEventKey and event.pressed:
+			if event.keycode == KEY_HOME:
+				_pan_offset = Vector2.ZERO
+			elif event.keycode == KEY_0 or event.keycode == KEY_KP_0:
+				_pan_offset = Vector2.ZERO
+				_reset_zoom(c2d)
+			elif event.keycode == KEY_MINUS or event.keycode == KEY_KP_SUBTRACT:
+				_apply_safe_zoom(c2d, -0.15)
+			elif event.keycode == KEY_EQUAL or event.keycode == KEY_KP_ADD:
+				_apply_safe_zoom(c2d, 0.15)
 
 	chain.execute_next([event])
 
@@ -46,43 +55,88 @@ func _reset_zoom(cam: Camera2D) -> void:
 		Gvars.settings.zoom_level = 1.0
 	cam.zoom = Vector2(1.0, 1.0)
 
+func _resolve_active_player(cam: Camera2D) -> Node2D:
+	var tree: SceneTree = cam.get_tree()
+	if tree and tree.root:
+		var game_node: Node = tree.root.get_node_or_null("Game")
+		if game_node and ("player" in game_node) and is_instance_valid(game_node.player):
+			var gp: Node = game_node.player
+			if (gp is Node2D) and gp.is_inside_tree():
+				if "TargetNode" in cam:
+					cam.TargetNode = gp
+				return gp as Node2D
+
+	if tree:
+		var players: Array = tree.get_nodes_in_group("player")
+		for p in players:
+			if is_instance_valid(p) and (p is Node2D) and p.is_inside_tree():
+				if "TargetNode" in cam:
+					cam.TargetNode = p
+				return p as Node2D
+
+	if ("TargetNode" in cam) and is_instance_valid(cam.TargetNode):
+		var tn: Node = cam.TargetNode
+		if (tn is Node2D) and tn.is_inside_tree():
+			return tn as Node2D
+
+	var sibling: Node = cam.get_node_or_null("../Player")
+	if is_instance_valid(sibling) and (sibling is Node2D) and sibling.is_inside_tree():
+		if "TargetNode" in cam:
+			cam.TargetNode = sibling
+		return sibling as Node2D
+
+	if tree and tree.current_scene:
+		var found: Node = tree.current_scene.find_child("Player", true, false)
+		if is_instance_valid(found) and (found is Node2D) and found.is_inside_tree():
+			if "TargetNode" in cam:
+				cam.TargetNode = found
+			return found as Node2D
+
+	return null
+
 func _process(chain: ModLoaderHookChain, delta: float) -> void:
 	var cam = chain.reference_object
-	if not is_instance_valid(cam):
+	if not is_instance_valid(cam) or not (cam is Camera2D):
 		chain.execute_next([delta])
 		return
 
-	# 1. Re-acquire player target before vanilla _process executes
-	var target: Node2D = null
-	if ("TargetNode" in cam) and is_instance_valid(cam.TargetNode):
-		target = cam.TargetNode
-	else:
-		var tree = cam.get_tree()
-		if tree:
-			var players = tree.get_nodes_in_group("player")
-			if players.size() > 0 and is_instance_valid(players[0]):
-				target = players[0]
-				cam.TargetNode = target
-			elif is_instance_valid(cam.get_node_or_null("../Player")):
-				target = cam.get_node("../Player")
-				cam.TargetNode = target
+	var c2d: Camera2D = cam as Camera2D
+	var cid: int = c2d.get_instance_id()
+	if cid != _last_cam_id:
+		_last_cam_id = cid
+		_pan_offset = Vector2.ZERO
 
-	# 2. Maintain active camera lock
-	cam.free_move = false
-	if not cam.is_current():
-		cam.make_current()
+	var target: Node2D = _resolve_active_player(c2d)
+	if "free_move" in c2d:
+		c2d.free_move = false
 
-	# 3. Defensively enforce safe zoom bounds on settings
 	if Gvars and ("settings" in Gvars) and Gvars.settings:
 		var cur_zoom: float = float(Gvars.settings.zoom_level)
 		if cur_zoom < MIN_ZOOM or cur_zoom > MAX_ZOOM:
-			var clamped_zoom = clampf(cur_zoom, MIN_ZOOM, MAX_ZOOM)
+			var clamped_zoom: float = clampf(cur_zoom, MIN_ZOOM, MAX_ZOOM)
 			Gvars.settings.zoom_level = clamped_zoom
-			cam.zoom = Vector2(clamped_zoom, clamped_zoom)
+			c2d.zoom = Vector2(clamped_zoom, clamped_zoom)
 
-	# 4. Execute vanilla process
 	chain.execute_next([delta])
 
-	# 5. Lock position to active target
+	var vp: Viewport = c2d.get_viewport()
+	if vp:
+		var active_cam: Camera2D = vp.get_camera_2d()
+		if is_instance_valid(active_cam) and active_cam != c2d:
+			active_cam.enabled = false
+
+	c2d.enabled = true
+	c2d.limit_left = -CAMERA_BOUND
+	c2d.limit_right = CAMERA_BOUND
+	c2d.limit_top = -CAMERA_BOUND
+	c2d.limit_bottom = CAMERA_BOUND
+	c2d.drag_horizontal_enabled = false
+	c2d.drag_vertical_enabled = false
+	c2d.position_smoothing_enabled = false
+	c2d.offset = Vector2.ZERO
+	if not c2d.is_current():
+		c2d.make_current()
+
 	if is_instance_valid(target):
-		cam.global_position = target.global_position
+		c2d.global_position = target.global_position + _pan_offset
+		c2d.force_update_scroll()

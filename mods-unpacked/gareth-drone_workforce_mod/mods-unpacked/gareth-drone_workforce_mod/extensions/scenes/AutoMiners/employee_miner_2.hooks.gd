@@ -1,14 +1,13 @@
 extends Object
 
 func _ready(chain: ModLoaderHookChain) -> void:
-	await chain.execute_next([])
+	chain.execute_next([])
 	var miner = chain.reference_object
 	if not is_instance_valid(miner): return
 
 	var factory = load("res://mods-unpacked/gareth-drone_workforce_mod/scripts/drone_texture_factory.gd")
 	if not factory: return
 
-	# Instead of just hiding, fully delete the Sprites container so the vanilla AnimationPlayer cannot restore visibility
 	var sprites_node = miner.get_node_or_null("Sprites")
 	if is_instance_valid(sprites_node):
 		sprites_node.queue_free()

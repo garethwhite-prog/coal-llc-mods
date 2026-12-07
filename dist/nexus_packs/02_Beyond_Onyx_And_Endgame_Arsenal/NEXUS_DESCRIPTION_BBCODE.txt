@@ -1,0 +1,36 @@
+[size=4][b]Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/size]
+Extends all vanilla and custom Onyx weapons from Tier 15 up to Tier 25 (Obsidian through Omnium), plus Bouncing Balls, Laser Beams, Plasma Rayguns, Water Spirits, and Weapon Stacking.
+
+[size=3][b]Included Mods (10)[/b][/size]
+[list]
+[*] [b]gareth-beyond_onyx_mod[/b] (v1.0.0) - Extends all vanilla and custom Onyx weapons from Tier 15 up to Tier 25 (Obsidian through Omnium) with scaled damage, capped AOE/rates, and color-tinted icons.
+[*] [b]gareth-endgame_arsenal_mod[/b] (v1.0.0) - Registers Tiers 12-15 End-Game Magic Staffs and all 15 Caustic Poison Guns into the shop.
+[*] [b]gareth-deep_layer_weapons_mod[/b] (v1.0.0) - Injects extreme high-tier weapons into chests spawned deep in the earth (Stratum 50+).
+[*] [b]gareth-bouncing_ball_mod[/b] (v1.1.0) - Specialist in chaotic kinetic sphere ordnance. Bouncy balls rebound off cavern walls before detonating across 15 mineral tiers.
+[*] [b]gareth-laser_beam_mod[/b] (v1.0.0) - Continuous collimated high-energy laser beam weapon using native shader and audio assets.
+[*] [b]gareth-plasma_raygun_mod[/b] (v1.0.0) - Equips the miner with an experimental high-energy Plasma Raygun on Right-Click that pierces multiple subterranean strata in a collimated beam.
+[*] [b]gareth-water_spirit_mod[/b] (v1.0.0) - Orbital Water Spirit that circles the player and saturates surrounding rock tiles, scaling in radius and brush coverage with price.
+[*] [b]gareth-weapon_stacker_mod[/b] (v1.1.1) - Multiplies miniguns and water guns based on stack count (forward-only trajectory).
+[*] [b]gareth-dual_multipliers_mod[/b] (v1.0.0) - Adds secondary scaling multipliers (drill_speed, axe_speed, gun_rate) to give single-multiplier weapons quadratic late-game scaling.
+[*] [b]gareth-excavation_frenzy_mod[/b] (v1.0.1) - Maintains a mining combo counter that buffs player movement, pickaxe speed, and triggers shockwaves.
+[/list]
+
+[size=3][b]Installation (Vortex or Manual)[/b][/size]
+[list=1]
+[*]Install [url=https://www.nexusmods.com/coalllc/mods/28][b]Gareths Core Framework and Save Suite[/b][/url] first (required dependency).
+[*]Install either the [b]All-In-One (AIO)[/b] Main File or pick individual mod zips under Optional Files via [b]Vortex[/b] (with Der-Floh's Coal LLC Support extension), or extract [code]mods-unpacked/[/code] into your Coal LLC game directory.
+[/list]
+
+[size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+
+[size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] (Required Base)
+[*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics & Performance[/b][/url]
+[/list]

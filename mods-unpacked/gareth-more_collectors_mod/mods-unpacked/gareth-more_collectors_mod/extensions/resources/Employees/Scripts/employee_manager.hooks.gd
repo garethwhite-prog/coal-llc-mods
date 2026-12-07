@@ -17,6 +17,8 @@ func _init() -> void:
 func get_employee_level_from_enum(chain: ModLoaderHookChain, employee_enum: int) -> EmployeeLevel:
 	if custom_levels.has(employee_enum):
 		return custom_levels[employee_enum]
+	if employee_enum == EmployeeLevel.EmployeeLevelNames.NOTHING:
+		return EmployeeManager.INTERN
 	return chain.execute_next([employee_enum])
 
 func purchase_employee_level(chain: ModLoaderHookChain, employee_level: EmployeeLevel, count: float) -> float:
@@ -37,4 +39,3 @@ func _cascade_locks(mgr) -> void:
 				if not (lvl.level_name in mgr.locked_employees):
 					mgr.locked_employees.append(lvl.level_name)
 					changed = true
-

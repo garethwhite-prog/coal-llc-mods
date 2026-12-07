@@ -1,0 +1,154 @@
+=== COAL LLC FINAL STARTUP ERRORS PATCH v3 ===
+Timestamp: 2026-11-30 14:22:45
+Repo: C:\Dev\coal-llc-mods | DryRun: False
+
+--- 0. Verifying ModLoader async hook architecture ---
+  [VERIFIED via mod-hooks.zip] _ModLoaderHooks.call_hooks_async confirmed!
+
+--- 1. Auditing MineRegion startup add_child sources (Line 1199 check) ---
+  [ALREADY DEFERRED] mods-unpacked\gareth-sinclairity_class_mod\mods-unpacked\gareth-sinclairity_class_mod\scripts\sinclairity_equip.gd
+  [ALREADY DEFERRED] mods-unpacked\gareth-grav_dreadnought_mod\mods-unpacked\gareth-grav_dreadnought_mod\scripts\grav_dreadnought_equip.gd
+  [ALREADY DEFERRED] mods-unpacked\gareth-teletubbies_mod\mods-unpacked\gareth-teletubbies_mod\extensions\scenes\tilemaps\tile_map_manager.hooks.gd
+
+  [VANILLA DUMP] _dump\scripts\MineRegion.gd
+      1: class_name MineRegion
+      2: extends Node2D
+      3: 
+      4: func _ready() -> void :
+      5:     print("Mine region ready")
+      6:     MusicPlayer.on_StartDay()
+      7:     tree_exiting.connect(_on_tree_exiting)
+      8: 
+      9:     check_employee_count_achievement()
+     10: 
+     11: 
+     12: func _physics_process(_delta: float) -> void :
+     13:     if get_tree().is_paused() == false:
+     14:         Gvars.timeCounter += 1
+     15:         if Gvars.timeCounter % Gconsts.ticksPerSec == 0:
+     16:             Gvars.secondsLeft -= 1
+     17:             Bus.UpdateUI.emit()
+     18:         if Gvars.secondsLeft == 0:
+     19:             Gvars.secondsLeft -= 1
+     20:             Bus.EndDay.emit()
+     21: 
+     22: 
+     23: 
+     24: func check_employee_count_achievement():
+     25:     var count = Gvars.employee_manager.count_total_employees()
+     26:     if count >= 1000:
+     27:         SteamWorks.trigger_achievement(SteamWorks.Achievements.Q1K_EMPLOYEES)
+     28:     if count >= 1000000:
+     29:         SteamWorks.trigger_achievement(SteamWorks.Achievements.Q1M_EMPLOYEES)
+     30:     if count >= 7000000000:
+     31:         SteamWorks.trigger_achievement(SteamWorks.Achievements.Q7B_EMPLOYEES)
+     32: 
+     33: 
+     34: func _on_tree_exiting() -> void :
+     35:     get_tree().paused = false
+
+  [VANILLA DUMP] _dump\scripts\equipment_manager.gd
+      1: extends Node2D
+      2: 
+      3: 
+      4: const VACUUM_POSITION: = Vector2(54, -32)
+      5: const VACUUM_CLEANER = preload("res://scenes/equipment/vacuum_cleaner.tscn")
+      6: const LEVEL_1_VACUUM_LENGTH: = 30 * 16
+      7: const LEVEL_2_VACUUM_LENGTH: = 65 * 16
+      8: const LEVEL_3_VACUUM_LENGTH: = 110 * 16
+      9: const LEVEL_4_VACUUM_LENGTH: = 160 * 16
+     10: 
+     11: var bem: BonusEquipmentManager
+     12: 
+     13: func _ready() -> void :
+     14:     bem = Gvars.bonus_equipment_manager
+     15:     generate_vacuum_cleaner()
+     16: 
+     17: 
+     18: func generate_vacuum_cleaner():
+     19:     if bem.current_vacuum == bem.Vacuums.NONE:
+     20:         pass
+     21:     else:
+     22:         var instance = VACUUM_CLEANER.instantiate()
+     23:         match bem.current_vacuum:
+     24:             bem.Vacuums.NONE:
+     25:                 print("IMPOSSIBLE ERROR: matching NONE vacuums but this shouldn't be reached")
+     26:                 pass
+     27:             bem.Vacuums.LEVEL_1:
+     28:                 instance.vacuum_length = LEVEL_1_VACUUM_LENGTH
+     29:             bem.Vacuums.LEVEL_2:
+     30:                 instance.vacuum_length = LEVEL_2_VACUUM_LENGTH
+     31:             bem.Vacuums.LEVEL_3:
+     32:                 instance.vacuum_length = LEVEL_3_VACUUM_LENGTH
+     33:             bem.Vacuums.LEVEL_4:
+     34:                 instance.vacuum_length = LEVEL_4_VACUUM_LENGTH
+     35:         instance.position = VACUUM_POSITION
+     36:         instance.stockpile = $"../Stockpile"
+     37:         add_child(instance)
+
+--- 2. Updating Game.hooks.gd (x5) & quest_scene_manager.hooks.gd (x2) to execute_next_async ---
+  [PATCHED] mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd
+  [PATCHED] mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd
+
+--- 3. Fixing employee_spawner.gd:49 key '23' (NOTHING) crash ---
+  [PATCHED] mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd
+  [PATCHED] mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd
+  [PATCHED] mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scripts\employee_spawner.hooks.gd
+  [PATCHED] mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Gvars.hooks.gd
+
+--- 4. Repacking archives to Steam mods\, Steam downloaded_mods\, and repo dist\ ---
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-abyssal_trench_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-abyssal_trench_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-abyssal_trench_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-diagonal_map_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-diagonal_map_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-diagonal_map_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-grav_dreadnought_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-grav_dreadnought_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-grav_dreadnought_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\04_Custom_Classes_And_Professions\individual_vortex_zips\gareth-grav_dreadnought_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-living_canvas_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-living_canvas_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-living_canvas_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-lost_expedition_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-lost_expedition_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-lost_expedition_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\01_Core_Framework_And_Save_Suite\individual_vortex_zips\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-more_collectors_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-more_collectors_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-more_collectors_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-more_collectors_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-more_employees_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-more_employees_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-more_employees_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-more_employees_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-reach_expansion_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-reach_expansion_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\07_Mining_QoL_Logistics_And_Performance\individual_vortex_zips\gareth-reach_expansion_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-scrap_and_delivery_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-scrap_and_delivery_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-sinclairity_class_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-sinclairity_class_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-sinclairity_class_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\04_Custom_Classes_And_Professions\individual_vortex_zips\gareth-sinclairity_class_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-tectonic_faultline_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-tectonic_faultline_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-tectonic_faultline_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-teletubbies_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-weapon_workers_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-weapon_workers_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-weapon_workers_mod.zip
+
+=== PATCH v3 COMPLETE ===

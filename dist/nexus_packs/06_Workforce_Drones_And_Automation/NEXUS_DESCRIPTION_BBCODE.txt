@@ -1,0 +1,34 @@
+[size=4][b]Workforce, Drones & Automation[/b][/size]
+Expands the org chart with Executive Miners and Cosmic Collectors, adds autonomous Drone Workforce, collector priority filtering, vacuum depots, and Tabatha vacuum quests.
+
+[size=3][b]Included Mods (8)[/b][/size]
+[list]
+[*] [b]gareth-more_employees_mod[/b] (v1.1.0) - Adds Executive Miner tiers with click-through tooltips and scaled position offsets.
+[*] [b]gareth-more_collectors_mod[/b] (v1.1.0) - Adds 4 ultra-high-tier Collector drones with click-through tooltips.
+[*] [b]gareth-employee_passives_mod[/b] (v1.0.0) - Expanded employee passives: Employee Miner Range, Employee Miner Pickup Speed, and Collector Range.
+[*] [b]gareth-drone_workforce_mod[/b] (v1.0.0) - Replaces all walking employee miners with hovering quadcopter laser drones and transforms UFO collectors into heavy-lift cargo quadcopters.
+[*] [b]gareth-collector_priority_mod[/b] (v1.0.0) - Configure Collector UFO target acquisition priority: Closest First vs Most Valuable Gem First.
+[*] [b]gareth-vacuum_depot_mod[/b] (v1.0.0) - Collectors depot at the vacuum nozzle when it is closer than the surface chest.
+[*] [b]gareth-buyable_vacuums_mod[/b] (v1.0.0) - Makes Tabbitha vacuum upgrades directly purchasable in the Bonus shop in addition to quest rewards, and adds Levels 5 to 8 (up to 600 tiles).
+[*] [b]gareth-more_vacuum_quests_mod[/b] (v1.1.0) - Extends Tabatha's NPC questline past Diamond with Uranium, Moonstone, Onyx, and Abyssal vacuum upgrades.
+[/list]
+
+[size=3][b]Installation (Vortex or Manual)[/b][/size]
+[list=1]
+[*]Install [url=https://www.nexusmods.com/coalllc/mods/28][b]Gareths Core Framework and Save Suite[/b][/url] first (required dependency).
+[*]Install either the [b]All-In-One (AIO)[/b] Main File or pick individual mod zips under Optional Files via [b]Vortex[/b] (with Der-Floh's Coal LLC Support extension), or extract [code]mods-unpacked/[/code] into your Coal LLC game directory.
+[/list]
+
+[size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+
+[size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] (Required Base)
+[*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics & Performance[/b][/url]
+[/list]

@@ -4,9 +4,12 @@ func load_inventory(chain: ModLoaderHookChain) -> void:
 	chain.execute_next([])
 	var grid = chain.reference_object
 	if is_instance_valid(grid):
-		_inject_scrap_bar(grid)
+		_inject_scrap_bar.call_deferred(grid)
 
 func _inject_scrap_bar(grid: GridContainer) -> void:
+	if not is_instance_valid(grid) or not grid.is_inside_tree():
+		return
+
 	# Hide buttons if we are in the between-day store (ManagementScreen / TabContainer)
 	var scene = grid.get_tree().current_scene
 	if scene and (scene.name == "ManagementScreen" or scene.name == "management_screen"):
@@ -15,7 +18,12 @@ func _inject_scrap_bar(grid: GridContainer) -> void:
 		return
 
 	var parent = grid.get_parent()
-	if not parent or parent.has_node("DaytimeScrapBar"):
+	var anchor_node: Node = grid
+	if parent is ScrollContainer and is_instance_valid(parent.get_parent()):
+		anchor_node = parent
+		parent = parent.get_parent()
+
+	if not is_instance_valid(parent) or parent.has_node("DaytimeScrapBar"):
 		return
 
 	var bar = HBoxContainer.new()
@@ -34,6 +42,8 @@ func _inject_scrap_bar(grid: GridContainer) -> void:
 	btn_open_amazon.tooltip_text = "Order emergency platforms, ladders, and tools delivered by parachute in 10 seconds."
 	btn_open_amazon.modulate = Color(1.0, 0.85, 0.3, 1.0)
 	btn_open_amazon.pressed.connect(func():
+		if not is_instance_valid(grid):
+			return
 		var tree = grid.get_tree()
 		if tree and tree.root:
 			var mgr = tree.root.find_child("AmazonDeliveryManager", true, false)
@@ -43,10 +53,11 @@ func _inject_scrap_bar(grid: GridContainer) -> void:
 	bar.add_child(btn_open_amazon)
 
 	parent.add_child(bar)
-	parent.move_child(bar, grid.get_index())
+	if bar.get_parent() == parent and anchor_node.get_parent() == parent:
+		parent.move_child(bar, anchor_node.get_index())
 
 func _scrap_all_ores(grid: GridContainer) -> void:
-	if not Gvars or not ("inventory" in grid) or not grid.inventory:
+	if not is_instance_valid(grid) or not Gvars or not ("inventory" in grid) or not grid.inventory:
 		return
 
 	var total_scrapped_cash: float = 0.0
@@ -78,5 +89,3 @@ func _scrap_all_ores(grid: GridContainer) -> void:
 	if total_scrapped_cash > 0.0:
 		Gvars.CashCount += total_scrapped_cash
 		Bus.inventory_changed.emit()
-
-

@@ -23,11 +23,9 @@ func _ready(chain: ModLoaderHookChain) -> void:
 	spr.scale = Vector2(2.4, 2.4)
 	baby_sun.add_child(spr)
 
-	tm.add_child(baby_sun)
+	tm.call_deferred("add_child", baby_sun)
 
 	# Gentle sky bobbing
 	var tw = baby_sun.create_tween().set_loops()
 	tw.tween_property(spr, "rotation", 0.15, 3.0)
 	tw.tween_property(spr, "rotation", -0.15, 3.0)
-
-

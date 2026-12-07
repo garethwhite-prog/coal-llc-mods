@@ -1,284 +1,246 @@
-﻿$repoRoot = "C:\Dev\coal-llc-mods"
-$steamRoot = "C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC"
-$steamMods = Join-Path $steamRoot "mods"
-$downMods = Join-Path $steamRoot "downloaded_mods"
-Set-Location -Path $repoRoot
+﻿param(
+    [switch]$DryRun
+)
 
-Stop-Process -Name "Coal LLC*" -Force -ErrorAction SilentlyContinue
-Stop-Process -Name "godot*" -Force -ErrorAction SilentlyContinue
-Start-Sleep -Seconds 1
+$ErrorActionPreference = "Stop"
 
-Write-Output "--- 1. RESTORING MOD STORE VIEW (CANVASLAYER BASELINE) ---"
-$storeViewPath = "$repoRoot\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\scenes\mod_store_view.gd"
-if (Test-Path $storeViewPath) {
-    git checkout eaf8a72 -- "$storeViewPath"
-    $svContent = Get-Content $storeViewPath -Raw
+$repo = "C:\Dev\coal-llc-mods"
+$coalGameDir = "C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC"
 
-    # Update parser to support both static lists and mod_catalog.json releases
-    $catalogLoader = @"
-func _load_catalog_for_selected_repo() -> void:
-	if active_repo_idx == 1:
-		all_packages = [
-			{"id": "der_floh-ore_value_mod", "name": "Ore Value Refresh", "tag": "v1.2.0", "desc": "Refreshes and scales daily ore sell prices dynamically on each new shift.", "cat": "Workforce & Automation", "author": "Der-Floh"},
-			{"id": "der_floh-teleport_mod", "name": "Recall Teleporter", "tag": "v1.0.4", "desc": "Portable emergency recall device that instantly transports the miner back to the surface cabin.", "cat": "Quality of Life", "author": "Der-Floh"},
-			{"id": "der_floh-more_stats_mod", "name": "Advanced Shift Statistics", "tag": "v1.1.0", "desc": "Detailed analytics breakdown for mined ore counts, cash velocity, and drill efficiency.", "cat": "Quality of Life", "author": "Der-Floh"},
-			{"id": "der_floh-speed_run_timer_mod", "name": "Quota Speedrun Stopwatch", "tag": "v1.0.2", "desc": "On-screen high-precision timer tracking daily quota completion splits.", "cat": "Quality of Life", "author": "Der-Floh"},
-			{"id": "der_floh-pickaxeaoe_mod", "name": "Pickaxe AOE Damage", "tag": "v1.3.1", "desc": "AoE and electric pickaxe now deal equal damage to all ores around swing radius.", "cat": "Classes & Professions", "author": "Der-Floh"},
-			{"id": "der_floh-no_holes_mod", "name": "No Holes Backfill", "tag": "v1.2.5", "desc": "Automatically backfills hollow chambers as you tunnel downward to prevent collapsing.", "cat": "Quality of Life", "author": "Der-Floh"},
-			{"id": "der_floh-passive_drop_mod", "name": "Dynamic Passive Chest Loot Drops", "tag": "v1.2.0", "desc": "Boosts chances of passive unlocks dropping inside deep mine chests based on tier count.", "cat": "Workforce & Automation", "author": "Der-Floh"}
-		]
-		status_lbl.text = "Der-Floh (Community Classics): 7 genuine packages loaded."
-		status_lbl.modulate = Color(0.4, 1.0, 0.6)
-		_render_cards()
-	else:
-		var client_script = load("res://mods-unpacked/gareth-mod_manager_mod/scripts/mod_store_client.gd")
-		if client_script:
-			var c = client_script.new()
-			add_child(c)
-			if c.has_signal("repo_fetch_completed"):
-				c.repo_fetch_completed.connect(_on_catalog_fetched)
-			c.fetch_all_available_mods()
+$hookRel = "mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd"
+$hookFull = Join-Path $repo $hookRel
 
-func _on_catalog_fetched(_repo: String, releases: Array) -> void:
-	if releases.size() > 0:
-		all_packages.clear()
-		for r in releases:
-			if typeof(r) != TYPE_DICTIONARY: continue
-			var p_name: String = str(r.get("name", "Unknown Package"))
-			var tag: String = str(r.get("tag_name", "v1.0.0"))
-			var body: String = str(r.get("body", "No description available."))
-			var p_id: String = ""
-			var assets = r.get("assets", [])
-			if typeof(assets) == TYPE_ARRAY and assets.size() > 0:
-				var a = assets[0]
-				if typeof(a) == TYPE_DICTIONARY and a.has("name"):
-					p_id = str(a["name"]).replace(".zip", "")
-			if p_id == "" and r.has("id"):
-				p_id = str(r["id"])
-			if p_id == "": continue
-
-			var cat := "Quality of Life"
-			var lower_n := p_name.to_lower()
-			if "map" in lower_n or "trench" in lower_n or "faultline" in lower_n or "canvas" in lower_n: cat = "Custom Maps & Strata"
-			elif "class" in lower_n or "profession" in lower_n or "jedi" in lower_n or "knight" in lower_n: cat = "Classes & Professions"
-			elif "bomb" in lower_n or "laser" in lower_n or "turret" in lower_n or "weapon" in lower_n or "mortar" in lower_n: cat = "Weapons & Arsenal"
-			elif "employee" in lower_n or "collector" in lower_n or "drill" in lower_n or "vacuum" in lower_n: cat = "Workforce & Automation"
-
-			all_packages.append({
-				"id": p_id,
-				"name": p_name,
-				"tag": tag,
-				"desc": body,
-				"cat": cat,
-				"author": "Gareth White"
-			})
-		status_lbl.text = "Gareth White (Official Suite): %d verified packages loaded." % all_packages.size()
-		status_lbl.modulate = Color(0.4, 0.85, 1.0)
-		_render_cards()
-"@
-    $svContent = $svContent -replace 'func _load_catalog_for_selected_repo\(\) -> void:[\s\S]*?_render_cards\(\)', $catalogLoader
-    $svContent | Set-Content -Path $storeViewPath -Encoding UTF8
-    Write-Output "Restored mod_store_view.gd as CanvasLayer with robust catalog schema parsing."
+if (-not (Test-Path $hookFull)) {
+    throw "Target hook file not found: $hookFull"
 }
 
-Write-Output "--- 2. RESTORING MOD MANAGER VIEW (WITH EMBEDDED SEARCH) ---"
-$mgrViewPath = "$repoRoot\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\scenes\mod_manager_view.gd"
-if (Test-Path $mgrViewPath) {
-    git checkout eaf8a72 -- "$mgrViewPath"
-    $mvContent = Get-Content $mgrViewPath -Raw
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
-    # Inject search bar cleanly into top_bar
-    $searchTopBar = @"
-	var search_bar := LineEdit.new()
-	search_bar.placeholder_text = "Search active mods..."
-	search_bar.custom_minimum_size = Vector2(240, 36)
-	search_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	search_bar.clear_button_enabled = true
-	search_bar.text_changed.connect(_on_search_changed)
-	top_bar.add_child(search_bar)
-
-	var confirm_btn := Button.new()
-"@
-    $mvContent = $mvContent -replace 'var confirm_btn := Button\.new\(\)', $searchTopBar
-
-    # Add filter logic at the end of the script
-    $filterMethod = @"
-
-func _on_search_changed(query: String) -> void:
-	var q = query.strip_edges().to_lower()
-	var scroll = find_child("*ScrollContainer*", true, false)
-	if not scroll: return
-	var content = scroll.get_child(0)
-	if not content: return
-
-	for child in content.get_children():
-		if child is GridContainer:
-			for card in child.get_children():
-				if q.is_empty():
-					card.visible = true
-				else:
-					var text_to_check: String = card.name.to_lower()
-					var lbl = card.find_child("*Label*", true, false)
-					if lbl and "text" in lbl:
-						text_to_check += " " + lbl.text.to_lower()
-					card.visible = (q in text_to_check)
-"@
-    $mvContent += $filterMethod
-    $mvContent | Set-Content -Path $mgrViewPath -Encoding UTF8
-    Write-Output "Restored mod_manager_view.gd with embedded top_bar search filter."
-}
-
-Write-Output "--- 3. FIXING BOUNCING BALL PROJECTILE STAT LOOKUP ---"
-$ballProjPath = "$repoRoot\mods-unpacked\gareth-bouncing_ball_mod\mods-unpacked\gareth-bouncing_ball_mod\scripts\bouncing_ball_projectile.gd"
-if (Test-Path $ballProjPath) {
-    $bpContent = Get-Content $ballProjPath -Raw
-    $bpContent = $bpContent -replace 'p\.get\("bouncing_ball_damage"\)', 'p.get("ball_blast_damage")'
-    $bpContent = $bpContent -replace '"bouncing_ball_damage" in p', '"ball_blast_damage" in p'
-    $bpContent | Set-Content -Path $ballProjPath -Encoding UTF8
-    Write-Output "Patched bouncing_ball_projectile.gd to query ball_blast_damage."
-}
-
-Write-Output "--- 4. ENABLING BALL PASSIVES IN CHOOSE_PASSIVE HOOKS ---"
-$chooseHooksPath = "$repoRoot\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd"
-if (Test-Path $chooseHooksPath) {
-    $chContent = @"
+$newHookContent = @'
 extends Object
 
-const BALL_PASSIVES: Dictionary[String, float] = {
-	"ball_blast_damage": 0.05,
-	"ball_blast_radius": 0.05,
-	"ball_fire_rate": 0.05,
-	"employee_miner_range": 0.05,
-	"employee_miner_pickup_speed": 0.05,
-	"collector_range": 0.05
-}
+const MIN_ZOOM: float = 0.50
+const MAX_ZOOM: float = 2.40
+const ZOOM_STEP: float = 0.08
+const CAMERA_BOUND: int = 100000000
 
-func set_up_buttons(chain: ModLoaderHookChain) -> void:
-	var screen = chain.reference_object
-	if not is_instance_valid(screen) or not ("choose_between" in screen):
-		chain.execute_next([])
+var _pan_offset: Vector2 = Vector2.ZERO
+var _last_cam_id: int = 0
+
+func _is_typing_in_ui(cam: Node) -> bool:
+	var vp: Viewport = cam.get_viewport()
+	if not vp:
+		return false
+	var focus_owner: Control = vp.gui_get_focus_owner()
+	return (focus_owner is LineEdit) or (focus_owner is TextEdit)
+
+func _unhandled_input(chain: ModLoaderHookChain, event: InputEvent) -> void:
+	var cam = chain.reference_object
+	if not is_instance_valid(cam) or not (cam is Camera2D):
+		chain.execute_next([event])
 		return
 
-	# Inject ball passives into PASSIVE_MAP if missing
-	if not screen.PASSIVE_MAP.has("bouncing_ball"):
-		screen.PASSIVE_MAP["bouncing_ball"] = ["ball_blast_damage", "ball_blast_radius", "ball_fire_rate"]
+	var c2d: Camera2D = cam as Camera2D
+	if not _is_typing_in_ui(c2d):
+		if event.is_action_pressed("zoomIn") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed):
+			_apply_safe_zoom(c2d, ZOOM_STEP)
+		elif event.is_action_pressed("zoomOut") or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed):
+			_apply_safe_zoom(c2d, -ZOOM_STEP)
+		elif event is InputEventPanGesture:
+			_apply_safe_zoom(c2d, event.delta.y * 0.04)
+		elif event is InputEventKey and event.pressed:
+			if event.keycode == KEY_HOME:
+				_pan_offset = Vector2.ZERO
+			elif event.keycode == KEY_0 or event.keycode == KEY_KP_0:
+				_pan_offset = Vector2.ZERO
+				_reset_zoom(c2d)
+			elif event.keycode == KEY_MINUS or event.keycode == KEY_KP_SUBTRACT:
+				_apply_safe_zoom(c2d, -0.15)
+			elif event.keycode == KEY_EQUAL or event.keycode == KEY_KP_ADD:
+				_apply_safe_zoom(c2d, 0.15)
 
-	# Inject into ALL_PASSIVES so card formatting and percentage text calculate correctly
-	for k in BALL_PASSIVES.keys():
-		if not screen.ALL_PASSIVES.has(k):
-			screen.ALL_PASSIVES[k] = BALL_PASSIVES[k]
+	chain.execute_next([event])
 
-	chain.execute_next([])
+func _apply_safe_zoom(cam: Camera2D, amount: float) -> void:
+	if not Gvars or not ("settings" in Gvars) or not Gvars.settings:
+		return
+	var cur: float = float(Gvars.settings.zoom_level)
+	var new_zoom: float = clampf(cur + amount, MIN_ZOOM, MAX_ZOOM)
+	Gvars.settings.zoom_level = new_zoom
+	cam.zoom = Vector2(new_zoom, new_zoom)
 
-func _on_button_pressed(chain: ModLoaderHookChain) -> void:
-	_handle_click(chain, 0)
+func _reset_zoom(cam: Camera2D) -> void:
+	if Gvars and ("settings" in Gvars) and Gvars.settings:
+		Gvars.settings.zoom_level = 1.0
+	cam.zoom = Vector2(1.0, 1.0)
 
-func _on_button_2_pressed(chain: ModLoaderHookChain) -> void:
-	_handle_click(chain, 1)
+func _resolve_active_player(cam: Camera2D) -> Node2D:
+	var tree: SceneTree = cam.get_tree()
+	if tree and tree.root:
+		var game_node: Node = tree.root.get_node_or_null("Game")
+		if game_node and ("player" in game_node) and is_instance_valid(game_node.player):
+			var gp: Node = game_node.player
+			if (gp is Node2D) and gp.is_inside_tree():
+				if "TargetNode" in cam:
+					cam.TargetNode = gp
+				return gp as Node2D
 
-func _on_button_3_pressed(chain: ModLoaderHookChain) -> void:
-	_handle_click(chain, 2)
+	if tree:
+		var players: Array = tree.get_nodes_in_group("player")
+		for p in players:
+			if is_instance_valid(p) and (p is Node2D) and p.is_inside_tree():
+				if "TargetNode" in cam:
+					cam.TargetNode = p
+				return p as Node2D
 
-func _handle_click(chain: ModLoaderHookChain, idx: int) -> void:
-	var screen = chain.reference_object
-	if not is_instance_valid(screen) or not screen.live or not ("choose_between" in screen):
-		chain.execute_next([])
+	if ("TargetNode" in cam) and is_instance_valid(cam.TargetNode):
+		var tn: Node = cam.TargetNode
+		if (tn is Node2D) and tn.is_inside_tree():
+			return tn as Node2D
+
+	var sibling: Node = cam.get_node_or_null("../Player")
+	if is_instance_valid(sibling) and (sibling is Node2D) and sibling.is_inside_tree():
+		if "TargetNode" in cam:
+			cam.TargetNode = sibling
+		return sibling as Node2D
+
+	if tree and tree.current_scene:
+		var found: Node = tree.current_scene.find_child("Player", true, false)
+		if is_instance_valid(found) and (found is Node2D) and found.is_inside_tree():
+			if "TargetNode" in cam:
+				cam.TargetNode = found
+			return found as Node2D
+
+	return null
+
+func _process(chain: ModLoaderHookChain, delta: float) -> void:
+	var cam = chain.reference_object
+	if not is_instance_valid(cam) or not (cam is Camera2D):
+		chain.execute_next([delta])
 		return
 
-	if idx < screen.choose_between.size():
-		var stat: String = str(screen.choose_between[idx])
-		if BALL_PASSIVES.has(stat):
-			var amount = screen.multiplier * BALL_PASSIVES[stat]
-			if Gvars and ("passives" in Gvars) and Gvars.passives:
-				var p = Gvars.passives
-				p.set(stat, (p.get(stat) if (stat in p) else 0.0) + amount)
-				p.set_meta(stat, (p.get_meta(stat) if p.has_meta(stat) else 0.0) + amount)
-				# Mirror to adjusted field for HUD display
-				var adj_stat = "adjusted_" + stat
-				p.set(adj_stat, (p.get(adj_stat) if (adj_stat in p) else 0.0) + amount)
-				p.set_meta(adj_stat, (p.get_meta(adj_stat) if p.has_meta(adj_stat) else 0.0) + amount)
+	var c2d: Camera2D = cam as Camera2D
+	var cid: int = c2d.get_instance_id()
+	if cid != _last_cam_id:
+		_last_cam_id = cid
+		_pan_offset = Vector2.ZERO
 
-	chain.execute_next([])
-"@
-    $chContent | Set-Content -Path $chooseHooksPath -Encoding UTF8
-    Write-Output "Patched choose_passive.hooks.gd with ball passives pool injection."
-}
+	var target: Node2D = _resolve_active_player(c2d)
+	if "free_move" in c2d:
+		c2d.free_move = false
 
-Write-Output "--- 5. HOOKING TAB HUD (PASSIVE_BONUSES) TO DISPLAY BALL STATS ---"
-$pbHooksPath = "$repoRoot\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Management\passive_bonuses.hooks.gd"
-if (Test-Path $pbHooksPath) {
-    $pbContent = @"
-extends Object
+	if Gvars and ("settings" in Gvars) and Gvars.settings:
+		var cur_zoom: float = float(Gvars.settings.zoom_level)
+		if cur_zoom < MIN_ZOOM or cur_zoom > MAX_ZOOM:
+			var clamped_zoom: float = clampf(cur_zoom, MIN_ZOOM, MAX_ZOOM)
+			Gvars.settings.zoom_level = clamped_zoom
+			c2d.zoom = Vector2(clamped_zoom, clamped_zoom)
 
-const CUSTOM_DISPLAY_STATS: Array[String] = [
-	"ball_blast_damage",
-	"ball_blast_radius",
-	"ball_fire_rate",
-	"employee_miner_range",
-	"employee_miner_pickup_speed",
-	"collector_range"
-]
+	chain.execute_next([delta])
 
-func refresh(chain: ModLoaderHookChain) -> void:
-	chain.execute_next([])
-	var panel = chain.reference_object
-	if not is_instance_valid(panel) or not Gvars or not Gvars.passives:
-		return
+	var vp: Viewport = c2d.get_viewport()
+	if vp:
+		var active_cam: Camera2D = vp.get_camera_2d()
+		if is_instance_valid(active_cam) and active_cam != c2d:
+			active_cam.enabled = false
 
-	var p = Gvars.passives
-	for stat in CUSTOM_DISPLAY_STATS:
-		var val: float = 0.0
-		if stat in p:
-			val = float(p.get(stat))
-		elif p.has_meta(stat):
-			val = float(p.get_meta(stat))
+	c2d.enabled = true
+	c2d.limit_left = -CAMERA_BOUND
+	c2d.limit_right = CAMERA_BOUND
+	c2d.limit_top = -CAMERA_BOUND
+	c2d.limit_bottom = CAMERA_BOUND
+	c2d.drag_horizontal_enabled = false
+	c2d.drag_vertical_enabled = false
+	c2d.position_smoothing_enabled = false
+	c2d.offset = Vector2.ZERO
+	if not c2d.is_current():
+		c2d.make_current()
 
-		if val > 0.0:
-			var label := RichTextLabel.new()
-			label.text = "Increase " + stat.replace("_", " ").capitalize() + " +" + str(roundi(val * 100.0)) + "%"
-			label.fit_content = true
-			panel.add_child(label)
-"@
-    $pbContent | Set-Content -Path $pbHooksPath -Encoding UTF8
-    Write-Output "Patched passive_bonuses.hooks.gd to render custom ball stats on Tab HUD."
-}
+	if is_instance_valid(target):
+		c2d.global_position = target.global_position + _pan_offset
+		c2d.force_update_scroll()
+'@
 
-Write-Output "--- 6. RUNNING PRE-FLIGHT VALIDATION GATE ---"
-$gateScript = Join-Path $repoRoot "Test-ModSuitePreFlight.ps1"
-if (Test-Path $gateScript) {
-    & $gateScript
-    if ($LASTEXITCODE -ne 0) {
-        Write-Error "PRE-FLIGHT VALIDATION FAILED! Aborting deployment and git commit."
-        exit 1
+$normalized = ($newHookContent -replace "`r`n", "`n").TrimEnd() + "`n"
+
+foreach ($ln in ($normalized -split "`n")) {
+    $tr = $ln.Trim()
+    if ($tr.Length -eq 0 -or $tr.StartsWith("#")) { continue }
+    if ($ln -match "^([ \t]+)") {
+        if ($Matches[1].Contains(" ")) {
+            throw "ABORTING: Leading space detected in tab-indented GDScript line: $ln"
+        }
     }
 }
+Write-Host "[INDENT CHECK PASSED] Pure tab indentation verified on $hookRel" -ForegroundColor Green
 
-Write-Output "--- 7. PACKAGING & DEPLOYING MODS ---"
-$hooksZip = Join-Path $steamRoot "mod-hooks.zip"
-if (Test-Path $hooksZip) { Remove-Item $hooksZip -Force -ErrorAction SilentlyContinue }
+if ($DryRun) {
+    Write-Host "[DRY-RUN] Would update $hookFull" -ForegroundColor Yellow
+} else {
+    [System.IO.File]::WriteAllText($hookFull, $normalized, $utf8NoBom)
+    Write-Host "[PATCHED] $hookFull" -ForegroundColor Green
+}
 
-$targetMods = @("gareth-mod_manager_mod", "gareth-bouncing_ball_mod")
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-foreach ($mod in $targetMods) {
-    $srcDir = Join-Path $repoRoot "mods-unpacked\$mod"
-    $downZip = Join-Path $downMods "$mod.zip"
-    $steamZip = Join-Path $steamMods "$mod.zip"
+$modId = "gareth-mod_manager_mod"
+$modOuterDir = Join-Path $repo "mods-unpacked\$modId"
+$modInnerUnpacked = Join-Path $modOuterDir "mods-unpacked"
 
-    if (Test-Path $downZip) { Remove-Item $downZip -Force }
-    $archive = [System.IO.Compression.ZipFile]::Open($downZip, [System.IO.Compression.ZipArchiveMode]::Create)
-    $files = Get-ChildItem -Path $srcDir -Recurse -File
-    foreach ($file in $files) {
-        $entryName = $file.FullName.Substring($srcDir.Length + 1).Replace("\", "/")
-        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $file.FullName, $entryName)
-    }
-    $archive.Dispose()
-    if (Test-Path $steamZip) { Copy-Item -Path $downZip -Destination $steamZip -Force }
-    Write-Output "Deployed $mod.zip"
+if (-not (Test-Path $modInnerUnpacked)) {
+    throw "Expected inner mods-unpacked folder not found: $modInnerUnpacked"
 }
 
-Write-Output "--- 8. COMMITTING TEST-VERIFIED BUILD ---"
-git add -A
-git commit -m "Fix: Restored Mod Store CanvasLayer baseline, docked Mod Manager search, and mapped Bouncing Ball passives to in-game pool and Tab HUD."
-git push origin main
-Write-Output "Deployment Complete."
+$destZips = [System.Collections.Generic.List[string]]::new()
+foreach ($dir in @(
+    (Join-Path $coalGameDir "mods"),
+    (Join-Path $coalGameDir "downloaded_mods"),
+    (Join-Path $repo "mods"),
+    (Join-Path $repo "dist")
+)) {
+    if (Test-Path $dir) {
+        $zipCandidate = Join-Path $dir "$modId.zip"
+        if ((Test-Path $zipCandidate) -or ($dir -like "*$repo*")) {
+            if (-not $destZips.Contains($zipCandidate)) {
+                $destZips.Add($zipCandidate)
+            }
+        }
+    }
+}
+
+if ($DryRun) {
+    Write-Host "[DRY-RUN] Would repack $modId.zip to $($destZips.Count) destination(s):" -ForegroundColor Yellow
+    $destZips | ForEach-Object { Write-Host "  - $_" }
+} else {
+    $tmpZip = Join-Path $env:TEMP "$modId`_camfix_$(Get-Random).zip"
+    if (Test-Path $tmpZip) { Remove-Item $tmpZip -Force }
+
+    $archive = [System.IO.Compression.ZipFile]::Open($tmpZip, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        $files = Get-ChildItem -Path $modInnerUnpacked -Recurse -File
+        foreach ($file in $files) {
+            $fileFull = [string]$file.FullName
+            $relEntry = $fileFull.Substring($modOuterDir.Length + 1).Replace('\', '/')
+            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                $archive,
+                $fileFull,
+                $relEntry,
+                [System.IO.Compression.CompressionLevel]::Optimal
+            ) | Out-Null
+        }
+    } finally {
+        $archive.Dispose()
+    }
+
+    foreach ($dz in $destZips) {
+        $parentDir = Split-Path $dz -Parent
+        if (-not (Test-Path $parentDir)) {
+            New-Item -ItemType Directory -Path $parentDir -Force | Out-Null
+        }
+        Copy-Item -Path $tmpZip -Destination $dz -Force
+        Write-Host "[REPACKED ZIP] $dz" -ForegroundColor Green
+    }
+
+    Remove-Item $tmpZip -Force -ErrorAction SilentlyContinue
+}

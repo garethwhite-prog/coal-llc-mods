@@ -35,5 +35,3 @@ func load_Gvars(chain: ModLoaderHookChain, save: Dictionary) -> void:
 		var pm = g.profession_manager
 		if pm.all_professions.has(saved_id):
 			g.profession = pm.all_professions[saved_id]["profession"]
-
-

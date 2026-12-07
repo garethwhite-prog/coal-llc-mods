@@ -1,0 +1,35 @@
+[size=4][b]Custom Classes & Professions Expansion[/b][/size]
+Adds 9 playable professions (Knight, Martial Legends, Chrono-Industrialist, Debt Executioner, Gravitational Dreadnought, Sinclairity, Tectonic Fracker, Void Siphon) with 15-tier class weapon lines.
+
+[size=3][b]Included Mods (9)[/b][/size]
+[list]
+[*] [b]gareth-custom_classes_mod[/b] (v1.0.0) - Complete 9-Class Suite: Knight, Jedi, Bouncing Demolitionist, Rainbow Sinclairity, Void Siphon, Debt Executioner, Chrono-Industrialist, Gravitational Dreadnought, and Tectonic Fracker.
+[*] [b]gareth-knight_class_mod[/b] (v1.0.0) - Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180° frontal arc cleaving rock and ore.
+[*] [b]gareth-martial_legends_mod[/b] (v1.0.0) - Extends Martial Artist with Mike Tyson, Jean-Claude Van Damme, and Chuck Norris moves and equipment.
+[*] [b]gareth-chrono_industrialist_mod[/b] (v1.1.0) - Temporal excavation engineer wielding 15 tiers of chrono harvesters.
+[*] [b]gareth-debt_executioner_mod[/b] (v1.1.0) - Corporate enforcer starting at -$50M debt with 15 tiers of rotary miniguns.
+[*] [b]gareth-grav_dreadnought_mod[/b] (v1.1.0) - Heavy armored fortress wielding 15 tiers of orbital cannons.
+[*] [b]gareth-sinclairity_class_mod[/b] (v1.1.1) - Experimental spectral optics miner with continuous prismatic beam across 15 tiers.
+[*] [b]gareth-tectonic_fracker_mod[/b] (v1.2.0) - Industrial seismic harvester. Fires acoustic fracture pulses that shatter entire continuous ore seams simultaneously across 15 mineral tiers.
+[*] [b]gareth-void_siphon_mod[/b] (v1.1.1) - Gravitational singularity harvester with 15 tiers of void cores and implosion mechanics.
+[/list]
+
+[size=3][b]Installation (Vortex or Manual)[/b][/size]
+[list=1]
+[*]Install [url=https://www.nexusmods.com/coalllc/mods/28][b]Gareths Core Framework and Save Suite[/b][/url] first (required dependency).
+[*]Install either the [b]All-In-One (AIO)[/b] Main File or pick individual mod zips under Optional Files via [b]Vortex[/b] (with Der-Floh's Coal LLC Support extension), or extract [code]mods-unpacked/[/code] into your Coal LLC game directory.
+[/list]
+
+[size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+
+[size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] (Required Base)
+[*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics & Performance[/b][/url]
+[/list]

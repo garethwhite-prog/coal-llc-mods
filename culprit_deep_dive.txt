@@ -1,0 +1,1318 @@
+﻿=== TARGETED CULPRIT DEEP DIVE (READ-ONLY) ===
+Timestamp: 2026-11-27 22:06:19
+Repo: C:\Dev\coal-llc-mods
+
+==================================================================
+FILE: ASYNC HOOK CANDIDATE -> mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scripts\Game.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scripts\Game.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func change_stage(chain: ModLoaderHookChain, target: int, targetPosition: Vector2) -> void:
+   4: 	var game = chain.reference_object
+   5: 	if target == 2 and Gvars and ("level" in Gvars) and Gvars.level == 104:
+   6: 		var mine_scene = load("res://scenes/Stages/MineRegion.tscn")
+   7: 		if mine_scene and game:
+   8: 			game.target_stage = mine_scene
+   9: 
+  10: 	await chain.execute_next([target, targetPosition])
+  11: 
+  12: 
+  13: 
+
+==================================================================
+FILE: ASYNC HOOK CANDIDATE -> mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scripts\Game.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scripts\Game.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func change_stage(chain: ModLoaderHookChain, target, pos: Vector2) -> void:
+   4: 	var game = chain.reference_object
+   5: 	if int(target) == 2 and Gvars and Gvars.get("level") == 105:
+   6: 		if is_instance_valid(game):
+   7: 			game.target_stage = load("res://scenes/Stages/MineRegion.tscn")
+   8: 	
+   9: 	await chain.execute_next([target, pos])
+  10: 
+  11: 
+
+==================================================================
+FILE: ASYNC HOOK CANDIDATE -> mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scripts\Game.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scripts\Game.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func change_stage(chain: ModLoaderHookChain, target: int, targetPosition: Vector2) -> void:
+   4: 	var game = chain.reference_object
+   5: 	if target == 2 and Gvars and ("level" in Gvars) and Gvars.level == 103:
+   6: 		# Map 103: The Living Canvas - Route to MineRegion stage
+   7: 		var mine_scene = load("res://scenes/Stages/MineRegion.tscn")
+   8: 		if mine_scene and game:
+   9: 			game.target_stage = mine_scene
+  10: 
+  11: 	await chain.execute_next([target, targetPosition])
+  12: 
+  13: 
+  14: 
+
+==================================================================
+FILE: ASYNC HOOK CANDIDATE -> mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scripts\Game.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scripts\Game.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func change_stage(chain: ModLoaderHookChain, target: int, targetPosition: Vector2) -> void:
+   4: 	var game = chain.reference_object
+   5: 	var helper_script = load("res://mods-unpacked/gareth-lost_expedition_mod/helpers/LostExpeditionHelper.gd")
+   6: 	if helper_script:
+   7: 		var helper = helper_script.new()
+   8: 		helper.ensure_level_registered()
+   9: 
+  10: 	if target == 2 and Gvars.level == 101:
+  11: 		if game and "MINE_REGION" in game:
+  12: 			game.target_stage = game.MINE_REGION
+  13: 
+  14: 	await chain.execute_next([target, targetPosition])
+  15: 
+  16: 	if game:
+  17: 		if game.has_node("ColorRect"):
+  18: 			game.get_node("ColorRect").mouse_filter = Control.MOUSE_FILTER_IGNORE
+  19: 		game.visible = false
+  20: 		# Supply player & profession reference so nanobotz reads Gvars.profession
+  21: 		if Gvars.profession:
+  22: 			if not ("player" in game) or game.player == null:
+  23: 				var player_node = game.get_tree().get_first_node_in_group("player")
+  24: 				if player_node:
+  25: 					game.player = player_node
+  26: 			if "player" in game and game.player:
+  27: 				game.player.set("profession", Gvars.profession)
+  28: 
+  29: 
+  30: 
+
+==================================================================
+FILE: ASYNC HOOK CANDIDATE -> mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scripts\Game.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scripts\Game.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func change_stage(chain: ModLoaderHookChain, target: int, targetPosition: Vector2) -> void:
+   4: 	var game = chain.reference_object
+   5: 	var helper_script = load("res://mods-unpacked/gareth-tectonic_faultline_mod/helpers/TectonicFaultlineHelper.gd")
+   6: 	if helper_script:
+   7: 		var helper = helper_script.new()
+   8: 		helper.ensure_level_registered()
+   9: 
+  10: 	if target == 2 and Gvars.level == 102:
+  11: 		if game and "MINE_REGION" in game:
+  12: 			game.target_stage = game.MINE_REGION
+  13: 
+  14: 	await chain.execute_next([target, targetPosition])
+  15: 
+  16: 	if game:
+  17: 		if game.has_node("ColorRect"):
+  18: 			game.get_node("ColorRect").mouse_filter = Control.MOUSE_FILTER_IGNORE
+  19: 		game.visible = false
+  20: 		if Gvars.profession:
+  21: 			if not ("player" in game) or game.player == null:
+  22: 				var player_node = game.get_tree().get_first_node_in_group("player")
+  23: 				if player_node:
+  24: 					game.player = player_node
+  25: 			if "player" in game and game.player:
+  26: 				game.player.set("profession", Gvars.profession)
+  27: 
+  28: 
+  29: 
+
+==================================================================
+FILE: ASYNC HOOK CANDIDATE -> mods-unpacked\gareth-drone_workforce_mod\mods-unpacked\gareth-drone_workforce_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-drone_workforce_mod\mods-unpacked\gareth-drone_workforce_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func _ready(chain: ModLoaderHookChain) -> void:
+   4: 	await chain.execute_next([])
+   5: 	var miner = chain.reference_object
+   6: 	if not is_instance_valid(miner): return
+   7: 
+   8: 	var factory = load("res://mods-unpacked/gareth-drone_workforce_mod/scripts/drone_texture_factory.gd")
+   9: 	if not factory: return
+  10: 
+  11: 	# Instead of just hiding, fully delete the Sprites container so the vanilla AnimationPlayer cannot restore visibility
+  12: 	var sprites_node = miner.get_node_or_null("Sprites")
+  13: 	if is_instance_valid(sprites_node):
+  14: 		sprites_node.queue_free()
+  15: 
+  16: 	var drone_spr = miner.get_node_or_null("MinerDroneSprite")
+  17: 	if not drone_spr:
+  18: 		drone_spr = Sprite2D.new()
+  19: 		drone_spr.name = "MinerDroneSprite"
+  20: 		drone_spr.texture = factory.create_miner_drone_texture()
+  21: 		drone_spr.scale = Vector2(1.5, 1.5)
+  22: 		miner.call_deferred("add_child", drone_spr)
+
+==================================================================
+FILE: SCENE / EMPLOYEE / QUEST HOOK -> mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func _ready(chain: ModLoaderHookChain) -> void:
+   4: 	chain.execute_next()
+   5: 	var window = chain.reference_object
+   6: 	var helper = load("res://mods-unpacked/gareth-more_inventory_slots_mod/helpers/InventoryScrollHelper.gd")
+   7: 	if helper:
+   8: 		helper.setup_scroll(window)
+   9: 
+  10: func load_inventory(chain: ModLoaderHookChain) -> void:
+  11: 	chain.execute_next()
+  12: 	var window = chain.reference_object
+  13: 	var helper = load("res://mods-unpacked/gareth-more_inventory_slots_mod/helpers/InventoryScrollHelper.gd")
+  14: 	if helper:
+  15: 		helper.update_scroll(window)
+  16: 
+  17: 
+
+==================================================================
+FILE: SCENE / EMPLOYEE / QUEST HOOK -> mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\helpers\InventoryScrollHelper.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-more_inventory_slots_mod\mods-unpacked\gareth-more_inventory_slots_mod\helpers\InventoryScrollHelper.gd
+==================================================================
+   1: class_name InventoryScrollHelper
+   2: extends RefCounted
+   3: 
+   4: static func setup_scroll(window: GridContainer) -> void:
+   5: 	if not window or not is_instance_valid(window):
+   6: 		return
+   7: 	_apply_scroll_wrapper.call_deferred(window)
+   8: 
+   9: static func update_scroll(window: GridContainer) -> void:
+  10: 	if not window or not is_instance_valid(window):
+  11: 		return
+  12: 	_adjust_scroll_size.call_deferred(window)
+  13: 
+  14: static func _apply_scroll_wrapper(window: GridContainer) -> void:
+  15: 	if not window or not is_instance_valid(window):
+  16: 		return
+  17: 
+  18: 	var parent = window.get_parent()
+  19: 	if not parent or not is_instance_valid(parent):
+  20: 		return
+  21: 
+  22: 	if parent is ScrollContainer or parent.name == "InventoryScrollContainer":
+  23: 		_adjust_scroll_size(window)
+  24: 		return
+  25: 
+  26: 	var idx = window.get_index()
+  27: 	var orig_owner = window.owner
+  28: 
+  29: 	var scroll = ScrollContainer.new()
+  30: 	scroll.name = "InventoryScrollContainer"
+  31: 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+  32: 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+  33: 
+  34: 	scroll.size_flags_horizontal = window.size_flags_horizontal
+  35: 	scroll.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+  36: 
+  37: 	var dims = _calculate_dimensions(window)
+  38: 	scroll.custom_minimum_size = dims
+  39: 
+  40: 	window.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+  41: 	window.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+  42: 
+  43: 	parent.remove_child(window)
+  44: 	parent.add_child(scroll)
+  45: 	parent.move_child(scroll, idx)
+  46: 	scroll.add_child(window)
+  47: 
+  48: 	if orig_owner:
+  49: 		scroll.owner = orig_owner
+  50: 		window.owner = orig_owner
+  51: 
+  52: 	_wire_slot_mouse_scroll(window, scroll)
+  53: 
+  54: static func _adjust_scroll_size(window: GridContainer) -> void:
+  55: 	if not window or not is_instance_valid(window):
+  56: 		return
+  57: 	var scroll = window.get_parent() as ScrollContainer
+  58: 	if not scroll:
+  59: 		return
+  60: 	var dims = _calculate_dimensions(window)
+  61: 	scroll.custom_minimum_size = dims
+  62: 	_wire_slot_mouse_scroll(window, scroll)
+  63: 
+  64: static func _calculate_dimensions(window: GridContainer) -> Vector2:
+  65: 	var slots = window.get_children()
+  66: 	var slot_w: float = 64.0
+  67: 	var slot_h: float = 64.0
+  68: 	var h_sep: float = window.get_theme_constant("h_separation")
+  69: 	var v_sep: float = window.get_theme_constant("v_separation")
+  70: 	if h_sep <= 0.0: h_sep = 6.0
+  71: 	if v_sep <= 0.0: v_sep = 6.0
+  72: 
+  73: 	if slots.size() > 0 and slots[0] is Control:
+  74: 		var s = slots[0] as Control
+  75: 		if s.size.x > 10.0: slot_w = s.size.x
+  76: 		elif s.custom_minimum_size.x > 10.0: slot_w = s.custom_minimum_size.x
+  77: 		if s.size.y > 10.0: slot_h = s.size.y
+  78: 		elif s.custom_minimum_size.y > 10.0: slot_h = s.custom_minimum_size.y
+  79: 
+  80: 	var total_w = (slot_w * 10.0) + (h_sep * 9.0) + 26.0
+  81: 	var max_h   = (slot_h * 4.0) + (v_sep * 3.0) + 4.0
+  82: 	return Vector2(total_w, max_h)
+  83: 
+  84: static func _wire_slot_mouse_scroll(window: GridContainer, scroll: ScrollContainer) -> void:
+  85: 	for child in window.get_children():
+  86: 		if child is Control and not child.has_meta("scroll_wired"):
+  87: 			child.set_meta("scroll_wired", true)
+  88: 			child.gui_input.connect(func(event: InputEvent):
+  89: 				if event is InputEventMouseButton and event.is_pressed():
+  90: 					var v_bar = scroll.get_v_scroll_bar()
+  91: 					if not v_bar:
+  92: 						return
+  93: 					if event.button_index == MOUSE_BUTTON_WHEEL_UP:
+  94: 						v_bar.value -= v_bar.page * 0.25
+  95: 					elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+  96: 						v_bar.value += v_bar.page * 0.25
+  97: 			)
+
+==================================================================
+FILE: SCENE / EMPLOYEE / QUEST HOOK -> mods-unpacked\gareth-scrap_and_delivery_mod\mods-unpacked\gareth-scrap_and_delivery_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-scrap_and_delivery_mod\mods-unpacked\gareth-scrap_and_delivery_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func load_inventory(chain: ModLoaderHookChain) -> void:
+   4: 	chain.execute_next([])
+   5: 	var grid = chain.reference_object
+   6: 	if is_instance_valid(grid):
+   7: 		_inject_scrap_bar(grid)
+   8: 
+   9: func _inject_scrap_bar(grid: GridContainer) -> void:
+  10: 	# Hide buttons if we are in the between-day store (ManagementScreen / TabContainer)
+  11: 	var scene = grid.get_tree().current_scene
+  12: 	if scene and (scene.name == "ManagementScreen" or scene.name == "management_screen"):
+  13: 		return
+  14: 	if grid.find_parent("ManagementScreen") or grid.find_parent("TabContainer"):
+  15: 		return
+  16: 
+  17: 	var parent = grid.get_parent()
+  18: 	if not parent or parent.has_node("DaytimeScrapBar"):
+  19: 		return
+  20: 
+  21: 	var bar = HBoxContainer.new()
+  22: 	bar.name = "DaytimeScrapBar"
+  23: 	bar.add_theme_constant_override("separation", 10)
+  24: 
+  25: 	var btn_scrap_ores = Button.new()
+  26: 	btn_scrap_ores.text = "â™»ï¸ Scrap All Ores (50% Cash)"
+  27: 	btn_scrap_ores.tooltip_text = "Sell all raw ores from your inventory immediately for 50% value straight to your wallet."
+  28: 	btn_scrap_ores.modulate = Color(0.4, 1.0, 0.6, 1.0)
+  29: 	btn_scrap_ores.pressed.connect(func(): _scrap_all_ores(grid))
+  30: 	bar.add_child(btn_scrap_ores)
+  31: 
+  32: 	var btn_open_amazon = Button.new()
+  33: 	btn_open_amazon.text = "ðŸ“¦ Open Amazon Store (B)"
+  34: 	btn_open_amazon.tooltip_text = "Order emergency platforms, ladders, and tools delivered by parachute in 10 seconds."
+  35: 	btn_open_amazon.modulate = Color(1.0, 0.85, 0.3, 1.0)
+  36: 	btn_open_amazon.pressed.connect(func():
+  37: 		var tree = grid.get_tree()
+  38: 		if tree and tree.root:
+  39: 			var mgr = tree.root.find_child("AmazonDeliveryManager", true, false)
+  40: 			if mgr and mgr.has_method("open_store"):
+  41: 				mgr.open_store()
+  42: 	)
+  43: 	bar.add_child(btn_open_amazon)
+  44: 
+  45: 	parent.add_child(bar)
+  46: 	parent.move_child(bar, grid.get_index())
+  47: 
+  48: func _scrap_all_ores(grid: GridContainer) -> void:
+  49: 	if not Gvars or not ("inventory" in grid) or not grid.inventory:
+  50: 		return
+  51: 
+  52: 	var total_scrapped_cash: float = 0.0
+  53: 	var inv: Inventory = grid.inventory
+  54: 	var ore_rates = {
+  55: 		"Coal": 1.0,
+  56: 		"Copper": 2.5,
+  57: 		"Iron": 5.0,
+  58: 		"Silver": 12.0,
+  59: 		"Gold": 25.0,
+  60: 		"Amethyst": 45.0,
+  61: 		"Sapphire": 80.0,
+  62: 		"Emerald": 130.0,
+  63: 		"Ruby": 200.0,
+  64: 		"Diamond": 350.0
+  65: 	}
+  66: 
+  67: 	for slot in inv.items:
+  68: 		if slot and slot.item and slot.count > 0:
+  69: 			var iname = str(slot.item.itemName)
+  70: 			if ore_rates.has(iname):
+  71: 				var cash_gain = float(slot.count) * ore_rates[iname] * 0.5
+  72: 				total_scrapped_cash += cash_gain
+  73: 				slot.count = 0.0
+  74: 				var empty_res = load("res://resources/Items/Empty.tres")
+  75: 				if empty_res:
+  76: 					slot.set("item", empty_res)
+  77: 
+  78: 	if total_scrapped_cash > 0.0:
+  79: 		Gvars.CashCount += total_scrapped_cash
+  80: 		Bus.inventory_changed.emit()
+  81: 
+  82: 
+
+==================================================================
+FILE: SCENE / EMPLOYEE / QUEST HOOK -> mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scenes\Interfaces\Menus\settings_2.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func _ready(chain: ModLoaderHookChain) -> void:
+   4: 	chain.execute_next([])
+   5: 	var settings = chain.reference_object
+   6: 	if not settings or not ("tab_container" in settings) or not settings.tab_container:
+   7: 		return
+   8: 
+   9: 	var tc: TabContainer = settings.tab_container
+  10: 
+  11: 	# 1. Add Mod Manager Tab ONLY if missing
+  12: 	var mm_tab = tc.get_node_or_null("ModManagerTab")
+  13: 	if not mm_tab:
+  14: 		var tab := PanelContainer.new()
+  15: 		tab.name = "ModManagerTab"
+  16: 		tab.set_name("Mod Manager")
+  17: 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+  18: 		tab.size_flags_vertical = Control.SIZE_EXPAND_FILL
+  19: 
+  20: 		var margin := MarginContainer.new()
+  21: 		margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+  22: 		margin.add_theme_constant_override("margin_left", 32)
+  23: 		margin.add_theme_constant_override("margin_right", 32)
+  24: 		margin.add_theme_constant_override("margin_top", 20)
+  25: 		margin.add_theme_constant_override("margin_bottom", 20)
+  26: 		tab.add_child(margin)
+  27: 
+  28: 		var vbox := VBoxContainer.new()
+  29: 		vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+  30: 		vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+  31: 		vbox.size_flags_vertical = Control.SIZE_EXPAND_FILL
+  32: 		vbox.add_theme_constant_override("separation", 14)
+  33: 		margin.add_child(vbox)
+  34: 
+  35: 		var header_bar := HBoxContainer.new()
+  36: 		var h_lbl := RichTextLabel.new()
+  37: 		h_lbl.bbcode_enabled = true
+  38: 		h_lbl.text = "[b][font_size=20]Installed Mod Manager & Runtime Toggles[/font_size][/b]"
+  39: 		h_lbl.fit_content = true
+  40: 		h_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+  41: 		header_bar.add_child(h_lbl)
+  42: 
+  43: 		var launch_full_btn := Button.new()
+  44: 		launch_full_btn.text = " Open Fullscreen Mod Manager "
+  45: 		launch_full_btn.custom_minimum_size = Vector2(240, 36)
+  46: 		launch_full_btn.pressed.connect(func():
+  47: 			var view_script = load("res://mods-unpacked/gareth-mod_manager_mod/scenes/mod_manager_view.gd")
+  48: 			var view = view_script.new()
+  49: 			view.is_pre_run_mode = false
+  50: 			settings.add_child(view)
+  51: 		)
+  52: 		header_bar.add_child(launch_full_btn)
+  53: 		vbox.add_child(header_bar)
+  54: 
+  55: 		var sep := HSeparator.new()
+  56: 		vbox.add_child(sep)
+  57: 
+  58: 		var desc := Label.new()
+  59: 		desc.text = "Configure installed mods and difficulty mutators live during gameplay."
+  60: 		desc.modulate = Color(0.75, 0.75, 0.75)
+  61: 		vbox.add_child(desc)
+  62: 
+  63: 		tc.add_child(tab)
+  64: 		mm_tab = tab
+  65: 
+  66: 	# 2. Position Mod Manager at Index 6
+  67: 	tc.move_child(mm_tab, 6)
+  68: 
+  69: 	# 3. Align Leaderboard Tab at Index 7 and eliminate duplicate / unnamed tabs
+  70: 	var found_lb: bool = false
+  71: 	for child in tc.get_children():
+  72: 		var c_name := child.name
+  73: 		if c_name.to_lower().contains("leaderboard"):
+  74: 			if not found_lb:
+  75: 				child.name = "Leaderboard"
+  76: 				child.set_name("Leaderboard")
+  77: 				tc.move_child(child, 7)
+  78: 				found_lb = true
+  79: 			else:
+  80: 				child.queue_free()
+  81: 		elif c_name.begins_with("@PanelContainer@"):
+  82: 			child.queue_free()
+  83: 
+
+==================================================================
+FILE: SCENE / EMPLOYEE / QUEST HOOK -> mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: const QUEST_POINT_SCENE = preload("res://scenes/NPCs/quest_point.tscn")
+   4: const CUST_REWARD_SCRIPT = preload("res://mods-unpacked/gareth-more_vacuum_quests_mod/scripts/custom_vacuum_reward.gd")
+   5: 
+   6: func _ready(chain: ModLoaderHookChain) -> void:
+   7: 	chain.execute_next([])
+   8: 	var qsm := chain.reference_object as QuestSceneManager
+   9: 	if not qsm:
+  10: 		return
+  11: 	_setup_extended_mermaid_quests(qsm)
+  12: 
+  13: func refresh_all_quest_points(chain: ModLoaderHookChain) -> void:
+  14: 	var qsm := chain.reference_object as QuestSceneManager
+  15: 	if qsm:
+  16: 		_setup_extended_mermaid_quests(qsm)
+  17: 	chain.execute_next([])
+  18: 
+  19: func _setup_extended_mermaid_quests(qsm: QuestSceneManager) -> void:
+  20: 	var qm := Gvars.quest_manager
+  21: 	var bem := Gvars.bonus_equipment_manager
+  22: 	if not qm or not bem:
+  23: 		return
+  24: 
+  25: 	# 1. Initialize quest entries in QuestManager
+  26: 	var custom_ids := [100, 101, 102, 103]
+  27: 	for q_id in custom_ids:
+  28: 		if not qm.quests.has(q_id):
+  29: 			qm.quests[q_id] = {
+  30: 				"state": QuestManager.States.UNAVAILABLE_CHAIN,
+  31: 				"count_so_far": 0
+  32: 			}
+  33: 
+  34: 	# 2. Check Diamond completion
+  35: 	var diamond_done := false
+  36: 	if qm.quests.has(QuestManager.Quests.MERMAID_05):
+  37: 		diamond_done = (qm.quests[QuestManager.Quests.MERMAID_05]["state"] == QuestManager.States.COMPLETE)
+  38: 
+  39: 	if int(bem.current_vacuum) >= 4 or diamond_done:
+  40: 		if qm.quests[100]["state"] == QuestManager.States.UNAVAILABLE_CHAIN:
+  41: 			qm.quests[100]["state"] = QuestManager.States.AVAILABLE
+  42: 
+  43: 	# 3. Synchronize with bonus shop purchases
+  44: 	if int(bem.current_vacuum) >= 5:
+  45: 		qm.quests[100]["state"] = QuestManager.States.COMPLETE
+  46: 		if qm.quests[101]["state"] == QuestManager.States.UNAVAILABLE_CHAIN:
+  47: 			qm.quests[101]["state"] = QuestManager.States.AVAILABLE
+  48: 	if int(bem.current_vacuum) >= 6:
+  49: 		qm.quests[101]["state"] = QuestManager.States.COMPLETE
+  50: 		if qm.quests[102]["state"] == QuestManager.States.UNAVAILABLE_CHAIN:
+  51: 			qm.quests[102]["state"] = QuestManager.States.AVAILABLE
+  52: 	if int(bem.current_vacuum) >= 7:
+  53: 		qm.quests[102]["state"] = QuestManager.States.COMPLETE
+  54: 		if qm.quests[103]["state"] == QuestManager.States.UNAVAILABLE_CHAIN:
+  55: 			qm.quests[103]["state"] = QuestManager.States.AVAILABLE
+  56: 	if int(bem.current_vacuum) >= 8:
+  57: 		qm.quests[103]["state"] = QuestManager.States.COMPLETE
+  58: 
+  59: 	# 4. Locate Tabatha (MermaidNPC)
+  60: 	var tree := qsm.get_tree()
+  61: 	var mermaid: NPC = null
+  62: 	for node in tree.get_nodes_in_group("npcs"):
+  63: 		if node is NPC and node.name == "MermaidNPC":
+  64: 			mermaid = node
+  65: 			break
+  66: 	if not mermaid:
+  67: 		for node in tree.get_nodes_in_group("quest_points"):
+  68: 			if node is QuestPoint and node.quest_giver and node.quest_giver.name == "MermaidNPC":
+  69: 				mermaid = node.quest_giver
+  70: 				break
+  71: 
+  72: 	if not mermaid:
+  73: 		return
+  74: 
+  75: 	var quests_node := mermaid.get_parent().get_node_or_null("../Quests")
+  76: 	if not quests_node:
+  77: 		quests_node = mermaid.get_parent()
+  78: 
+  79: 	# 5. Inject QuestPoints
+  80: 	_build_quest_point(qsm, quests_node, mermaid, 100, 5, 101,
+  81: 		"res://resources/Items/Gems/Uranium.tres", 60,
+  82: 		"RADIOACTIVE SHINES !!! I NEED 60 URANIUM GEMS PLEASE !!! I WILL MAKE YOUR VACUUM EVEN LONGER TO REACH DEEP GREEN ROCKS !!!",
+  83: 		"WAHOO !!! SPARKLY AND DANGEROUS !!! YOUR VACUUM REACHES 220 TILES DEEP NOW !!!")
+  84: 
+  85: 	_build_quest_point(qsm, quests_node, mermaid, 101, 6, 102,
+  86: 		"res://resources/Items/Gems/Moonstone.tres", 75,
+  87: 		"CAN YOU BRING ME 75 MOONSTONES PLEASE ??? SHINY BLUE GLOW WILL POWER A SUPER VACUUM FOR DEEP CAVERNS !!!",
+  88: 		"WAHOO !!! MOON MAGIC POWERS YOUR HOSE !!! NOW YOU CAN REACH 300 TILES DEEP !!!")
+  89: 
+  90: 	_build_quest_point(qsm, quests_node, mermaid, 102, 7, 103,
+  91: 		"res://resources/Items/Gems/Onyx.tres", 100,
+  92: 		"BLACK AS NIGHT !!! BRING ME 100 ONYX GEMS PLEASE !!! ALMOST AT THE CORE OF THE EARTH !!!",
+  93: 		"WAHOO !!! IT'S SO HEAVY AND STRONG !!! VACUUM REACH EXTENDED TO 420 TILES !!!")
+  94: 
+  95: 	_build_quest_point(qsm, quests_node, mermaid, 103, 8, -1,
+  96: 		"res://resources/Items/Gems/PinkDiamond.tres", 150,
+  97: 		"ULTIMATE CHALLENGE !!! 150 PINK DIAMONDS FOR THE LEGENDARY ABYSSAL VACUUM !!! REACH THE VERY BOTTOM OF THE WORLD !!!",
+  98: 		"UNBELIEVABLE !!! THE ULTIMATE VACUUM IS YOURS !!! 600 TILES OF RAW SUCTION POWER !!! THANK YOU BEST FRIEND !!!")
+  99: 
+ 100: func _build_quest_point(qsm: QuestSceneManager, parent_node: Node, mermaid: NPC, q_id: int, target_lvl: int, next_q: int, gem_path: String, count_req: int, start_txt: String, end_txt: String) -> void:
+ 101: 	var qp_name := "QuestPointTabatha%d" % (q_id - 94)
+ 102: 	if parent_node.has_node(qp_name):
+ 103: 		return
+ 104: 
+ 105: 	var qp: QuestPoint = QUEST_POINT_SCENE.instantiate()
+ 106: 	qp.name = qp_name
+ 107: 	qp.quest = q_id
+ 108: 	qp.quest_giver = mermaid
+ 109: 	qp.quest_start_dialogue = start_txt
+ 110: 	qp.quest_complete_dialogue = end_txt
+ 111: 	qp.quest_item = load(gem_path)
+ 112: 	qp.count_required = count_req
+ 113: 
+ 114: 	var rew = CUST_REWARD_SCRIPT.new()
+ 115: 	rew.target_vacuum_level = target_lvl
+ 116: 	rew.next_quest_id = next_q
+ 117: 	qp.quest_reward = rew
+ 118: 
+ 119: 	var qm = Gvars.quest_manager
+ 120: 	if qm and qm.quests.has(q_id):
+ 121: 		qp.state = qm.quests[q_id]["state"]
+ 122: 		qp.count_so_far = qm.quests[q_id]["count_so_far"]
+ 123: 	else:
+ 124: 		qp.state = QuestManager.States.UNAVAILABLE_CHAIN
+ 125: 		qp.count_so_far = 0
+ 126: 
+ 127: 	parent_node.call_deferred("add_child", qp)
+ 128: 	qp.add_to_group("quest_points")
+ 129: 	qsm.all_quest_points[q_id] = qp
+ 130: 	if not mermaid.no_dialogue_left.is_connected(qp.interact_with_quest): mermaid.no_dialogue_left.connect(qp.interact_with_quest)
+ 131: 	qp.refresh_state.call_deferred()
+ 132: 
+
+==================================================================
+FILE: SCENE / EMPLOYEE / QUEST HOOK -> mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-reach_expansion_mod\mods-unpacked\gareth-reach_expansion_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: func _ready(chain: ModLoaderHookChain) -> void:
+   4: 	chain.execute_next([])
+   5: 	var qm = chain.reference_object
+   6: 	if not is_instance_valid(qm): return
+   7: 
+   8: 	var extra_reach = 0.0
+   9: 	if Gvars and ("passives" in Gvars) and Gvars.passives and ("player_reach_bonus" in Gvars.passives):
+  10: 		extra_reach = float(Gvars.passives.player_reach_bonus) * 24.0
+  11: 
+  12: 	if extra_reach > 0.0:
+  13: 		for qp in qm.find_children("*", "Area2D", true, false):
+  14: 			var col = qp.find_child("CollisionShape2D", true, false)
+  15: 			if is_instance_valid(col) and col.shape and ("radius" in col.shape):
+  16: 				col.shape.radius += extra_reach
+  17: 
+  18: 
+
+==================================================================
+FILE: SCENE / EMPLOYEE / QUEST HOOK -> mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: var custom_levels: Dictionary = {}
+   4: 
+   5: func _init() -> void:
+   6: 	var paths := [
+   7: 		"res://mods-unpacked/gareth-more_employees_mod/levels/executive_vp_miner.tres",
+   8: 		"res://mods-unpacked/gareth-more_employees_mod/levels/chief_mining_officer.tres",
+   9: 		"res://mods-unpacked/gareth-more_employees_mod/levels/managing_director_miner.tres",
+  10: 		"res://mods-unpacked/gareth-more_employees_mod/levels/titan_miner.tres"
+  11: 	]
+  12: 	for p in paths:
+  13: 		var lvl = load(p)
+  14: 		if lvl:
+  15: 			custom_levels[lvl.level_name] = lvl
+  16: 
+  17: func get_employee_level_from_enum(chain: ModLoaderHookChain, employee_enum: int) -> EmployeeLevel:
+  18: 	if custom_levels.has(employee_enum):
+  19: 		return custom_levels[employee_enum]
+  20: 	return chain.execute_next([employee_enum])
+  21: 
+  22: func purchase_employee_level(chain: ModLoaderHookChain, employee_level: EmployeeLevel, count: float) -> float:
+  23: 	var mgr = chain.reference_object
+  24: 	if mgr:
+  25: 		_cascade_locks(mgr)
+  26: 		if employee_level.level_name in mgr.locked_employees:
+  27: 			return 0.0
+  28: 	return chain.execute_next([employee_level, count])
+  29: 
+  30: func _cascade_locks(mgr) -> void:
+  31: 	var changed := true
+  32: 	while changed:
+  33: 		changed = false
+  34: 		for lvl_name in custom_levels.keys():
+  35: 			var lvl: EmployeeLevel = custom_levels[lvl_name]
+  36: 			if lvl.upgrades_from in mgr.locked_employees:
+  37: 				if not (lvl.level_name in mgr.locked_employees):
+  38: 					mgr.locked_employees.append(lvl.level_name)
+  39: 					changed = true
+  40: 
+
+==================================================================
+FILE: SCENE / EMPLOYEE / QUEST HOOK -> mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd
+PATH: C:\Dev\coal-llc-mods\mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd
+==================================================================
+   1: extends Object
+   2: 
+   3: var custom_levels: Dictionary = {}
+   4: 
+   5: func _init() -> void:
+   6: 	var paths := [
+   7: 		"res://mods-unpacked/gareth-more_collectors_mod/levels/vortex_collector.tres",
+   8: 		"res://mods-unpacked/gareth-more_collectors_mod/levels/quantum_collector.tres",
+   9: 		"res://mods-unpacked/gareth-more_collectors_mod/levels/abyssal_collector.tres",
+  10: 		"res://mods-unpacked/gareth-more_collectors_mod/levels/singularity_collector.tres"
+  11: 	]
+  12: 	for p in paths:
+  13: 		var lvl = load(p)
+  14: 		if lvl:
+  15: 			custom_levels[lvl.level_name] = lvl
+  16: 
+  17: func get_employee_level_from_enum(chain: ModLoaderHookChain, employee_enum: int) -> EmployeeLevel:
+  18: 	if custom_levels.has(employee_enum):
+  19: 		return custom_levels[employee_enum]
+  20: 	return chain.execute_next([employee_enum])
+  21: 
+  22: func purchase_employee_level(chain: ModLoaderHookChain, employee_level: EmployeeLevel, count: float) -> float:
+  23: 	var mgr = chain.reference_object
+  24: 	if mgr:
+  25: 		_cascade_locks(mgr)
+  26: 		if employee_level.level_name in mgr.locked_employees:
+  27: 			return 0.0
+  28: 	return chain.execute_next([employee_level, count])
+  29: 
+  30: func _cascade_locks(mgr) -> void:
+  31: 	var changed := true
+  32: 	while changed:
+  33: 		changed = false
+  34: 		for lvl_name in custom_levels.keys():
+  35: 			var lvl: EmployeeLevel = custom_levels[lvl_name]
+  36: 			if lvl.upgrades_from in mgr.locked_employees:
+  37: 				if not (lvl.level_name in mgr.locked_employees):
+  38: 					mgr.locked_employees.append(lvl.level_name)
+  39: 					changed = true
+  40: 
+
+==================================================================
+LOCATING VANILLA DECOMPILED SCRIPTS (Game.gd, hook_chain.gd, InventoryWindow, QuestPoint, employee_manager, Stockpile)
+==================================================================
+
+==================================================================
+FILE: VANILLA SCRIPT -> InventoryWindow.gd
+PATH: C:\Dev\coal-llc-mods\InventoryWindow.gd
+==================================================================
+   1: extends GridContainer
+   2: 
+   3: @export var in_game: bool = true
+   4: @export var totalSlots: int = 40
+   5: 
+   6: const INVENTORY_SLOT = preload("res://scenes/Interfaces/Inventory/inventory_slot_b.tscn")
+   7: var inventory: Inventory = load("res://resources/Inventories/PlayerInventory.tres")
+   8: 
+   9: 
+  10: func _ready() -> void :
+  11:     inventory.connect("inventory_changed", on_inventory_changed)
+  12:     load_inventory()
+  13: 
+  14: func on_inventory_changed():
+  15:     load_inventory()
+  16: 
+  17: func load_inventory():
+  18:     var n = 0
+  19:     var slots = get_children()
+  20:     for item in inventory.items:
+  21:         if n < slots.size():
+  22:             slots[n].inventoryItem = item
+  23:             slots[n].in_game = in_game
+  24:         else:
+  25:             var instance = INVENTORY_SLOT.instantiate()
+  26:             instance.location = instance.Location.WINDOW
+  27:             instance.connect("update_inventory_from_ui", save_inventory)
+  28:             add_child(instance)
+  29:             instance.inventoryItem = item
+  30:             instance.in_game = in_game
+  31:         n += 1
+  32: 
+  33: func save_inventory():
+  34:     var n = 0
+  35:     for slot in get_children():
+  36:         inventory.items[n] = slot.inventoryItem
+  37:         n += 1
+  38:     inventory.addToInventory(load("res://resources/Items/Coal.tres"), 0)
+  39:     Bus.inventory_changed.emit()
+
+Attempting read-only GDRE recovery of hook_chain.gdc & Game.gdc to temp dir...
+
+==================================================================
+FILE: GDRE RECOVERED -> employee_manager.gd
+PATH: C:\Users\garet\AppData\Local\Temp\coal_gdre_audit_274375732\resources\Employees\Scripts\employee_manager.gd
+==================================================================
+   1: class_name EmployeeManager
+   2: extends Resource
+   3: 
+   4: const ARTILLERY = preload("res://resources/Employees/EmployeeLevels/artillery.tres")
+   5: const ASSOCIATE_MINER = preload("res://resources/Employees/EmployeeLevels/associate_miner.tres")
+   6: const COLLECTOR = preload("res://resources/Employees/EmployeeLevels/collector.tres")
+   7: const FAST_BOMBER = preload("res://resources/Employees/EmployeeLevels/fast_bomber.tres")
+   8: const FAST_COLLECTOR = preload("res://resources/Employees/EmployeeLevels/fast_collector.tres")
+   9: const INTERN = preload("res://resources/Employees/EmployeeLevels/intern.tres")
+  10: const LIGHTNING_COLLECTOR = preload("res://resources/Employees/EmployeeLevels/lightning_collector.tres")
+  11: const MEDIUM_AOE = preload("res://resources/Employees/EmployeeLevels/medium_aoe.tres")
+  12: const MEDIUM_BOMBER = preload("res://resources/Employees/EmployeeLevels/medium_bomber.tres")
+  13: const MEDIUM_BUFFER = preload("res://resources/Employees/EmployeeLevels/medium_buffer.tres")
+  14: const MIGHTY_COLLECTOR = preload("res://resources/Employees/EmployeeLevels/mighty_collector.tres")
+  15: const SENIOR_ASSOCIATE_MINER = preload("res://resources/Employees/EmployeeLevels/senior_associate_miner.tres")
+  16: const SENIOR_COLLECTOR = preload("res://resources/Employees/EmployeeLevels/senior_collector.tres")
+  17: const SENIOR_VP_MINER = preload("res://resources/Employees/EmployeeLevels/senior_vp_miner.tres")
+  18: const STRONG_AOE = preload("res://resources/Employees/EmployeeLevels/strong_aoe.tres")
+  19: const STRONG_BOMBER = preload("res://resources/Employees/EmployeeLevels/strong_bomber.tres")
+  20: const STRONG_BUFFER = preload("res://resources/Employees/EmployeeLevels/strong_buffer.tres")
+  21: const STRONG_COLLECTOR = preload("res://resources/Employees/EmployeeLevels/strong_collector.tres")
+  22: const VICE_PRESIDENT_MINER = preload("res://resources/Employees/EmployeeLevels/vice_president_miner.tres")
+  23: const WEAK_AOE = preload("res://resources/Employees/EmployeeLevels/weak_aoe.tres")
+  24: const WEAK_BOMBER = preload("res://resources/Employees/EmployeeLevels/weak_bomber.tres")
+  25: const WEAK_BUFFER = preload("res://resources/Employees/EmployeeLevels/weak_buffer.tres")
+  26: const WIDE_AOE = preload("res://resources/Employees/EmployeeLevels/wide_aoe.tres")
+  27: 
+  28: const ALL_EMPLOYEES: Array[EmployeeLevel] = [
+  29:     INTERN, 
+  30:     WEAK_BOMBER, 
+  31:     MEDIUM_BOMBER, 
+  32:     STRONG_BOMBER, 
+  33:     FAST_BOMBER, 
+  34:     ARTILLERY, 
+  35:     WEAK_BUFFER, 
+  36:     MEDIUM_BUFFER, 
+  37:     STRONG_BUFFER, 
+  38:     WEAK_AOE, 
+  39:     MEDIUM_AOE, 
+  40:     STRONG_AOE, 
+  41:     WIDE_AOE, 
+  42:     ASSOCIATE_MINER, 
+  43:     SENIOR_ASSOCIATE_MINER, 
+  44:     VICE_PRESIDENT_MINER, 
+  45:     SENIOR_VP_MINER, 
+  46:     COLLECTOR, 
+  47:     SENIOR_COLLECTOR, 
+  48:     FAST_COLLECTOR, 
+  49:     LIGHTNING_COLLECTOR, 
+  50:     STRONG_COLLECTOR, 
+  51:     MIGHTY_COLLECTOR, 
+  52: ]
+  53: 
+  54: var locked_employees: Array[EmployeeLevel.EmployeeLevelNames] = []
+  55: 
+  56: 
+  57: 
+  58: 
+  59: 
+  60: 
+  61: 
+  62: 
+  63: 
+  64: 
+  65: 
+  66: 
+  67: 
+  68: 
+  69: 
+  70: 
+  71: 
+  72: 
+  73: 
+  74: 
+  75: 
+  76: 
+  77: 
+  78: 
+  79: 
+  80: 
+  81: var employees: Dictionary = {}
+  82: 
+  83: 
+  84: 
+  85: func purchase_employee_level(employee_level: EmployeeLevel, count: float) -> float:
+  86:     var is_promoted: bool = not (employee_level.upgrades_from == employee_level.EmployeeLevelNames.NOTHING)
+  87: 
+  88:     if not employees.has(employee_level.upgrades_from) and is_promoted:
+  89:         employees[employee_level.upgrades_from] = 0
+  90:     if not employees.has(employee_level.level_name):
+  91:         employees[employee_level.level_name] = 0
+  92: 
+  93:     var n: float = 0.0
+  94:     if employee_level.level_name in locked_employees:
+  95:         return n
+  96:     else:
+  97: 
+  98:         var count_can_afford = float(Gvars.CashCount / employee_level.upgrade_cost)
+  99:         var count_upgrades_from = employees[employee_level.upgrades_from] if is_promoted else count
+ 100: 
+ 101:         n = min(count, count_upgrades_from, count_can_afford)
+ 102: 
+ 103:         employees[employee_level.level_name] += n
+ 104:         employees[employee_level.upgrades_from] -= n if is_promoted else 0.0
+ 105:         Gvars.CashCount -= n * employee_level.upgrade_cost
+ 106:         return n
+ 107: 
+ 108: 
+ 109: func sell_employee_level(employee_level: EmployeeLevel, count: float) -> float:
+ 110:     if employees.has(employee_level.level_name):
+ 111:         var n: float = min(count, employees[employee_level.level_name])
+ 112:         employees[employee_level.level_name] -= n
+ 113:         @warning_ignore("integer_division")
+ 114:         Gvars.CashCount += n * (employee_level.upgrade_cost / 2.0)
+ 115:         return n
+ 116:     return 0
+ 117: 
+ 118: 
+ 119: func count_employees_of_level(employee_level_name: EmployeeLevel.EmployeeLevelNames) -> float:
+ 120:     if not employees.has(employee_level_name):
+ 121:         employees[employee_level_name] = 0
+ 122:     return employees[employee_level_name]
+ 123: 
+ 124: 
+ 125: func count_total_employees() -> float:
+ 126:     var count = 0.0
+ 127: 
+ 128:     for employee in employees.keys():
+ 129:         count += employees[employee]
+ 130: 
+ 131:     return count
+ 132: 
+ 133: 
+ 134: func get_employee_level_from_enum(employee_enum: EmployeeLevel.EmployeeLevelNames) -> EmployeeLevel:
+ 135:     for employee_level in ALL_EMPLOYEES:
+ 136:         if employee_level.level_name == employee_enum:
+ 137:             return employee_level
+ 138:     print("ERROR in EmployeeManager: NO EMPLOYEE LEVEL FOUND FROM ENUM, RETURNING INTERN")
+ 139:     print("employee_enum = " + str(EmployeeLevel.EmployeeLevelNames.keys()[employee_enum]))
+ 140:     return INTERN
+ 141: 
+ 142: 
+ 143: func save() -> Dictionary:
+ 144:     var save_part: Dictionary = {
+ 145:         "employee_manager_2": {
+ 146:             "employees": employees, 
+ 147:             "locked_employees": locked_employees
+ 148:         }
+ 149:     }
+ 150: 
+ 151: 
+ 152: 
+ 153: 
+ 154: 
+ 155: 
+ 156: 
+ 157: 
+ 158: 
+ 159: 
+ 160: 
+ 161: 
+ 162:     return save_part
+ 163: 
+ 164: func load_save(_save: Dictionary):
+ 165:     employees = {}
+ 166:     locked_employees = []
+ 167: 
+ 168:     if _save.has("employee_manager_2"):
+ 169:         if _save["employee_manager_2"].has("employees"):
+ 170: 
+ 171:             for key in _save["employee_manager_2"]["employees"]:
+ 172:                 employees[int(key)] = (_save["employee_manager_2"]["employees"][key])
+ 173:         if _save["employee_manager_2"].has("locked_employees"):
+ 174: 
+ 175:             for locked_employee in _save["employee_manager_2"]["locked_employees"]:
+ 176:                 locked_employees.append(int(locked_employee))
+ 177: 
+ 178: 
+ 179: 
+ 180: 
+ 181: 
+ 182: 
+ 183: 
+ 184: 
+ 185: 
+ 186: 
+ 187: 
+ 188: 
+ 189: 
+ 190: 
+ 191: 
+ 192: 
+ 193: 
+ 194: 
+ 195: 
+ 196: func reset():
+ 197:     employees = {}
+ 198:     locked_employees = []
+
+==================================================================
+FILE: GDRE RECOVERED -> Game.gd
+PATH: C:\Users\garet\AppData\Local\Temp\coal_gdre_audit_274375732\scripts\Game.gd
+==================================================================
+   1: extends CanvasLayer
+   2: 
+   3: @onready var animation_player: AnimationPlayer = $AnimationPlayer
+   4: 
+   5: const END_OF_DAY_OVERLAY = preload("res://scenes/Stages/end_of_day_overlay_2.tscn")
+   6: const MAIN_MENU = preload("res://scenes/Stages/MainMenu.tscn")
+   7: const MINE_REGION = preload("res://scenes/Stages/MineRegion.tscn")
+   8: const GAME_OVER = preload("res://scenes/Stages/GameOver.tscn")
+   9: 
+  10: const MINE_REGION_FUNNEL = preload("res://scenes/Stages/levels/mine_region_funnel.tscn")
+  11: 
+  12: const MINE_REGION_SHALLOW = preload("res://scenes/Stages/levels/mine_region_shallow.tscn")
+  13: const MINE_REGION_SKY_MINE = preload("res://scenes/Stages/levels/mine_region_sky_mine.tscn")
+  14: const MINE_REGION_SKY_MINE_SPARSE = preload("res://scenes/Stages/levels/mine_region_sky_mine_sparse.tscn")
+  15: const MINE_REGION_SPARSE = preload("res://scenes/Stages/levels/mine_region_sparse.tscn")
+  16: const MINE_REGION_TIGHT_FUNNEL = preload("res://scenes/Stages/levels/mine_region_tight_funnel.tscn")
+  17: const MINE_REGION_TEST = preload("res://scenes/Stages/levels/mine_region_test.tscn")
+  18: 
+  19: const CAMERA_MAIN = preload("res://scenes/CameraMain.tscn")
+  20: const GUI = preload("res://scenes/GUI.tscn")
+  21: 
+  22: 
+  23: const MINE_REGION_SCREENSHOTS = preload("res://scenes/Stages/levels_old/mine_region_screenshots.tscn")
+  24: 
+  25: var player
+  26: var camera_main
+  27: var gui
+  28: var mine_region
+  29: 
+  30: var main_scene
+  31: 
+  32: var current_stage: Resource = MAIN_MENU
+  33: var target_stage: Resource
+  34: var current_node: Node
+  35: 
+  36: 
+  37: enum LogLvl{
+  38:     ALWAYS, 
+  39:     HIGH, 
+  40:     MEDIUM, 
+  41:     LOW, 
+  42: }
+  43: 
+  44: enum LogType{
+  45:     ERROR, 
+  46:     WARNING, 
+  47:     DEBUG, 
+  48:     INFO, 
+  49: }
+  50: 
+  51: 
+  52: const LOG_LEVEL: LogLvl = LogLvl.ALWAYS
+  53: 
+  54: func log_message(message: String, level: LogLvl = LogLvl.LOW, type: LogType = LogType.INFO):
+  55:     if level <= LOG_LEVEL:
+  56:         print(str(type) + " [" + str(level) + "] " + message)
+  57: 
+  58: 
+  59: func _ready() -> void :
+  60:     process_mode = Node.PROCESS_MODE_ALWAYS
+  61:     Bus.connect("StartDay", on_StartDay)
+  62:     Bus.connect("EndDay", on_EndDay)
+  63:     Bus.connect("GameOver", on_GameOver)
+  64: 
+  65: 
+  66: func initialise_game():
+  67:     main_scene = get_node("/root/MainScene")
+  68: 
+  69: 
+  70:     current_node = MAIN_MENU.instantiate()
+  71:     main_scene.add_child(current_node)
+  72: 
+  73: 
+  74: func change_stage(target: Gconsts.Stages, targetPosition: Vector2) -> void :
+  75:     get_tree().paused = true
+  76:     match target:
+  77:         0:
+  78:             target_stage = END_OF_DAY_OVERLAY
+  79:         1:
+  80:             target_stage = MAIN_MENU
+  81:         2:
+  82:             match Gvars.level:
+  83:                 Gconsts.Level.STANDARD:
+  84:                     target_stage = MINE_REGION
+  85:                 Gconsts.Level.SPARSE:
+  86:                     target_stage = MINE_REGION_SPARSE
+  87:                 Gconsts.Level.FUNNEL:
+  88:                     target_stage = MINE_REGION_FUNNEL
+  89:                 Gconsts.Level.TIGHT_FUNNEL:
+  90:                     target_stage = MINE_REGION_TIGHT_FUNNEL
+  91:                 Gconsts.Level.SKY_MINE:
+  92:                     target_stage = MINE_REGION_SKY_MINE
+  93:                 Gconsts.Level.SHALLOW:
+  94:                     target_stage = MINE_REGION_SHALLOW
+  95:                 Gconsts.Level.SPARSE_SKY_MINE:
+  96:                     target_stage = MINE_REGION_SKY_MINE_SPARSE
+  97:                 Gconsts.Level.STANDARD_TEST:
+  98:                     target_stage = MINE_REGION_TEST
+  99:         3:
+ 100:             target_stage = GAME_OVER
+ 101: 
+ 102:     self.visible = true
+ 103:     animation_player.play("transition")
+ 104:     await animation_player.animation_finished
+ 105: 
+ 106:     Gvars.PlayerSpawnPosition = targetPosition
+ 107: 
+ 108:     log_message("About to queue_free the current scene from the main scene, scene tree")
+ 109:     for n in main_scene.get_children():
+ 110:         n.queue_free()
+ 111:     log_message("Children removed, now instantiating the new target stage")
+ 112:     current_node = target_stage.instantiate()
+ 113:     log_message("Target stage instantiated, next adding to the main scene")
+ 114:     main_scene.add_child(current_node)
+ 115:     log_message("Target stage added to the main scene, now setting the current stage as the target stage")
+ 116:     current_stage = target_stage
+ 117:     log_message("Now unpausing the scene tree")
+ 118:     get_tree().paused = false
+ 119:     log_message("Scene tree unpaused successfully. Now playing transition out of load screen animation.")
+ 120:     animation_player.play_backwards("transition")
+ 121:     log_message("animation transition started to play backwards")
+ 122: 
+ 123:     await animation_player.animation_finished
+ 124:     log_message("animation transition finished")
+ 125:     self.visible = false
+ 126: 
+ 127: 
+ 128: 
+ 129: 
+ 130: func on_StartDay():
+ 131:     get_tree().paused = false
+ 132: 
+ 133: func on_EndDay():
+ 134:     print("end day")
+ 135:     change_stage(Gconsts.Stages._END_OF_DAY_OVERLAY, Vector2(0, 0))
+ 136: 
+ 137: func on_GameOver():
+ 138:     change_stage(Gconsts.Stages._GAME_OVER, Vector2(0, 0))
+
+==================================================================
+FILE: GDRE RECOVERED -> Stockpile.gd
+PATH: C:\Users\garet\AppData\Local\Temp\coal_gdre_audit_274375732\scripts\Stockpile.gd
+==================================================================
+   1: class_name Stockpile
+   2: extends Area2D
+   3: 
+   4: const stockpilable_item_types = ["coal", "gem", "mineral"]
+   5: const NUM_OF_AUDIOS: int = 4
+   6: 
+   7: const FLYING_ITEM = preload("res://scenes/FlyingItem.tscn")
+   8: const COAL_STOCKPILE_EMPTY = preload("res://assets/CoalStockpileEmpty.png")
+   9: const COAL_STOCKPILE_LEVEL_FOUR = preload("res://assets/CoalStockpileLevelFour.png")
+  10: const COAL_STOCKPILE_LEVEL_ONE = preload("res://assets/CoalStockpileLevelOne.png")
+  11: const COAL_STOCKPILE_LEVEL_THREE = preload("res://assets/CoalStockpileLevelThree.png")
+  12: const COAL_STOCKPILE_LEVEL_TWO = preload("res://assets/CoalStockpileLevelTwo.png")
+  13: 
+  14: @export var inventory: Inventory
+  15: var stockpile: bool = true
+  16: var interactable: bool = false
+  17: var stockpileOpen: bool = false
+  18: var player: Player
+  19: var fullness_level: int = 0
+  20: var audio_idx: int = 0
+  21: var triggered_achievement: bool = false
+  22: 
+  23: @onready var label: Label = $Label
+  24: @onready var sprite: Sprite2D = $Sprite
+  25: @onready var rockfall_audios: Node2D = %RockfallAudios
+  26: 
+  27: 
+  28: func _process(_delta: float) -> void :
+  29:     if interactable == true:
+  30:         if Input.is_action_just_pressed("interact"):
+  31:             drop_off_coal()
+  32: 
+  33:     var coal_count: float = 0.0
+  34:     for invItem in inventory.items:
+  35:         if invItem.item.itemID == "Coal":
+  36:             coal_count += invItem.count
+  37:     Gvars.coalCount = coal_count
+  38: 
+  39:     var percent_full = min(int((float(Gvars.coalCount) / float(Gvars.coalQuota)) * 4), 4)
+  40:     if fullness_level != percent_full:
+  41:         fullness_level = percent_full
+  42:         match fullness_level:
+  43:             0:
+  44:                 sprite.texture = COAL_STOCKPILE_EMPTY
+  45:             1:
+  46:                 sprite.texture = COAL_STOCKPILE_LEVEL_ONE
+  47:             2:
+  48:                 sprite.texture = COAL_STOCKPILE_LEVEL_TWO
+  49:             3:
+  50:                 sprite.texture = COAL_STOCKPILE_LEVEL_THREE
+  51:             4:
+  52:                 sprite.texture = COAL_STOCKPILE_LEVEL_FOUR
+  53: 
+  54: 
+  55: 
+  56: 
+  57: func drop_off_coal():
+  58:     var tween = get_tree().create_tween()
+  59:     for invItem in player.inventory.items:
+  60:         if invItem.item.itemType in stockpilable_item_types:
+  61:             var item = invItem.item
+  62:             var added = inventory.addToInventory(invItem.item, invItem.count)
+  63:             player.inventory.removeFromInventory(invItem.item, added)
+  64:             sendItemToInventory(item, added, tween)
+  65: 
+  66: 
+  67: func sendItemToInventory(item: Item, added: int, tween: Tween):
+  68:     @warning_ignore("integer_division")
+  69:     for n in min((1 + int(added / 4)), 10):
+  70:         tween.tween_interval(0.0333)
+  71:         tween.tween_callback(launchFlyingItem.bind(item))
+  72: 
+  73: 
+  74: func launchFlyingItem(item: Item):
+  75:     var instance = FLYING_ITEM.instantiate()
+  76:     instance.itemTexture = item.itemTexture
+  77:     instance.global_position = player.global_position
+  78:     instance.destination_coords = global_position
+  79:     instance.connect("play_rockfall_sound", play_rockfall_sound)
+  80:     add_sibling(instance)
+  81:     if (triggered_achievement == false):
+  82:         if (item.itemID == "Coal"):
+  83:             triggered_achievement = true
+  84:             SteamWorks.trigger_achievement(SteamWorks.Achievements.ONE_DOWN)
+  85: 
+  86: 
+  87: func _on_body_entered(body: Node2D) -> void :
+  88:     if body.name == "Player":
+  89:         interactable = true
+  90:         player = body
+  91:         Bus.ShowInputIndicator.emit("interact", true, self)
+  92: 
+  93: func _on_body_exited(body: Node2D) -> void :
+  94:     if body.name == "Player":
+  95:         interactable = false
+  96:         Bus.ShowInputIndicator.emit("interact", false, self)
+  97: 
+  98: 
+  99: 
+ 100: func play_rockfall_sound():
+ 101:     var audio_player: AudioStreamPlayer2D = rockfall_audios.get_child(audio_idx)
+ 102:     audio_player.pitch_scale = randf_range(0.9, 1.1)
+ 103:     audio_player.play()
+ 104:     audio_idx = (audio_idx + 1) % NUM_OF_AUDIOS
+ 105: 
+ 106: 
+ 107: func add_to_inventory(item: Item, count: float) -> float:
+ 108:     return inventory.addToInventory(item, count)
+
+==================================================================
+LOG SAMPLE: C:\Users\garet\AppData\Roaming\Godot\app_userdata\Coal LLC\logs\godot.log (LastWrite: 11/27/2026 21:58:45, Lines: 22757)
+==================================================================
+--- Lines 1165..1215 ---
+ 1165: INFO gareth-endgame_arsenal_mod: End-game Magic Staffs (12-15) and Poison Guns (1-15) registered into shop.
+ 1166: INFO gareth-employee_passives_mod: Expanded Employee Passives Mod active (Miner Range, Miner Pickup Speed, Collector Range)!
+ 1167: INFO gareth-emergency_deposit_mod: Emergency Deposit controller ready (F6 or G in mine: 25% ore survival).
+ 1168: INFO gareth-emergency_deposit_mod: EmergencyDepositController attached.
+ 1169: INFO gareth-elemental_transmutation_mod:Main: Ready and active in scene!
+ 1170: INFO gareth-elemental_airstrikes_mod: Elemental Airstrikes Triad + B-52 Bomber active!
+ 1171: INFO gareth-dual_multipliers_mod: Dual-Multiplier Scaling Expansion initialized.
+ 1172: INFO ModLoader:ModHookPacker: Generating mod hooks .zip
+ 1173: DEBUG ModLoader:ModHookPacker: Scripts requiring hooks: { "res://resources/Inventories/Scripts/Inventory.gd": ["initialise_slots"], "res://resources/BuyEffects/Scripts/AddToInventory.gd": ["get_max_count", "buy_effect"], "res://scenes/Interfaces/Management/shop_item_card.gd": ["refreshDetails", "_on_purchase_button_pressed"], "res://scripts/Stockpile.gd": ["drop_off_coal", "_process"], "res://scenes/Interfaces/in_game/choose_passive.gd": ["set_up_buttons", "_on_button_pressed", "_on_button_2_pressed", "_on_button_3_pressed", "_process"], "res://scenes/Interfaces/Management/passive_bonuses.gd": ["refresh"], "res://scripts/MainMenu.gd": ["_ready", "on_profession_selected"], "res://scripts/Gvars.gd": ["reset_resources", "save_Gvars", "load_Gvars"], "res://scenes/Stages/management_screen.gd": ["load_equipment_shop", "load_bonus_shop", "_ready"], "res://scripts/Camera.gd": ["_unhandled_input", "_process"], "res://scripts/StateMachine/Player2/player_2.gd": ["mine_action", "_ready", "_physics_process"], "res://scenes/Interfaces/Menus/settings_2.gd": ["_ready"], "res://scenes/tilemaps/tile_map_chunk.gd": ["destroy_tile", "lvl_from_global_pos", "generate_chunk", "damage_tile_idx", "generate_chests", "adjust_level_bonus", "apply_tile_effects"], "res://scripts/Chest.gd": ["pickup_item", "roll_loot"], "res://scenes/Interfaces/Menus/level_select.gd": ["_ready"], "res://scripts/Game.gd": ["change_stage"], "res://scenes/equipment/boxing_gloves.gd": ["attack_tile"], "res://scenes/equipment/kick.gd": ["_process", "damage_tiles"], "res://resources/professions/scripts/martial_artist.gd": ["_profession_effect"], "res://scenes/Interfaces/Management/employee_shop_tooltip.gd": ["_ready"], "res://resources/Employees/Scripts/employee_manager.gd": ["get_employee_level_from_enum", "purchase_employee_level"], "res://scenes/Interfaces/Management/organisation_chart_2.gd": ["_ready", "refresh_all_icons", "_draw"], "res://scenes/Interfaces/Management/employee_level_icon_2.gd": ["_ready", "position_tooltip"], "res://scenes/Interfaces/InventoryWindow.gd": ["_ready", "load_inventory"], "res://scripts/equipment_manager.gd": ["generate_vacuum_cleaner"], "res://scenes/NPCs/quest_scene_manager.gd": ["_ready", "refresh_all_quest_points"], "res://resources/Quests/quest_rewards/reward_vacuum.gd": ["reward"], "res://scripts/employee_spawner.gd": ["load_employees"], "res://resources/EquipEffects/Scripts/gun.gd": ["start", "end", "physics_process"], "res://resources/EquipEffects/Scripts/water_gun.gd": ["start", "end", "physics_process"], "res://scenes/equipment/vacuum_cleaner.gd": ["_physics_process"], "res://scripts/LootCollectorUFO.gd": ["check_inventory_count", "_physics_process"], "res://resources/professions/scripts/tanker.gd": ["_profession_effect"], "res://resources/EquipEffects/Scripts/tank.gd": ["start", "end", "physics_process"], "res://scenes/equipment/tank_bullet.gd": ["_ready", "attack_tile"], "res://scripts/loot_drops.gd": ["find_loot"], "res://scripts/tile_map_layer_main.gd": ["damageTileCoords"], "res://scenes/ManagersInScene/mortar_manager.gd": ["shoot_mortar"], "res://scenes/tilemaps/tile_map_manager.gd": ["load_chunks", "damageTileCoords"], "res://scripts/PauseMenu.gd": ["on_pressed_resume"], "res://scenes/equipment/electric_shock.gd": ["_physics_process"], "res://scenes/AutoMiners/employee_miner_2.gd": ["_physics_process"], "res://resources/professions/scripts/profession.gd": ["_profession_effect"] }
+ 1174: INFO ModLoader:ModHookPacker: Scripts are already processed according to cache, skipping process.
+ 1175: INFO gareth-multisave_mod: Career progression and hard modifier badges verified.
+ 1176: INFO gareth-beyond_onyx_mod: Beyond Onyx active: Extended 33 Onyx weapon families to Tier 25 (330 new weapons registered).
+ 1177: INFO gareth-multisave_mod: Career progression and hard modifier badges verified.
+ 1178: SCRIPT ERROR: Trying to call an async function without "await".
+ 1179:    at: ModLoaderHookChain.execute_next (res://addons/mod_loader/api/hook_chain.gd:42)
+ 1180: Day Count: 0
+ 1181: Days Passed: 0
+ 1182: INFO gareth-more_employees_mod: Workforce chart initialized cleanly.
+ 1183: SCRIPT ERROR: Trying to call an async function without "await".
+ 1184:    at: ModLoaderHookChain.execute_next (res://addons/mod_loader/api/hook_chain.gd:42)
+ 1185: DEBUG der_floh-ore_value_mod:Main: Ore sell prices refreshed for new day.
+ 1186: SCRIPT ERROR: Trying to call an async function without "await".
+ 1187:    at: ModLoaderHookChain.execute_next (res://addons/mod_loader/api/hook_chain.gd:42)
+ 1188: ERROR: Parent node is busy setting up children, `add_child()` failed. Consider using `add_child.call_deferred(child)` instead.
+ 1189:    at: add_child (scene/main/node.cpp:1657)
+ 1190: ERROR: Child is not a child of this node.
+ 1191:    at: move_child (scene/main/node.cpp:465)
+ 1192: Time to generate level = 0.21399998664856s
+ 1193: spawning employees
+ 1194: ERROR in EmployeeManager: NO EMPLOYEE LEVEL FOUND FROM ENUM, RETURNING INTERN
+ 1195: employee_enum = NOTHING
+ 1196: employees all successfully instantiated
+ 1197: Mine region ready
+ 1198: ERROR: Signal 'no_dialogue_left' is already connected to given callable 'Node2D(QuestPoint)::interact_with_quest' in that object.
+ 1199:    at: connect (core/object/object.cpp:1451)
+ 1200: ERROR: Signal 'no_dialogue_left' is already connected to given callable 'Node2D(QuestPoint)::interact_with_quest' in that object.
+ 1201:    at: connect (core/object/object.cpp:1451)
+ 1202: ERROR: Signal 'no_dialogue_left' is already connected to given callable 'Node2D(QuestPoint)::interact_with_quest' in that object.
+ 1203:    at: connect (core/object/object.cpp:1451)
+ 1204: ERROR: Signal 'no_dialogue_left' is already connected to given callable 'Node2D(QuestPoint)::interact_with_quest' in that object.
+ 1205:    at: connect (core/object/object.cpp:1451)
+ 1206: INFO gareth-prospectors_beacon_mod:Hook: [Prospector Beacon] Acoustic pulse pinging near (-40.0, -57.0)
+ 1207: INFO gareth-prospectors_beacon_mod:Hook: [Prospector Beacon] Acoustic pulse pinging near (-398.9214, -56.02873)
+ 1208: INFO gareth-prospectors_beacon_mod:Hook: [Prospector Beacon] Acoustic pulse pinging near (198.6959, -8.036538)
+ 1209: INFO gareth-prospectors_beacon_mod:Hook: [Prospector Beacon] Acoustic pulse pinging near (258.0039, -8.034884)
+ 1210: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Bomb Damage +5.0%
+ 1211: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Drill Damage +5.0%
+ 1212: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Player Jump Velocity +10.0%
+ 1213: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Player Jump Velocity +10.0%
+ 1214: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Player Jump Velocity +10.0%
+ 1215: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Bomb Damage +5.0%
+--- Lines 5480..5530 ---
+ 5480: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Drill Damage +180.0%
+ 5481: INFO gareth-prospectors_beacon_mod:Hook: [Prospector Beacon] Acoustic pulse pinging near (-645.5915, -56.07475)
+ 5482: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Employee Collector Speed +72.0%
+ 5483: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Employee Collector Speed +72.0%
+ 5484: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Employee Collector Capacity +72.0%
+ 5485: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Mortar Gun Rate +180.0%
+ 5486: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Drill Damage +180.0%
+ 5487: ERROR: <Tween#-9223313922424009171>: started with no Tweeners.
+ 5488:    at: step (scene/animation/tween.cpp:355)
+ 5489: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Drill Damage +125.0%
+ 5490: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Bomb Damage +125.0%
+ 5491: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Drill Damage +125.0%
+ 5492: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Mortar Gun Rate +125.0%
+ 5493: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Drill Damage +125.0%
+ 5494: ERROR: <Tween#-9223313809614016450>: started with no Tweeners.
+ 5495:    at: step (scene/animation/tween.cpp:355)
+ 5496: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Drill Damage +180.0%
+ 5497: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Bomb Damage +180.0%
+ 5498: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Mortar Gun Damage +125.0%
+ 5499: ERROR: <Tween#-9223313738696717246>: started with no Tweeners.
+ 5500:    at: step (scene/animation/tween.cpp:355)
+ 5501: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Employee Miner Damage +72.0%
+ 5502: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Employee Miner Damage +72.0%
+ 5503: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Employee Collector Capacity +72.0%
+ 5504: ERROR: <Tween#-9223313677426314770>: started with no Tweeners.
+ 5505:    at: step (scene/animation/tween.cpp:355)
+ 5506: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Employee Collector Capacity +72.0%
+ 5507: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Mortar Gun Rate +125.0%
+ 5508: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Employee Collector Capacity +50.0%
+ 5509: ERROR: <Tween#-9223313606676802878>: started with no Tweeners.
+ 5510:    at: step (scene/animation/tween.cpp:355)
+ 5511: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Employee Miner Speed +125.0%
+ 5512: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Bomb Damage +125.0%
+ 5513: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Employee Miner Speed +125.0%
+ 5514: ERROR: <Tween#-9223313536329945748>: started with no Tweeners.
+ 5515:    at: step (scene/animation/tween.cpp:355)
+ 5516: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Drill Damage +125.0%
+ 5517: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+ 5518: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Mortar Gun Damage +125.0%
+ 5519: ERROR: <Tween#-9223313457091120489>: started with no Tweeners.
+ 5520:    at: step (scene/animation/tween.cpp:355)
+ 5521: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Employee Collector Capacity +50.0%
+ 5522: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Drill Damage +125.0%
+ 5523: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Mortar Gun Rate +125.0%
+ 5524: ERROR: <Tween#-9223313368272579485>: started with no Tweeners.
+ 5525:    at: step (scene/animation/tween.cpp:355)
+ 5526: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Employee Collector Capacity +50.0%
+ 5527: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Employee Collector Speed +50.0%
+ 5528: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Bomb Damage +125.0%
+ 5529: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Drill Damage +180.0%
+ 5530: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Mortar Gun Rate +180.0%

@@ -1,0 +1,36 @@
+[size=4][b]Heavy Ordnance, Tanks & Airstrikes[/b][/size]
+Adds 45 custom tanks, heavy automated turrets, mortars, drills, cluster/thermobaric bombs, tactical/hydrogen/neutron nukes, and elemental B-52 airstrikes.
+
+[size=3][b]Included Mods (10)[/b][/size]
+[list]
+[*] [b]gareth-tank_arsenal_mod[/b] (v1.1.0) - Adds 45 tiered Incendiary, Caustic, and Depleted Uranium tanks to the shop, hooks chest drops for fire/poison passives, and enables dynamic passive scaling.
+[*] [b]gareth-heavy_turrets_mod[/b] (v1.0.0) - Deployable automated heavy defense and mining turret utilizing unused tank_turret.png asset.
+[*] [b]gareth-more_mortars_mod[/b] (v1.0.0) - Adds Tiers 6 through 10 of Mortar Guns with damage scaling from 7.5 Million up to 500 Billion, inserted directly after Mortar Gun 5.
+[*] [b]gareth-more_drills_mod[/b] (v1.0.0) - Adds Tiers 5 through 10 of Drills with damage scaling from 100,000 up to 50 Billion, inserted directly after Drill 4.
+[*] [b]gareth-grenade_mod[/b] (v1.0.0) - Adds 15 tiers of bouncing grenades that arc, rebound off solid walls, and detonate on timed fuses.
+[*] [b]gareth-heavy_bombs_mod[/b] (v1.0.0) - Heavy Demolition Bomb arsenal (Bunker Buster, Cryo-Cluster, Thermobaric) using native big bomb sprites.
+[*] [b]gareth-hydrogen_bomb_mod[/b] (v2.0.0) - Adds 15 tiered Hydrogen Bombs spanning Shoddy to Onyx with massive blast radii for cavern excavation.
+[*] [b]gareth-neutron_bomb_mod[/b] (v2.0.0) - Adds 15 tiered Neutron Bombs spanning Shoddy to Onyx with extreme kinetic yield for shattering bedrock.
+[*] [b]gareth-more_nukes_mod[/b] (v1.0.0) - Adds 15 tiered Tactical Nukes spanning Shoddy to Onyx with balanced blast radius and damage.
+[*] [b]gareth-elemental_airstrikes_mod[/b] (v1.0.0) - Elemental Airstrike Triad: Dragon Strike (Fire), Water Bomber (Wetness), and Agent Orange Bomber (Poison).
+[/list]
+
+[size=3][b]Installation (Vortex or Manual)[/b][/size]
+[list=1]
+[*]Install [url=https://www.nexusmods.com/coalllc/mods/28][b]Gareths Core Framework and Save Suite[/b][/url] first (required dependency).
+[*]Install either the [b]All-In-One (AIO)[/b] Main File or pick individual mod zips under Optional Files via [b]Vortex[/b] (with Der-Floh's Coal LLC Support extension), or extract [code]mods-unpacked/[/code] into your Coal LLC game directory.
+[/list]
+
+[size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+
+[size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] (Required Base)
+[*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics & Performance[/b][/url]
+[/list]

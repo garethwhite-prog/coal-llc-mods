@@ -1,0 +1,78 @@
+=== COAL LLC SESSION ERROR SURGICAL PATCH ===
+Timestamp: 2026-11-27 22:13:50
+Repo: C:\Dev\coal-llc-mods | DryRun: False
+
+--- 1. Patching async hook coroutines (Game.hooks.gd x5 + drone_workforce) ---
+  [PATCHED] mods-unpacked\gareth-abyssal_trench_mod\mods-unpacked\gareth-abyssal_trench_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-diagonal_map_mod\mods-unpacked\gareth-diagonal_map_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-living_canvas_mod\mods-unpacked\gareth-living_canvas_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-lost_expedition_mod\mods-unpacked\gareth-lost_expedition_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-tectonic_faultline_mod\mods-unpacked\gareth-tectonic_faultline_mod\extensions\scripts\Game.hooks.gd
+  [PATCHED] mods-unpacked\gareth-drone_workforce_mod\mods-unpacked\gareth-drone_workforce_mod\extensions\scenes\AutoMiners\employee_miner_2.hooks.gd
+
+--- 2. Patching InventoryWindow.hooks.gd (gareth-scrap_and_delivery_mod) ---
+  [PATCHED] mods-unpacked\gareth-scrap_and_delivery_mod\mods-unpacked\gareth-scrap_and_delivery_mod\extensions\scenes\Interfaces\InventoryWindow.hooks.gd
+
+--- 3. Patching employee_manager.hooks.gd (NOTHING enum guard) ---
+  [PATCHED] mods-unpacked\gareth-more_employees_mod\mods-unpacked\gareth-more_employees_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd
+  [PATCHED] mods-unpacked\gareth-more_collectors_mod\mods-unpacked\gareth-more_collectors_mod\extensions\resources\Employees\Scripts\employee_manager.hooks.gd
+
+--- 4. Patching quest_scene_manager.hooks.gd (gareth-more_vacuum_quests_mod) ---
+  [PATCHED] mods-unpacked\gareth-more_vacuum_quests_mod\mods-unpacked\gareth-more_vacuum_quests_mod\extensions\scenes\NPCs\quest_scene_manager.hooks.gd
+
+--- 5. Patching Stockpile.hooks.gd (gareth-mod_manager_mod) to prevent empty Stockpile Tweens ---
+Current Stockpile.hooks.gd:
+    extends Object
+    
+    func drop_off_coal(chain: ModLoaderHookChain) -> void:
+    	var sp = chain.reference_object
+    	# If player reference is lost at day transition, return safely without crashing
+    	if not is_instance_valid(sp) or not ("player" in sp) or not is_instance_valid(sp.player) or not ("inventory" in sp.player) or not sp.player.inventory:
+    		return
+    	chain.execute_next([])
+    
+    
+  [PATCHED] mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Stockpile.hooks.gd
+
+--- 5B. Read-only GDRE check for any other vanilla create_tween() in Chest.gd / choose_passive.gd ---
+  [VANILLA quest_point.gd] matches:
+    L30: quest_giver.no_dialogue_left.connect(interact_with_quest)
+      + apply_profession_effects()
+      + 
+      + 
+      + func _physics_process(delta: float) -> void :
+      + global_position = quest_giver.global_position
+  [VANILLA employee_spawner.gd] matches:
+    L48: var employee_level = employee_manager.get_employee_level_from_enum(employee_enum)
+      + var num_left: float = employees[employee_enum]
+      + 
+      + for i in range(0, min(employees[employee_enum], max_employee_entities)):
+      + 
+      + 
+
+--- 6. Repacking modified mod .zip archives & clearing ModHookPacker cache ---
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-abyssal_trench_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-abyssal_trench_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-diagonal_map_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-diagonal_map_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-drone_workforce_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-living_canvas_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-living_canvas_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-lost_expedition_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-lost_expedition_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\01_Core_Framework_And_Save_Suite\individual_vortex_zips\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-more_collectors_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-more_collectors_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-more_collectors_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-more_employees_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-more_employees_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-more_employees_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-more_vacuum_quests_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-scrap_and_delivery_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-tectonic_faultline_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\05_Custom_Maps_Biomes_And_Hazards\individual_vortex_zips\gareth-tectonic_faultline_mod.zip
+  [FOUND MODLOADER CACHE FILE] C:\Users\garet\AppData\Roaming\Godot\app_userdata\Coal LLC\mod_loader_cache.json

@@ -5,7 +5,5 @@ func change_stage(chain: ModLoaderHookChain, target, pos: Vector2) -> void:
 	if int(target) == 2 and Gvars and Gvars.get("level") == 105:
 		if is_instance_valid(game):
 			game.target_stage = load("res://scenes/Stages/MineRegion.tscn")
-	
-	await chain.execute_next([target, pos])
 
-
+	await chain.execute_next_async([target, pos])

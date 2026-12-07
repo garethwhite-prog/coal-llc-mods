@@ -1,0 +1,213 @@
+=== FIX CLASS SELECT & EMPLOYEE SPAWNER HOOK PARSE ERROR ===
+Timestamp: 2026-11-30 14:38:27
+Repo: C:\Dev\coal-llc-mods
+
+--- 1. Empirical Check of godot.log (Lines 725..740 & 1170..1320) ---
+godot.log total lines: 1362
+--- Lines 725..740 ---
+  725: DEBUG ModLoader:Hooks: Added hook "_ready" to method: "_ready" in script: "res://scenes/Stages/management_screen.gd"
+  726: DEBUG ModLoader:Hooks: Added hook "save_Gvars" to method: "save_Gvars" in script: "res://scripts/Gvars.gd"
+  727: DEBUG ModLoader:Hooks: Added hook "load_Gvars" to method: "load_Gvars" in script: "res://scripts/Gvars.gd"
+  728: DEBUG ModLoader:Hooks: Added hook "reset_resources" to method: "reset_resources" in script: "res://scripts/Gvars.gd"
+  729: DEBUG ModLoader:Mod: Skipped adding hook "_get_registry" (not found in vanilla script res://scripts/Gvars.gd)
+  730: SCRIPT ERROR: Parse Error: Mixed use of tabs and spaces for indentation.
+  731:    at: GDScript::reload (res://mods-unpacked/gareth-weapon_workers_mod/extensions/scripts/employee_spawner.hooks.gd:8)
+  732: ERROR: Failed to load script "res://mods-unpacked/gareth-weapon_workers_mod/extensions/scripts/employee_spawner.hooks.gd" with error "Parse error".
+  733:    at: load (modules/gdscript/gdscript.cpp:3022)
+  734: SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+  735:    at: install_script_hooks (res://addons/mod_loader/api/mod.gd:78)
+  736: DEBUG ModLoader: Adding mod main instance to ModLoader -> gareth-weapon_workers_mod:<Node#869613449402>
+  737: INFO ModLoader: Initializing -> gareth-weapon_stacker_mod
+  738: DEBUG ModLoader: Loading script from -> res://mods-unpacked/gareth-weapon_stacker_mod/mod_main.gd
+  739: DEBUG ModLoader: Loaded script -> <GDScript#-9223371165597159224>
+  740: DEBUG ModLoader:Hooks: Added hook "start" to method: "start" in script: "res://resources/EquipEffects/Scripts/gun.gd"
+--- Lines 1170..1320 ---
+ 1170: INFO gareth-endgame_arsenal_mod: End-game Magic Staffs (12-15) and Poison Guns (1-15) registered into shop.
+ 1171: INFO gareth-employee_passives_mod: Expanded Employee Passives Mod active (Miner Range, Miner Pickup Speed, Collector Range)!
+ 1172: INFO gareth-emergency_deposit_mod: Emergency Deposit controller ready (F6 or G in mine: 25% ore survival).
+ 1173: INFO gareth-emergency_deposit_mod: EmergencyDepositController attached.
+ 1174: INFO gareth-elemental_transmutation_mod:Main: Ready and active in scene!
+ 1175: INFO gareth-elemental_airstrikes_mod: Elemental Airstrikes Triad + B-52 Bomber active!
+ 1176: INFO gareth-dual_multipliers_mod: Dual-Multiplier Scaling Expansion initialized.
+ 1177: INFO ModLoader:ModHookPacker: Generating mod hooks .zip
+ 1178: DEBUG ModLoader:ModHookPacker: Scripts requiring hooks: { "res://resources/Inventories/Scripts/Inventory.gd": ["initialise_slots"], "res://resources/BuyEffects/Scripts/AddToInventory.gd": ["get_max_count", "buy_effect"], "res://scenes/Interfaces/Management/shop_item_card.gd": ["refreshDetails", "_on_purchase_button_pressed"], "res://scripts/Stockpile.gd": ["drop_off_coal", "_process"], "res://scenes/Interfaces/in_game/choose_passive.gd": ["set_up_buttons", "_on_button_pressed", "_on_button_2_pressed", "_on_button_3_pressed", "_process"], "res://scenes/Interfaces/Management/passive_bonuses.gd": ["refresh"], "res://scripts/MainMenu.gd": ["_ready", "on_profession_selected"], "res://scripts/Gvars.gd": ["reset_resources", "save_Gvars", "load_Gvars"], "res://scenes/Stages/management_screen.gd": ["load_equipment_shop", "load_bonus_shop", "_ready"], "res://scripts/Camera.gd": ["_unhandled_input", "_process"], "res://scripts/StateMachine/Player2/player_2.gd": ["mine_action", "_ready", "_physics_process"], "res://scenes/Interfaces/Menus/settings_2.gd": ["_ready"], "res://scenes/tilemaps/tile_map_chunk.gd": ["destroy_tile", "lvl_from_global_pos", "generate_chunk", "damage_tile_idx", "generate_chests", "adjust_level_bonus", "apply_tile_effects"], "res://scripts/Chest.gd": ["pickup_item", "roll_loot"], "res://scenes/Interfaces/Menus/level_select.gd": ["_ready"], "res://scripts/Game.gd": ["change_stage"], "res://scenes/equipment/boxing_gloves.gd": ["attack_tile"], "res://scenes/equipment/kick.gd": ["_process", "damage_tiles"], "res://resources/professions/scripts/martial_artist.gd": ["_profession_effect"], "res://scenes/Interfaces/Management/employee_shop_tooltip.gd": ["_ready"], "res://resources/Employees/Scripts/employee_manager.gd": ["get_employee_level_from_enum", "purchase_employee_level"], "res://scenes/Interfaces/Management/organisation_chart_2.gd": ["_ready", "refresh_all_icons", "_draw"], "res://scenes/Interfaces/Management/employee_level_icon_2.gd": ["_ready", "position_tooltip"], "res://scenes/Interfaces/InventoryWindow.gd": ["_ready", "load_inventory"], "res://scripts/equipment_manager.gd": ["generate_vacuum_cleaner"], "res://scenes/NPCs/quest_scene_manager.gd": ["_ready", "refresh_all_quest_points"], "res://resources/Quests/quest_rewards/reward_vacuum.gd": ["reward"], "res://resources/EquipEffects/Scripts/gun.gd": ["start", "end", "physics_process"], "res://resources/EquipEffects/Scripts/water_gun.gd": ["start", "end", "physics_process"], "res://scenes/equipment/vacuum_cleaner.gd": ["_physics_process"], "res://scripts/LootCollectorUFO.gd": ["check_inventory_count", "_physics_process"], "res://resources/professions/scripts/tanker.gd": ["_profession_effect"], "res://resources/EquipEffects/Scripts/tank.gd": ["start", "end", "physics_process"], "res://scenes/equipment/tank_bullet.gd": ["_ready", "attack_tile"], "res://scripts/loot_drops.gd": ["find_loot"], "res://scripts/tile_map_layer_main.gd": ["damageTileCoords"], "res://scenes/ManagersInScene/mortar_manager.gd": ["shoot_mortar"], "res://scenes/tilemaps/tile_map_manager.gd": ["load_chunks", "damageTileCoords"], "res://scripts/PauseMenu.gd": ["on_pressed_resume"], "res://scenes/equipment/electric_shock.gd": ["_physics_process"], "res://scenes/AutoMiners/employee_miner_2.gd": ["_physics_process"], "res://resources/professions/scripts/profession.gd": ["_profession_effect"] }
+ 1179: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/Inventories/Scripts/Inventory.gd
+ 1180: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/Inventories/Scripts/Inventory.gd in 11 ms
+ 1181: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/Inventories/Scripts/Inventory.gd", skipping writing to hook pack.
+ 1182: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/BuyEffects/Scripts/AddToInventory.gd
+ 1183: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/BuyEffects/Scripts/AddToInventory.gd in 11 ms
+ 1184: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/BuyEffects/Scripts/AddToInventory.gd", skipping writing to hook pack.
+ 1185: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/Management/shop_item_card.gd
+ 1186: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/Management/shop_item_card.gd in 16 ms
+ 1187: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/Management/shop_item_card.gd", skipping writing to hook pack.
+ 1188: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/Stockpile.gd
+ 1189: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/Stockpile.gd in 23 ms
+ 1190: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/Stockpile.gd", skipping writing to hook pack.
+ 1191: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/in_game/choose_passive.gd
+ 1192: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/in_game/choose_passive.gd in 16 ms
+ 1193: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/in_game/choose_passive.gd", skipping writing to hook pack.
+ 1194: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/Management/passive_bonuses.gd
+ 1195: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/Management/passive_bonuses.gd in 16 ms
+ 1196: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/Management/passive_bonuses.gd", skipping writing to hook pack.
+ 1197: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/MainMenu.gd
+ 1198: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/MainMenu.gd in 25 ms
+ 1199: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/MainMenu.gd", skipping writing to hook pack.
+ 1200: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/Gvars.gd
+ 1201: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/Gvars.gd in 327 ms
+ 1202: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/Gvars.gd", skipping writing to hook pack.
+ 1203: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Stages/management_screen.gd
+ 1204: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Stages/management_screen.gd in 123 ms
+ 1205: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Stages/management_screen.gd", skipping writing to hook pack.
+ 1206: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/Camera.gd
+ 1207: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/Camera.gd in 25 ms
+ 1208: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/Camera.gd", skipping writing to hook pack.
+ 1209: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/StateMachine/Player2/player_2.gd
+ 1210: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/StateMachine/Player2/player_2.gd in 98 ms
+ 1211: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/StateMachine/Player2/player_2.gd", skipping writing to hook pack.
+ 1212: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/Menus/settings_2.gd
+ 1213: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/Menus/settings_2.gd in 26 ms
+ 1214: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/Menus/settings_2.gd", skipping writing to hook pack.
+ 1215: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/tilemaps/tile_map_chunk.gd
+ 1216: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/tilemaps/tile_map_chunk.gd in 297 ms
+ 1217: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/tilemaps/tile_map_chunk.gd", skipping writing to hook pack.
+ 1218: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/Chest.gd
+ 1219: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/Chest.gd in 44 ms
+ 1220: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/Chest.gd", skipping writing to hook pack.
+ 1221: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/Menus/level_select.gd
+ 1222: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/Menus/level_select.gd in 33 ms
+ 1223: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/Menus/level_select.gd", skipping writing to hook pack.
+ 1224: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/Game.gd
+ 1225: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/Game.gd in 21 ms
+ 1226: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/Game.gd", skipping writing to hook pack.
+ 1227: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/equipment/boxing_gloves.gd
+ 1228: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/equipment/boxing_gloves.gd in 24 ms
+ 1229: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/equipment/boxing_gloves.gd", skipping writing to hook pack.
+ 1230: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/equipment/kick.gd
+ 1231: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/equipment/kick.gd in 24 ms
+ 1232: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/equipment/kick.gd", skipping writing to hook pack.
+ 1233: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/professions/scripts/martial_artist.gd
+ 1234: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/professions/scripts/martial_artist.gd in 13 ms
+ 1235: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/professions/scripts/martial_artist.gd", skipping writing to hook pack.
+ 1236: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/Management/employee_shop_tooltip.gd
+ 1237: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/Management/employee_shop_tooltip.gd in 13 ms
+ 1238: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/Management/employee_shop_tooltip.gd", skipping writing to hook pack.
+ 1239: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/Employees/Scripts/employee_manager.gd
+ 1240: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/Employees/Scripts/employee_manager.gd in 26 ms
+ 1241: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/Employees/Scripts/employee_manager.gd", skipping writing to hook pack.
+ 1242: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/Management/organisation_chart_2.gd
+ 1243: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/Management/organisation_chart_2.gd in 28 ms
+ 1244: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/Management/organisation_chart_2.gd", skipping writing to hook pack.
+ 1245: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/Management/employee_level_icon_2.gd
+ 1246: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/Management/employee_level_icon_2.gd in 38 ms
+ 1247: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/Management/employee_level_icon_2.gd", skipping writing to hook pack.
+ 1248: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/Interfaces/InventoryWindow.gd
+ 1249: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/Interfaces/InventoryWindow.gd in 14 ms
+ 1250: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/Interfaces/InventoryWindow.gd", skipping writing to hook pack.
+ 1251: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/equipment_manager.gd
+ 1252: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/equipment_manager.gd in 17 ms
+ 1253: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/equipment_manager.gd", skipping writing to hook pack.
+ 1254: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/NPCs/quest_scene_manager.gd
+ 1255: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/NPCs/quest_scene_manager.gd in 18 ms
+ 1256: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/NPCs/quest_scene_manager.gd", skipping writing to hook pack.
+ 1257: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/Quests/quest_rewards/reward_vacuum.gd
+ 1258: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/Quests/quest_rewards/reward_vacuum.gd in 20 ms
+ 1259: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/Quests/quest_rewards/reward_vacuum.gd", skipping writing to hook pack.
+ 1260: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/EquipEffects/Scripts/gun.gd
+ 1261: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/EquipEffects/Scripts/gun.gd in 10 ms
+ 1262: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/EquipEffects/Scripts/gun.gd", skipping writing to hook pack.
+ 1263: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/EquipEffects/Scripts/water_gun.gd
+ 1264: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/EquipEffects/Scripts/water_gun.gd in 9 ms
+ 1265: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/EquipEffects/Scripts/water_gun.gd", skipping writing to hook pack.
+ 1266: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/equipment/vacuum_cleaner.gd
+ 1267: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/equipment/vacuum_cleaner.gd in 20 ms
+ 1268: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/equipment/vacuum_cleaner.gd", skipping writing to hook pack.
+ 1269: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/LootCollectorUFO.gd
+ 1270: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/LootCollectorUFO.gd in 33 ms
+ 1271: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/LootCollectorUFO.gd", skipping writing to hook pack.
+ 1272: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/professions/scripts/tanker.gd
+ 1273: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/professions/scripts/tanker.gd in 12 ms
+ 1274: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/professions/scripts/tanker.gd", skipping writing to hook pack.
+ 1275: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/EquipEffects/Scripts/tank.gd
+ 1276: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/EquipEffects/Scripts/tank.gd in 9 ms
+ 1277: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/EquipEffects/Scripts/tank.gd", skipping writing to hook pack.
+ 1278: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/equipment/tank_bullet.gd
+ 1279: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/equipment/tank_bullet.gd in 22 ms
+ 1280: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/equipment/tank_bullet.gd", skipping writing to hook pack.
+ 1281: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/loot_drops.gd
+ 1282: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/loot_drops.gd in 62 ms
+ 1283: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/loot_drops.gd", skipping writing to hook pack.
+ 1284: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/tile_map_layer_main.gd
+ 1285: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/tile_map_layer_main.gd in 64 ms
+ 1286: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/tile_map_layer_main.gd", skipping writing to hook pack.
+ 1287: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/ManagersInScene/mortar_manager.gd
+ 1288: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/ManagersInScene/mortar_manager.gd in 25 ms
+ 1289: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/ManagersInScene/mortar_manager.gd", skipping writing to hook pack.
+ 1290: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/tilemaps/tile_map_manager.gd
+ 1291: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/tilemaps/tile_map_manager.gd in 58 ms
+ 1292: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/tilemaps/tile_map_manager.gd", skipping writing to hook pack.
+ 1293: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scripts/PauseMenu.gd
+ 1294: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scripts/PauseMenu.gd in 12 ms
+ 1295: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scripts/PauseMenu.gd", skipping writing to hook pack.
+ 1296: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/equipment/electric_shock.gd
+ 1297: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/equipment/electric_shock.gd in 36 ms
+ 1298: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/equipment/electric_shock.gd", skipping writing to hook pack.
+ 1299: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://scenes/AutoMiners/employee_miner_2.gd
+ 1300: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://scenes/AutoMiners/employee_miner_2.gd in 15 ms
+ 1301: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://scenes/AutoMiners/employee_miner_2.gd", skipping writing to hook pack.
+ 1302: DEBUG ModLoader:ModHookPreProcessor: Start processing script at path: res://resources/professions/scripts/profession.gd
+ 1303: DEBUG ModLoader:ModHookPreProcessor: Finished processing script at path: res://resources/professions/scripts/profession.gd in 8 ms
+ 1304: DEBUG ModLoader:ModHookPacker: No new hooks were created in "res://resources/professions/scripts/profession.gd", skipping writing to hook pack.
+ 1305: SCRIPT ERROR: Trying to assign value of type '' to a variable of type 'player_skins.gd'.
+ 1306:    at: _ready (res://scripts/Gvars.gd:200)
+ 1307: SCRIPT ERROR: Invalid call. Nonexistent function 'save_keybinds_to_dictionary' in base 'Nil'.
+ 1308:    at: Settings.save (res://resources/settings/settings.gd:78)
+ 1309: INFO gareth-multisave_mod: Career progression and hard modifier badges verified.
+ 1310: INFO gareth-beyond_onyx_mod: Beyond Onyx active: Extended 33 Onyx weapon families to Tier 25 (330 new weapons registered).
+ 1311: SCRIPT ERROR: Invalid call. Nonexistent function 'save_keybinds_to_dictionary' in base 'Nil'.
+ 1312:    at: Settings.save (res://resources/settings/settings.gd:78)
+ 1313: INFO gareth-multisave_mod: Career progression and hard modifier badges verified.
+ 1314: SCRIPT ERROR: Invalid assignment of property or key 'profession' with value of type 'Resource (TankerProfession)' on a base object of type 'Button (ProfessionInfo)'.
+ 1315:    at: ProfessionSelect._ready (res://scenes/Interfaces/Menus/profession_select.gd:32)
+ 1316: SCRIPT ERROR: Invalid assignment of property or key 'hard_modifier' with value of type 'Resource (NoModifiers)' on a base object of type 'Node (Gvars.gd)'.
+ 1317:    at: ProfessionSelect.on_profession_clicked (res://scenes/Interfaces/Menus/profession_select.gd:96)
+ 1318: SCRIPT ERROR: Invalid assignment of property or key 'hard_modifier' with value of type 'Resource (NoModifiers)' on a base object of type 'Node (Gvars.gd)'.
+ 1319:    at: ProfessionSelect.on_profession_clicked (res://scenes/Interfaces/Menus/profession_select.gd:96)
+ 1320: SCRIPT ERROR: Invalid assignment of property or key 'hard_modifier' with value of type 'Resource (NoModifiers)' on a base object of type 'Node (Gvars.gd)'.
+
+--- 2. Fixing indentation in employee_spawner.hooks.gd ---
+  [PATCHED - PURE 4-SPACE INDENT] mods-unpacked\gareth-weapon_workers_mod\mods-unpacked\gareth-weapon_workers_mod\extensions\scripts\employee_spawner.hooks.gd
+  First 15 lines of fixed employee_spawner.hooks.gd:
+     1: extends Object
+     2: 
+     3: const UNIT_SCRIPT_PATH := "res://mods-unpacked/gareth-weapon_workers_mod/scripts/weapon_worker_unit.gd"
+     4: const MAX_ACTIVE_WEAPON_ENTITIES: int = 36
+     5: 
+     6: func load_employees(chain: ModLoaderHookChain) -> void:
+     7:     var _sp = chain.reference_object
+     8:     if is_instance_valid(_sp) and ("employee_manager" in _sp) and _sp.employee_manager:
+     9:         _sp.employee_manager.employees.erase(EmployeeLevel.EmployeeLevelNames.NOTHING)
+    10:     chain.execute_next([])
+    11:     var spawner = chain.reference_object
+    12:     if not is_instance_valid(spawner):
+    13:         return
+    14: 
+    15:     var tree: SceneTree = spawner.get_tree()
+
+--- 3. Restoring clean Gvars.hooks.gd in gareth-mod_manager_mod ---
+  [RESTORED CLEAN] mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Gvars.hooks.gd
+
+--- 4. Repo-wide GDScript Indentation Verification (All .gd files) ---
+Scanned 252 .gd files -> Mixed indentation issues found: 0
+
+--- 5. Repacking Zips & Checking mod-hooks.zip ---
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-weapon_workers_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-weapon_workers_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\06_Workforce_Drones_And_Automation\individual_vortex_zips\gareth-weapon_workers_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-mod_manager_mod.zip
+  [REPACKED ZIP] C:\Dev\coal-llc-mods\dist\nexus_packs\01_Core_Framework_And_Save_Suite\individual_vortex_zips\gareth-mod_manager_mod.zip
+
+mod-hooks.zip entry count: 86 | Contains scripts/employee_spawner.gd: True
+
+=== COMPLETE ===
