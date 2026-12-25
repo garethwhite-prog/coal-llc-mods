@@ -1,18 +1,31 @@
 {
-  "name": "sinclairity_class_mod",
-  "namespace": "gareth",
-  "version_number": "1.1.1",
-  "description": "Experimental spectral optics miner with continuous prismatic beam across 15 tiers.",
-  "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
-  "dependencies": [],
-  "extra": {
-    "godot": {
-      "display_name": "Rainbow Sinclairity Class",
-      "category": "Progression & Upgrades",
-      "authors": ["Gareth White"],
-      "tags": ["class", "profession", "weapon", "laser"],
-      "compatible_mod_loader_version": ["7.0.1"],
-      "compatible_game_version": ["1.4.1.1"]
-    }
-  }
+    "name":  "sinclairity_class_mod",
+    "namespace":  "gareth",
+    "version_number":  "1.2.0",
+    "description":  "Experimental spectral optics miner with continuous prismatic beam across 15 tiers.",
+    "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
+    "dependencies":  [
+
+                     ],
+    "extra":  {
+                  "godot":  {
+                                "display_name":  "Rainbow Sinclairity Class",
+                                "category":  "Progression \u0026 Upgrades",
+                                "authors":  [
+                                                "Gareth White"
+                                            ],
+                                "tags":  [
+                                             "class",
+                                             "profession",
+                                             "weapon",
+                                             "laser"
+                                         ],
+                                "compatible_mod_loader_version":  [
+                                                                      "7.0.1"
+                                                                  ],
+                                "compatible_game_version":  [
+                                                                "1.4.1.1"
+                                                            ]
+                            }
+              }
 }

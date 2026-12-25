@@ -1,18 +1,31 @@
 {
-  "name": "debt_executioner_mod",
-  "namespace": "gareth",
-  "version_number": "1.1.0",
-  "description": "Corporate enforcer starting at -$50M debt with 15 tiers of rotary miniguns.",
-  "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
-  "dependencies": [],
-  "extra": {
-    "godot": {
-      "display_name": "Debt Executioner Class",
-      "category": "Hardcore Mutators",
-      "authors": ["Gareth White"],
-      "tags": ["class", "profession", "weapon", "minigun"],
-      "compatible_mod_loader_version": ["7.0.1"],
-      "compatible_game_version": ["1.4.1.1"]
-    }
-  }
+    "name":  "debt_executioner_mod",
+    "namespace":  "gareth",
+    "version_number":  "1.2.0",
+    "description":  "Corporate enforcer starting at -$50M debt with 15 tiers of rotary miniguns.",
+    "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
+    "dependencies":  [
+
+                     ],
+    "extra":  {
+                  "godot":  {
+                                "display_name":  "Debt Executioner Class",
+                                "category":  "Hardcore Mutators",
+                                "authors":  [
+                                                "Gareth White"
+                                            ],
+                                "tags":  [
+                                             "class",
+                                             "profession",
+                                             "weapon",
+                                             "minigun"
+                                         ],
+                                "compatible_mod_loader_version":  [
+                                                                      "7.0.1"
+                                                                  ],
+                                "compatible_game_version":  [
+                                                                "1.4.1.1"
+                                                            ]
+                            }
+              }
 }

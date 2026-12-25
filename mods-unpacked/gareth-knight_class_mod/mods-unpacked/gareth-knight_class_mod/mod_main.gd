@@ -3,21 +3,21 @@ extends Node
 const MOD_DIR := "gareth-knight_class_mod"
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Knight Sword",        "dmg": 70.0,      "price": 0.0,                    "sell": 0.0 },
-	{ "id": "02_copper",      "name": "Copper Knight Sword",        "dmg": 140.0,     "price": 2500.0,                 "sell": 1250.0 },
-	{ "id": "03_iron",        "name": "Iron Knight Sword",          "dmg": 280.0,     "price": 8500.0,                 "sell": 4250.0 },
-	{ "id": "04_sapphire",    "name": "Sapphire Knight Sword",      "dmg": 560.0,     "price": 24000.0,                "sell": 12000.0 },
-	{ "id": "05_emerald",     "name": "Emerald Knight Sword",       "dmg": 1100.0,    "price": 75000.0,                "sell": 37500.0 },
-	{ "id": "06_silver",      "name": "Silver Knight Sword",        "dmg": 2200.0,    "price": 220000.0,               "sell": 110000.0 },
-	{ "id": "07_amethyst",    "name": "Amethyst Knight Sword",      "dmg": 4400.0,    "price": 650000.0,               "sell": 325000.0 },
-	{ "id": "08_gold",        "name": "Gold Knight Sword",          "dmg": 8800.0,    "price": 1800000.0,              "sell": 900000.0 },
-	{ "id": "09_ruby",        "name": "Ruby Knight Sword",          "dmg": 17500.0,   "price": 5000000.0,              "sell": 2500000.0 },
-	{ "id": "10_diamond",     "name": "Diamond Knight Sword",       "dmg": 35000.0,   "price": 15000000.0,             "sell": 7500000.0 },
-	{ "id": "11_pinkdiamond", "name": "Pink Diamond Knight Sword",  "dmg": 70000.0,   "price": 45000000.0,             "sell": 22500000.0 },
-	{ "id": "12_spinel",      "name": "Spinel Knight Sword",        "dmg": 140000.0,  "price": 650000000.0,            "sell": 325000000.0 },
-	{ "id": "13_uranium",     "name": "Uranium Knight Sword",       "dmg": 280000.0,  "price": 6500000000000.0,        "sell": 3250000000000.0 },
-	{ "id": "14_moonstone",   "name": "Moonstone Knight Sword",     "dmg": 560000.0,  "price": 660000000000000000.0,   "sell": 330000000000000000.0 },
-	{ "id": "15_onyx",        "name": "Onyx Knight Sword",          "dmg": 1120000.0, "price": 60000000000000000000000000.0, "sell": 30000000000000000000000000.0 }
+	{ "id": "01_shoddy",      "name": "Shoddy Knight Sword",        "dmg": 25.0,      "price": 0.0,                    "sell": 0.0 },
+	{ "id": "02_copper",      "name": "Copper Knight Sword",        "dmg": 43.8,     "price": 470.0,                 "sell": 235.0 },
+	{ "id": "03_iron",        "name": "Iron Knight Sword",          "dmg": 62.5,     "price": 670.0,                 "sell": 335.0 },
+	{ "id": "04_sapphire",    "name": "Sapphire Knight Sword",      "dmg": 125.0,     "price": 1360.0,                "sell": 680.0 },
+	{ "id": "05_emerald",     "name": "Emerald Knight Sword",       "dmg": 187.5,    "price": 2030.0,                "sell": 1015.0 },
+	{ "id": "06_silver",      "name": "Silver Knight Sword",        "dmg": 625.0,    "price": 9430.0,               "sell": 4715.0 },
+	{ "id": "07_amethyst",    "name": "Amethyst Knight Sword",      "dmg": 1875.0,    "price": 28300.0,               "sell": 14150.0 },
+	{ "id": "08_gold",        "name": "Gold Knight Sword",          "dmg": 6250.0,    "price": 94400.0,              "sell": 47200.0 },
+	{ "id": "09_ruby",        "name": "Ruby Knight Sword",          "dmg": 18750.0,   "price": 283000.0,              "sell": 141500.0 },
+	{ "id": "10_diamond",     "name": "Diamond Knight Sword",       "dmg": 125000.0,   "price": 2360000.0,             "sell": 1180000.0 },
+	{ "id": "11_pinkdiamond", "name": "Pink Diamond Knight Sword",  "dmg": 312500.0,   "price": 6700000.0,             "sell": 3350000.0 },
+	{ "id": "12_spinel",      "name": "Spinel Knight Sword",        "dmg": 31250000.0,  "price": 670000000.0,            "sell": 335000000.0 },
+	{ "id": "13_uranium",     "name": "Uranium Knight Sword",       "dmg": 3.125e+11,  "price": 6.7e+12,        "sell": 3.35e+12 },
+	{ "id": "14_moonstone",   "name": "Moonstone Knight Sword",     "dmg": 3.125e+16,  "price": 6.7e+17,   "sell": 3.35e+17 },
+	{ "id": "15_onyx",        "name": "Onyx Knight Sword",          "dmg": 3.125e+24, "price": 6.7e+25, "sell": 3.35e+25 }
 ]
 
 func _load_texture(path: String) -> Texture2D:
@@ -47,7 +47,7 @@ func _ready() -> void:
 		var item = item_script.new()
 		item.itemID = "KnightSword_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Broadsword (%d damage). Sweeps in a wide 180° frontal arc cleaving rock and ore." % int(t["dmg"])
+		item.itemDescription = "Broadsword (%s damage). Sweeps in a wide 180° frontal arc cleaving rock and ore." % _fmt_num(float(t["dmg"]))
 		item.itemType = "sword"
 		item.itemBuyPrice = t["price"]
 		item.itemSellPrice = t["sell"]
@@ -65,6 +65,7 @@ func _ready() -> void:
 		item.itemTexture = _load_texture(tex_path)
 
 		var equip = equip_script.new()
+		equip.damage = float(t["dmg"])
 		item.itemEquipEffect = equip
 		item.itemBuyEffect = buy_script.new()
 		item.itemPickupEffect = pickup_script.new()
@@ -90,3 +91,13 @@ func _ready() -> void:
 
 	pm.all_professions[101] = { "profession": p, "is_unlocked": true }
 	ModLoaderLog.info("15 Knight Sword tiers registered programmatically into shop.", MOD_DIR)
+
+func _fmt_num(val: float) -> String:
+	if val < 1000.0:
+		return "%.0f" % val
+	const SUFFIXES: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var tier: int = int(floor(log(val) / log(1000.0)))
+	if tier < SUFFIXES.size():
+		return "%.2f%s" % [val / pow(1000.0, float(tier)), SUFFIXES[tier]]
+	var exp10: int = int(floor(log(val) / log(10.0)))
+	return "%.2fe+%d" % [val / pow(10.0, float(exp10)), exp10]

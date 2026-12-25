@@ -2,6 +2,7 @@ class_name KnightSwordEquipEffect
 extends EquipEffect
 
 const SWORD_THUD := preload("res://assets/sound/sound effects/SwordThud.wav")
+@export var damage: float = 25.0
 var audio_player: AudioStreamPlayer2D
 var sword_visual: Sprite2D = null
 var is_swinging: bool = false
@@ -87,7 +88,7 @@ func _cleave_attack(player) -> void:
 	var dir: Vector2 = (pointer_pos - p_pos).normalized()
 
 	var dmg_mult: float = 1.0 + _get_passive_stat("sword_damage") + _get_passive_stat("axe_damage")
-	var base_dmg: float = 70.0 * dmg_mult
+	var base_dmg: float = damage * dmg_mult
 
 	var range_mult: float = 1.0 + _get_passive_stat("sword_range")
 

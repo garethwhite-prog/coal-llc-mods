@@ -6,21 +6,21 @@ var starter_weapon = null
 var all_sinc_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Optical Emitter",        "dmg": 85.0,    "width": 6.0,  "price": 0.0 },
-	{ "id": "02_copper",      "name": "Copper Optical Emitter",        "dmg": 120.0,   "width": 7.0,  "price": 350.0 },
-	{ "id": "03_iron",        "name": "Iron Optical Emitter",          "dmg": 170.0,   "width": 8.0,  "price": 1800.0 },
-	{ "id": "04_sapphire",    "name": "Sapphire Optical Emitter",      "dmg": 240.0,   "width": 9.0,  "price": 9500.0 },
-	{ "id": "05_emerald",     "name": "Emerald Optical Emitter",       "dmg": 340.0,   "width": 10.0, "price": 45000.0 },
-	{ "id": "06_silver",      "name": "Silver Optical Emitter",        "dmg": 490.0,   "width": 11.0, "price": 200000.0 },
-	{ "id": "07_amethyst",    "name": "Amethyst Optical Emitter",      "dmg": 700.0,   "width": 12.0, "price": 850000.0 },
-	{ "id": "08_gold",        "name": "Gold Optical Emitter",          "dmg": 1000.0,  "width": 13.0, "price": 4000000.0 },
-	{ "id": "09_ruby",        "name": "Ruby Optical Emitter",          "dmg": 1500.0,  "width": 14.0, "price": 20000000.0 },
-	{ "id": "10_diamond",     "name": "Diamond Optical Emitter",       "dmg": 2200.0,  "width": 15.0, "price": 100000000.0 },
-	{ "id": "11_pinkdiamond", "name": "Pink Diamond Optical Emitter",  "dmg": 3300.0,  "width": 16.0, "price": 600000000.0 },
-	{ "id": "12_spinel",      "name": "Spinel Optical Emitter",        "dmg": 5000.0,  "width": 17.0, "price": 3500000000.0 },
-	{ "id": "13_uranium",     "name": "Uranium Optical Emitter",       "dmg": 7800.0,  "width": 18.0, "price": 25000000000.0 },
-	{ "id": "14_moonstone",   "name": "Moonstone Optical Emitter",     "dmg": 12500.0, "width": 20.0, "price": 180000000000.0 },
-	{ "id": "15_onyx",        "name": "Onyx Optical Emitter",          "dmg": 20000.0, "width": 22.0, "price": 1500000000000.0 }
+	{ "id": "01_shoddy",      "name": "Shoddy Optical Emitter",        "dmg": 20.0,    "width": 6.0,  "price": 0.0 },
+	{ "id": "02_copper",      "name": "Copper Optical Emitter",        "dmg": 35.0,   "width": 7.0,  "price": 470.0 },
+	{ "id": "03_iron",        "name": "Iron Optical Emitter",          "dmg": 50.0,   "width": 8.0,  "price": 670.0 },
+	{ "id": "04_sapphire",    "name": "Sapphire Optical Emitter",      "dmg": 100.0,   "width": 9.0,  "price": 1360.0 },
+	{ "id": "05_emerald",     "name": "Emerald Optical Emitter",       "dmg": 150.0,   "width": 10.0, "price": 2030.0 },
+	{ "id": "06_silver",      "name": "Silver Optical Emitter",        "dmg": 500.0,   "width": 11.0, "price": 9430.0 },
+	{ "id": "07_amethyst",    "name": "Amethyst Optical Emitter",      "dmg": 1500.0,   "width": 12.0, "price": 28300.0 },
+	{ "id": "08_gold",        "name": "Gold Optical Emitter",          "dmg": 5000.0,  "width": 13.0, "price": 94400.0 },
+	{ "id": "09_ruby",        "name": "Ruby Optical Emitter",          "dmg": 15000.0,  "width": 14.0, "price": 283000.0 },
+	{ "id": "10_diamond",     "name": "Diamond Optical Emitter",       "dmg": 100000.0,  "width": 15.0, "price": 2360000.0 },
+	{ "id": "11_pinkdiamond", "name": "Pink Diamond Optical Emitter",  "dmg": 250000.0,  "width": 16.0, "price": 6700000.0 },
+	{ "id": "12_spinel",      "name": "Spinel Optical Emitter",        "dmg": 25000000.0,  "width": 17.0, "price": 670000000.0 },
+	{ "id": "13_uranium",     "name": "Uranium Optical Emitter",       "dmg": 2.5e+11,  "width": 18.0, "price": 6.7e+12 },
+	{ "id": "14_moonstone",   "name": "Moonstone Optical Emitter",     "dmg": 2.5e+16, "width": 20.0, "price": 6.7e+17 },
+	{ "id": "15_onyx",        "name": "Onyx Optical Emitter",          "dmg": 2.5e+24, "width": 22.0, "price": 6.7e+25 }
 ]
 
 func _load_image_texture(path: String) -> ImageTexture:
@@ -48,7 +48,7 @@ func _register_weapon_tiers() -> void:
 		var item = item_script.new()
 		item.itemID = "sinclairity_prism_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Continuous spectral prism miner.\nMelts rock layers with high-energy refracted light.\nDamage: %d/s | Beam Width: %.0fpx" % [int(t["dmg"]), float(t["width"])]
+		item.itemDescription = "Continuous spectral prism miner.\nMelts rock layers with high-energy refracted light.\nDamage: %s/s | Beam Width: %.0fpx" % [_fmt_num(float(t["dmg"])), float(t["width"])]
 
 		var tex_path := "res://mods-unpacked/gareth-sinclairity_class_mod/textures/prism_%s.png" % t["id"]
 		item.itemTexture = _load_image_texture(tex_path)
@@ -96,3 +96,13 @@ func _register_profession() -> void:
 
 	pm.all_professions[104] = { "profession": p, "is_unlocked": true }
 	ModLoaderLog.info("Rainbow Sinclairity Class (ID 104) registered cleanly.", MOD_DIR)
+
+func _fmt_num(val: float) -> String:
+	if val < 1000.0:
+		return "%.0f" % val
+	const SUFFIXES: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var tier: int = int(floor(log(val) / log(1000.0)))
+	if tier < SUFFIXES.size():
+		return "%.2f%s" % [val / pow(1000.0, float(tier)), SUFFIXES[tier]]
+	var exp10: int = int(floor(log(val) / log(10.0)))
+	return "%.2fe+%d" % [val / pow(10.0, float(exp10)), exp10]

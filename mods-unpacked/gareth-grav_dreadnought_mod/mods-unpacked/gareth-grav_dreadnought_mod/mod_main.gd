@@ -6,21 +6,21 @@ var starter_weapon = null
 var all_dread_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Dreadnought Cannon",        "dmg": 110.0,   "rate": 0.55,  "price": 0.0 },
-	{ "id": "02_copper",      "name": "Copper Dreadnought Cannon",        "dmg": 160.0,   "rate": 0.52,  "price": 350.0 },
-	{ "id": "03_iron",        "name": "Iron Dreadnought Cannon",          "dmg": 230.0,   "rate": 0.49,  "price": 1800.0 },
-	{ "id": "04_sapphire",    "name": "Sapphire Dreadnought Cannon",      "dmg": 330.0,   "rate": 0.46,  "price": 9500.0 },
-	{ "id": "05_emerald",     "name": "Emerald Dreadnought Cannon",       "dmg": 480.0,   "rate": 0.43,  "price": 45000.0 },
-	{ "id": "06_silver",      "name": "Silver Dreadnought Cannon",        "dmg": 700.0,   "rate": 0.40,  "price": 200000.0 },
-	{ "id": "07_amethyst",    "name": "Amethyst Dreadnought Cannon",      "dmg": 1000.0,  "rate": 0.37,  "price": 850000.0 },
-	{ "id": "08_gold",        "name": "Gold Dreadnought Cannon",          "dmg": 1500.0,  "rate": 0.34,  "price": 4000000.0 },
-	{ "id": "09_ruby",        "name": "Ruby Dreadnought Cannon",          "dmg": 2200.0,  "rate": 0.31,  "price": 20000000.0 },
-	{ "id": "10_diamond",     "name": "Diamond Dreadnought Cannon",       "dmg": 3300.0,  "rate": 0.28,  "price": 100000000.0 },
-	{ "id": "11_pinkdiamond", "name": "Pink Diamond Dreadnought Cannon",  "dmg": 5000.0,  "rate": 0.25,  "price": 600000000.0 },
-	{ "id": "12_spinel",      "name": "Spinel Dreadnought Cannon",        "dmg": 7700.0,  "rate": 0.22,  "price": 3500000000.0 },
-	{ "id": "13_uranium",     "name": "Uranium Dreadnought Cannon",       "dmg": 12000.0, "rate": 0.19,  "price": 25000000000.0 },
-	{ "id": "14_moonstone",   "name": "Moonstone Dreadnought Cannon",     "dmg": 19000.0, "rate": 0.16,  "price": 180000000000.0 },
-	{ "id": "15_onyx",        "name": "Onyx Dreadnought Cannon",          "dmg": 32000.0, "rate": 0.13,  "price": 1500000000000.0 }
+	{ "id": "01_shoddy",      "name": "Shoddy Dreadnought Cannon",        "dmg": 28.0,   "rate": 0.55,  "price": 0.0 },
+	{ "id": "02_copper",      "name": "Copper Dreadnought Cannon",        "dmg": 49.0,   "rate": 0.52,  "price": 517.0 },
+	{ "id": "03_iron",        "name": "Iron Dreadnought Cannon",          "dmg": 70.0,   "rate": 0.49,  "price": 737.0 },
+	{ "id": "04_sapphire",    "name": "Sapphire Dreadnought Cannon",      "dmg": 140.0,   "rate": 0.46,  "price": 1496.0 },
+	{ "id": "05_emerald",     "name": "Emerald Dreadnought Cannon",       "dmg": 210.0,   "rate": 0.43,  "price": 2233.0 },
+	{ "id": "06_silver",      "name": "Silver Dreadnought Cannon",        "dmg": 700.0,   "rate": 0.40,  "price": 10373.0 },
+	{ "id": "07_amethyst",    "name": "Amethyst Dreadnought Cannon",      "dmg": 2100.0,  "rate": 0.37,  "price": 31130.0 },
+	{ "id": "08_gold",        "name": "Gold Dreadnought Cannon",          "dmg": 7000.0,  "rate": 0.34,  "price": 103840.0 },
+	{ "id": "09_ruby",        "name": "Ruby Dreadnought Cannon",          "dmg": 21000.0,  "rate": 0.31,  "price": 311300.0 },
+	{ "id": "10_diamond",     "name": "Diamond Dreadnought Cannon",       "dmg": 140000.0,  "rate": 0.28,  "price": 2596000.0 },
+	{ "id": "11_pinkdiamond", "name": "Pink Diamond Dreadnought Cannon",  "dmg": 350000.0,  "rate": 0.25,  "price": 7370000.0 },
+	{ "id": "12_spinel",      "name": "Spinel Dreadnought Cannon",        "dmg": 35000000.0,  "rate": 0.22,  "price": 737000000.0 },
+	{ "id": "13_uranium",     "name": "Uranium Dreadnought Cannon",       "dmg": 3.5e+11, "rate": 0.19,  "price": 7.37e+12 },
+	{ "id": "14_moonstone",   "name": "Moonstone Dreadnought Cannon",     "dmg": 3.5e+16, "rate": 0.16,  "price": 7.37e+17 },
+	{ "id": "15_onyx",        "name": "Onyx Dreadnought Cannon",          "dmg": 3.5e+24, "rate": 0.13,  "price": 7.37e+25 }
 ]
 
 func _load_image_texture(path: String) -> ImageTexture:
@@ -48,7 +48,7 @@ func _register_weapon_tiers() -> void:
 		var item = item_script.new()
 		item.itemID = "dread_cannon_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Heavy mass orbital cannon.\nShatters subterranean rock with high-density kinetic ordnance.\nDamage: %d | Cycle: %.2fs" % [int(t["dmg"]), float(t["rate"])]
+		item.itemDescription = "Heavy mass orbital cannon.\nShatters subterranean rock with high-density kinetic ordnance.\nDamage: %s | Cycle: %.2fs" % [_fmt_num(float(t["dmg"])), float(t["rate"])]
 
 		var tex_path := "res://mods-unpacked/gareth-grav_dreadnought_mod/textures/dread_cannon_%s.png" % t["id"]
 		item.itemTexture = _load_image_texture(tex_path)
@@ -96,3 +96,13 @@ func _register_profession() -> void:
 
 	pm.all_professions[108] = { "profession": p, "is_unlocked": true }
 	ModLoaderLog.info("Gravitational Dreadnought Class (ID 108) registered cleanly.", MOD_DIR)
+
+func _fmt_num(val: float) -> String:
+	if val < 1000.0:
+		return "%.0f" % val
+	const SUFFIXES: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var tier: int = int(floor(log(val) / log(1000.0)))
+	if tier < SUFFIXES.size():
+		return "%.2f%s" % [val / pow(1000.0, float(tier)), SUFFIXES[tier]]
+	var exp10: int = int(floor(log(val) / log(10.0)))
+	return "%.2fe+%d" % [val / pow(10.0, float(exp10)), exp10]

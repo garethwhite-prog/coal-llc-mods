@@ -9,19 +9,19 @@
 
 [sub_resource type="Resource" id="Resource_mortar"]
 script = ExtResource("2")
-damage = 25000000000
+damage = 5e+19
 
 [resource]
 script = ExtResource("6")
 itemID = "mortar_gun_09"
 itemName = "Planetary Mortar Gun"
-itemDescription = "[/i]Damage: 25,000,000,000\nFires 1.0 mortars per second\nBlast radius: 5 tiles[i]\n\nCan be placed anywhere. Launches mortars to bomb all tiles below it. Consumed once placed."
+itemDescription = "[/i]Damage: 50Qi\nFires 1.0 mortars per second\nBlast radius: 5 tiles[i]\n\nCan be placed anywhere. Launches mortars to bomb all tiles below it. Consumed once placed."
 itemTexture = ExtResource("4")
 itemEquipEffect = SubResource("Resource_mortar")
 itemPickupEffect = ExtResource("3")
 pickupSound = ExtResource("5")
-itemBuyPrice = 1000000000000
-itemSellPrice = 500000000000
+itemBuyPrice = 1.5e+21
+itemSellPrice = 7.5e+20
 itemUnlocked = false
 itemBuyEffect = ExtResource("1")
 itemType = "mortar_gun"

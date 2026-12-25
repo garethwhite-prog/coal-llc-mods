@@ -9,19 +9,19 @@
 
 [sub_resource type="Resource" id="Resource_drill"]
 script = ExtResource("2")
-damage = 15000000
+damage = 2.5e+09
 
 [resource]
 script = ExtResource("6")
 itemID = "drill_07"
 itemName = "Bedrock Drill"
-itemDescription = "[/i]Damage: 15,000,000\nRate: x10 per second[i]\n\nCan be placed anywhere. Immediately drills downwards continuously. Consumed once used."
+itemDescription = "[/i]Damage: 2.5B\nRate: x10 per second[i]\n\nCan be placed anywhere. Immediately drills downwards continuously. Consumed once used."
 itemTexture = ExtResource("4")
 itemEquipEffect = SubResource("Resource_drill")
 itemPickupEffect = ExtResource("3")
 pickupSound = ExtResource("5")
-itemBuyPrice = 500000000
-itemSellPrice = 250000000
+itemBuyPrice = 6.5e+10
+itemSellPrice = 3.25e+10
 itemUnlocked = false
 itemBuyEffect = ExtResource("1")
 itemType = "drill"

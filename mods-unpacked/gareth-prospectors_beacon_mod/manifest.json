@@ -1,7 +1,7 @@
 {
     "name":  "prospectors_beacon_mod",
     "namespace":  "gareth",
-    "version_number":  "1.2.0",
+    "version_number":  "1.3.0",
     "description":  "Periodic acoustic beacon pulses near the player to chip surrounding subterranean strata.",
     "website_url":  "",
     "dependencies":  [

@@ -6,13 +6,13 @@ Extends all vanilla and custom Onyx weapons from Tier 15 up to Tier 25 (Obsidian
 [*] [b]gareth-beyond_onyx_mod[/b] (v1.0.0) - Extends all vanilla and custom Onyx weapons from Tier 15 up to Tier 25 (Obsidian through Omnium) with scaled damage, capped AOE/rates, and color-tinted icons.
 [*] [b]gareth-endgame_arsenal_mod[/b] (v1.0.0) - Registers Tiers 12-15 End-Game Magic Staffs and all 15 Caustic Poison Guns into the shop.
 [*] [b]gareth-deep_layer_weapons_mod[/b] (v1.0.0) - Injects extreme high-tier weapons into chests spawned deep in the earth (Stratum 50+).
-[*] [b]gareth-bouncing_ball_mod[/b] (v1.1.0) - Specialist in chaotic kinetic sphere ordnance. Bouncy balls rebound off cavern walls before detonating across 15 mineral tiers.
-[*] [b]gareth-laser_beam_mod[/b] (v1.0.0) - Continuous collimated high-energy laser beam weapon using native shader and audio assets.
+[*] [b]gareth-bouncing_ball_mod[/b] (v1.2.0) - Specialist in chaotic kinetic sphere ordnance. Bouncy balls rebound off cavern walls before detonating across 15 mineral tiers.
+[*] [b]gareth-laser_beam_mod[/b] (v1.1.0) - Continuous collimated high-energy laser beam weapon using native shader and audio assets.
 [*] [b]gareth-plasma_raygun_mod[/b] (v1.0.0) - Equips the miner with an experimental high-energy Plasma Raygun on Right-Click that pierces multiple subterranean strata in a collimated beam.
 [*] [b]gareth-water_spirit_mod[/b] (v1.0.0) - Orbital Water Spirit that circles the player and saturates surrounding rock tiles, scaling in radius and brush coverage with price.
 [*] [b]gareth-weapon_stacker_mod[/b] (v1.2.0) - Multiplies miniguns and water guns based on stack count with FPS-safe burst caps (excess fire rate folded into damage) and zero log spam.
 [*] [b]gareth-dual_multipliers_mod[/b] (v1.0.0) - Adds secondary scaling multipliers (drill_speed, axe_speed, gun_rate) to give single-multiplier weapons quadratic late-game scaling.
-[*] [b]gareth-excavation_frenzy_mod[/b] (v1.1.0) - Maintains a mining combo counter that buffs player movement, pickaxe speed, and triggers shockwaves.
+[*] [b]gareth-excavation_frenzy_mod[/b] (v1.2.0) - Maintains a mining combo counter that buffs player movement, pickaxe speed, and triggers shockwaves.
 [/list]
 
 [size=3][b]Installation (Vortex or Manual)[/b][/size]

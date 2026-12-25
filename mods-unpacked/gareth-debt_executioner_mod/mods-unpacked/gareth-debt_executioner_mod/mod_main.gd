@@ -6,21 +6,21 @@ var starter_weapon = null
 var all_debt_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Enforcer Minigun",        "dmg": 25.0,   "rate": 0.09,  "price": 0.0 },
-	{ "id": "02_copper",      "name": "Copper Enforcer Minigun",        "dmg": 36.0,   "rate": 0.085, "price": 350.0 },
-	{ "id": "03_iron",        "name": "Iron Enforcer Minigun",          "dmg": 50.0,   "rate": 0.08,  "price": 1800.0 },
-	{ "id": "04_sapphire",    "name": "Sapphire Enforcer Minigun",      "dmg": 72.0,   "rate": 0.075, "price": 9500.0 },
-	{ "id": "05_emerald",     "name": "Emerald Enforcer Minigun",       "dmg": 105.0,  "rate": 0.07,  "price": 45000.0 },
-	{ "id": "06_silver",      "name": "Silver Enforcer Minigun",        "dmg": 150.0,  "rate": 0.065, "price": 200000.0 },
-	{ "id": "07_amethyst",    "name": "Amethyst Enforcer Minigun",      "dmg": 220.0,  "rate": 0.06,  "price": 850000.0 },
-	{ "id": "08_gold",        "name": "Gold Enforcer Minigun",          "dmg": 320.0,  "rate": 0.055, "price": 4000000.0 },
-	{ "id": "09_ruby",        "name": "Ruby Enforcer Minigun",          "dmg": 480.0,  "rate": 0.05,  "price": 20000000.0 },
-	{ "id": "10_diamond",     "name": "Diamond Enforcer Minigun",       "dmg": 720.0,  "rate": 0.045, "price": 100000000.0 },
-	{ "id": "11_pinkdiamond", "name": "Pink Diamond Enforcer Minigun",  "dmg": 1100.0, "rate": 0.04,  "price": 600000000.0 },
-	{ "id": "12_spinel",      "name": "Spinel Enforcer Minigun",        "dmg": 1700.0, "rate": 0.035, "price": 3500000000.0 },
-	{ "id": "13_uranium",     "name": "Uranium Enforcer Minigun",       "dmg": 2600.0, "rate": 0.03,  "price": 25000000000.0 },
-	{ "id": "14_moonstone",   "name": "Moonstone Enforcer Minigun",     "dmg": 4000.0, "rate": 0.025, "price": 180000000000.0 },
-	{ "id": "15_onyx",        "name": "Onyx Enforcer Minigun",          "dmg": 6500.0, "rate": 0.02,  "price": 1500000000000.0 }
+	{ "id": "01_shoddy",      "name": "Shoddy Enforcer Minigun",        "dmg": 14.0,   "rate": 0.09,  "price": 0.0 },
+	{ "id": "02_copper",      "name": "Copper Enforcer Minigun",        "dmg": 24.5,   "rate": 0.085, "price": 658.0 },
+	{ "id": "03_iron",        "name": "Iron Enforcer Minigun",          "dmg": 35.0,   "rate": 0.08,  "price": 938.0 },
+	{ "id": "04_sapphire",    "name": "Sapphire Enforcer Minigun",      "dmg": 70.0,   "rate": 0.075, "price": 1904.0 },
+	{ "id": "05_emerald",     "name": "Emerald Enforcer Minigun",       "dmg": 105.0,  "rate": 0.07,  "price": 2842.0 },
+	{ "id": "06_silver",      "name": "Silver Enforcer Minigun",        "dmg": 350.0,  "rate": 0.065, "price": 13202.0 },
+	{ "id": "07_amethyst",    "name": "Amethyst Enforcer Minigun",      "dmg": 1050.0,  "rate": 0.06,  "price": 39620.0 },
+	{ "id": "08_gold",        "name": "Gold Enforcer Minigun",          "dmg": 3500.0,  "rate": 0.055, "price": 132160.0 },
+	{ "id": "09_ruby",        "name": "Ruby Enforcer Minigun",          "dmg": 10500.0,  "rate": 0.05,  "price": 396200.0 },
+	{ "id": "10_diamond",     "name": "Diamond Enforcer Minigun",       "dmg": 70000.0,  "rate": 0.045, "price": 3304000.0 },
+	{ "id": "11_pinkdiamond", "name": "Pink Diamond Enforcer Minigun",  "dmg": 175000.0, "rate": 0.04,  "price": 9380000.0 },
+	{ "id": "12_spinel",      "name": "Spinel Enforcer Minigun",        "dmg": 17500000.0, "rate": 0.035, "price": 938000000.0 },
+	{ "id": "13_uranium",     "name": "Uranium Enforcer Minigun",       "dmg": 1.75e+11, "rate": 0.03,  "price": 9.38e+12 },
+	{ "id": "14_moonstone",   "name": "Moonstone Enforcer Minigun",     "dmg": 1.75e+16, "rate": 0.025, "price": 9.38e+17 },
+	{ "id": "15_onyx",        "name": "Onyx Enforcer Minigun",          "dmg": 1.75e+24, "rate": 0.02,  "price": 9.38e+25 }
 ]
 
 func _load_image_texture(path: String) -> ImageTexture:
@@ -48,7 +48,7 @@ func _register_weapon_tiers() -> void:
 		var item = item_script.new()
 		item.itemID = "debt_executioner_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Corporate enforcement minigun.\nRapid rotary kinetic fire.\nDamage: %d | Cycle Rate: %.3fs" % [int(t["dmg"]), float(t["rate"])]
+		item.itemDescription = "Corporate enforcement minigun.\nRapid rotary kinetic fire.\nDamage: %s | Cycle Rate: %.3fs" % [_fmt_num(float(t["dmg"])), float(t["rate"])]
 
 		var tex_path := "res://mods-unpacked/gareth-debt_executioner_mod/textures/minigun_%s.png" % t["id"]
 		item.itemTexture = _load_image_texture(tex_path)
@@ -96,3 +96,13 @@ func _register_profession() -> void:
 
 	pm.all_professions[106] = { "profession": p, "is_unlocked": true }
 	ModLoaderLog.info("Debt Executioner Class (ID 106) registered cleanly.", MOD_DIR)
+
+func _fmt_num(val: float) -> String:
+	if val < 1000.0:
+		return "%.0f" % val
+	const SUFFIXES: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var tier: int = int(floor(log(val) / log(1000.0)))
+	if tier < SUFFIXES.size():
+		return "%.2f%s" % [val / pow(1000.0, float(tier)), SUFFIXES[tier]]
+	var exp10: int = int(floor(log(val) / log(10.0)))
+	return "%.2fe+%d" % [val / pow(10.0, float(exp10)), exp10]

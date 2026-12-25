@@ -1,18 +1,31 @@
 {
-  "name": "void_siphon_mod",
-  "namespace": "gareth",
-  "version_number": "1.1.1",
-  "description": "Gravitational singularity harvester with 15 tiers of void cores and implosion mechanics.",
-  "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
-  "dependencies": [],
-  "extra": {
-    "godot": {
-      "display_name": "Void Siphon Class",
-      "category": "Progression & Upgrades",
-      "authors": ["Gareth White"],
-      "tags": ["class", "profession", "weapon", "gravity"],
-      "compatible_mod_loader_version": ["7.0.1"],
-      "compatible_game_version": ["1.4.1.1"]
-    }
-  }
+    "name":  "void_siphon_mod",
+    "namespace":  "gareth",
+    "version_number":  "1.2.0",
+    "description":  "Gravitational singularity harvester with 15 tiers of void cores and implosion mechanics.",
+    "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
+    "dependencies":  [
+
+                     ],
+    "extra":  {
+                  "godot":  {
+                                "display_name":  "Void Siphon Class",
+                                "category":  "Progression \u0026 Upgrades",
+                                "authors":  [
+                                                "Gareth White"
+                                            ],
+                                "tags":  [
+                                             "class",
+                                             "profession",
+                                             "weapon",
+                                             "gravity"
+                                         ],
+                                "compatible_mod_loader_version":  [
+                                                                      "7.0.1"
+                                                                  ],
+                                "compatible_game_version":  [
+                                                                "1.4.1.1"
+                                                            ]
+                            }
+              }
 }

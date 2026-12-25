@@ -1,16 +1,27 @@
 {
-  "name": "more_nukes_mod",
-  "namespace": "gareth",
-  "version_number": "1.0.0",
-  "description": "Adds 15 tiered Tactical Nukes spanning Shoddy to Onyx with balanced blast radius and damage.",
-  "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
-  "dependencies": [],
-  "extra": {
-    "godot": {
-      "authors": ["Gareth White"],
-      "tags": ["weapons", "explosives"],
-      "compatible_mod_loader_version": ["7.0.1"],
-      "compatible_game_version": ["1.4.1.1"]
-    }
-  }
+    "name":  "more_nukes_mod",
+    "namespace":  "gareth",
+    "version_number":  "1.1.0",
+    "description":  "Adds 15 tiered Tactical Nukes spanning Shoddy to Onyx with balanced blast radius and damage.",
+    "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
+    "dependencies":  [
+
+                     ],
+    "extra":  {
+                  "godot":  {
+                                "authors":  [
+                                                "Gareth White"
+                                            ],
+                                "tags":  [
+                                             "weapons",
+                                             "explosives"
+                                         ],
+                                "compatible_mod_loader_version":  [
+                                                                      "7.0.1"
+                                                                  ],
+                                "compatible_game_version":  [
+                                                                "1.4.1.1"
+                                                            ]
+                            }
+              }
 }

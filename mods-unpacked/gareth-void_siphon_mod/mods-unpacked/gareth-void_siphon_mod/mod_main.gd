@@ -6,21 +6,21 @@ var starter_weapon = null
 var all_void_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Void Core",        "dmg": 120.0,   "rad": 3.5,  "price": 0.0 },
-	{ "id": "02_copper",      "name": "Copper Void Core",        "dmg": 175.0,   "rad": 3.8,  "price": 350.0 },
-	{ "id": "03_iron",        "name": "Iron Void Core",          "dmg": 250.0,   "rad": 4.2,  "price": 1800.0 },
-	{ "id": "04_sapphire",    "name": "Sapphire Void Core",      "dmg": 360.0,   "rad": 4.6,  "price": 9500.0 },
-	{ "id": "05_emerald",     "name": "Emerald Void Core",       "dmg": 520.0,   "rad": 5.0,  "price": 45000.0 },
-	{ "id": "06_silver",      "name": "Silver Void Core",        "dmg": 750.0,   "rad": 5.5,  "price": 200000.0 },
-	{ "id": "07_amethyst",    "name": "Amethyst Void Core",      "dmg": 1100.0,  "rad": 6.0,  "price": 850000.0 },
-	{ "id": "08_gold",        "name": "Gold Void Core",          "dmg": 1600.0,  "rad": 6.6,  "price": 4000000.0 },
-	{ "id": "09_ruby",        "name": "Ruby Void Core",          "dmg": 2400.0,  "rad": 7.3,  "price": 20000000.0 },
-	{ "id": "10_diamond",     "name": "Diamond Void Core",       "dmg": 3600.0,  "rad": 8.1,  "price": 100000000.0 },
-	{ "id": "11_pinkdiamond", "name": "Pink Diamond Void Core",  "dmg": 5500.0,  "rad": 9.0,  "price": 600000000.0 },
-	{ "id": "12_spinel",      "name": "Spinel Void Core",        "dmg": 8500.0,  "rad": 10.0, "price": 3500000000.0 },
-	{ "id": "13_uranium",     "name": "Uranium Void Core",       "dmg": 13500.0, "rad": 11.2, "price": 25000000000.0 },
-	{ "id": "14_moonstone",   "name": "Moonstone Void Core",     "dmg": 21000.0, "rad": 12.6, "price": 180000000000.0 },
-	{ "id": "15_onyx",        "name": "Onyx Void Core",          "dmg": 35000.0, "rad": 14.5, "price": 1500000000000.0 }
+	{ "id": "01_shoddy",      "name": "Shoddy Void Core",        "dmg": 26.0,   "rad": 3.5,  "price": 0.0 },
+	{ "id": "02_copper",      "name": "Copper Void Core",        "dmg": 45.5,   "rad": 3.8,  "price": 470.0 },
+	{ "id": "03_iron",        "name": "Iron Void Core",          "dmg": 65.0,   "rad": 4.2,  "price": 670.0 },
+	{ "id": "04_sapphire",    "name": "Sapphire Void Core",      "dmg": 130.0,   "rad": 4.6,  "price": 1360.0 },
+	{ "id": "05_emerald",     "name": "Emerald Void Core",       "dmg": 195.0,   "rad": 5.0,  "price": 2030.0 },
+	{ "id": "06_silver",      "name": "Silver Void Core",        "dmg": 650.0,   "rad": 5.5,  "price": 9430.0 },
+	{ "id": "07_amethyst",    "name": "Amethyst Void Core",      "dmg": 1950.0,  "rad": 6.0,  "price": 28300.0 },
+	{ "id": "08_gold",        "name": "Gold Void Core",          "dmg": 6500.0,  "rad": 6.5,  "price": 94400.0 },
+	{ "id": "09_ruby",        "name": "Ruby Void Core",          "dmg": 19500.0,  "rad": 7.0,  "price": 283000.0 },
+	{ "id": "10_diamond",     "name": "Diamond Void Core",       "dmg": 130000.0,  "rad": 7.5,  "price": 2360000.0 },
+	{ "id": "11_pinkdiamond", "name": "Pink Diamond Void Core",  "dmg": 325000.0,  "rad": 8.0,  "price": 6700000.0 },
+	{ "id": "12_spinel",      "name": "Spinel Void Core",        "dmg": 32500000.0,  "rad": 8.6, "price": 670000000.0 },
+	{ "id": "13_uranium",     "name": "Uranium Void Core",       "dmg": 3.25e+11, "rad": 9.2, "price": 6.7e+12 },
+	{ "id": "14_moonstone",   "name": "Moonstone Void Core",     "dmg": 3.25e+16, "rad": 9.8, "price": 6.7e+17 },
+	{ "id": "15_onyx",        "name": "Onyx Void Core",          "dmg": 3.25e+24, "rad": 10.5, "price": 6.7e+25 }
 ]
 
 func _load_image_texture(path: String) -> ImageTexture:
@@ -48,7 +48,7 @@ func _register_weapon_tiers() -> void:
 		var item = item_script.new()
 		item.itemID = "void_core_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Gravitational singularity harvester.\nTriggers localized implosions and vacuums nearby ore.\nDamage: %d | Implosion Radius: %.1f tiles" % [int(t["dmg"]), float(t["rad"])]
+		item.itemDescription = "Gravitational singularity harvester.\nTriggers localized implosions and vacuums nearby ore.\nDamage: %s | Implosion Radius: %.1f tiles" % [_fmt_num(float(t["dmg"])), float(t["rad"])]
 
 		var tex_path := "res://mods-unpacked/gareth-void_siphon_mod/textures/void_core_%s.png" % t["id"]
 		item.itemTexture = _load_image_texture(tex_path)
@@ -96,3 +96,13 @@ func _register_profession() -> void:
 
 	pm.all_professions[105] = { "profession": p, "is_unlocked": true }
 	ModLoaderLog.info("Void Siphon Class (ID 105) registered cleanly.", MOD_DIR)
+
+func _fmt_num(val: float) -> String:
+	if val < 1000.0:
+		return "%.0f" % val
+	const SUFFIXES: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var tier: int = int(floor(log(val) / log(1000.0)))
+	if tier < SUFFIXES.size():
+		return "%.2f%s" % [val / pow(1000.0, float(tier)), SUFFIXES[tier]]
+	var exp10: int = int(floor(log(val) / log(10.0)))
+	return "%.2fe+%d" % [val / pow(10.0, float(exp10)), exp10]

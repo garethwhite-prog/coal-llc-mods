@@ -6,21 +6,21 @@ var starter_weapon = null
 var all_ball_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Bouncing Ball",        "dmg": 95.0,    "rad": 3.2,  "price": 0.0 },
-	{ "id": "02_copper",      "name": "Copper Bouncing Ball",        "dmg": 135.0,   "rad": 3.6,  "price": 350.0 },
-	{ "id": "03_iron",        "name": "Iron Bouncing Ball",          "dmg": 190.0,   "rad": 4.0,  "price": 1800.0 },
-	{ "id": "04_sapphire",    "name": "Sapphire Bouncing Ball",      "dmg": 270.0,   "rad": 4.5,  "price": 9500.0 },
-	{ "id": "05_emerald",     "name": "Emerald Bouncing Ball",       "dmg": 390.0,   "rad": 5.0,  "price": 45000.0 },
-	{ "id": "06_silver",      "name": "Silver Bouncing Ball",        "dmg": 560.0,   "rad": 5.6,  "price": 200000.0 },
-	{ "id": "07_amethyst",    "name": "Amethyst Bouncing Ball",      "dmg": 800.0,   "rad": 6.2,  "price": 850000.0 },
-	{ "id": "08_gold",        "name": "Gold Bouncing Ball",          "dmg": 1200.0,  "rad": 7.0,  "price": 4000000.0 },
-	{ "id": "09_ruby",        "name": "Ruby Bouncing Ball",          "dmg": 1800.0,  "rad": 7.8,  "price": 20000000.0 },
-	{ "id": "10_diamond",     "name": "Diamond Bouncing Ball",       "dmg": 2700.0,  "rad": 8.8,  "price": 100000000.0 },
-	{ "id": "11_pinkdiamond", "name": "Pink Diamond Bouncing Ball",  "dmg": 4100.0,  "rad": 10.0, "price": 600000000.0 },
-	{ "id": "12_spinel",      "name": "Spinel Bouncing Ball",        "dmg": 6300.0,  "rad": 11.2, "price": 3500000000.0 },
-	{ "id": "13_uranium",     "name": "Uranium Bouncing Ball",       "dmg": 9900.0,  "rad": 12.8, "price": 25000000000.0 },
-	{ "id": "14_moonstone",   "name": "Moonstone Bouncing Ball",     "dmg": 15800.0, "rad": 14.5, "price": 180000000000.0 },
-	{ "id": "15_onyx",        "name": "Onyx Bouncing Ball",          "dmg": 26000.0, "rad": 17.0, "price": 1500000000000.0 }
+	{ "id": "01_shoddy",      "name": "Shoddy Bouncing Ball",        "dmg": 30.0,    "rad": 3.2,  "price": 0.0 },
+	{ "id": "02_copper",      "name": "Copper Bouncing Ball",        "dmg": 52.5,   "rad": 3.6,  "price": 470.0 },
+	{ "id": "03_iron",        "name": "Iron Bouncing Ball",          "dmg": 75.0,   "rad": 4.0,  "price": 670.0 },
+	{ "id": "04_sapphire",    "name": "Sapphire Bouncing Ball",      "dmg": 150.0,   "rad": 4.4,  "price": 1360.0 },
+	{ "id": "05_emerald",     "name": "Emerald Bouncing Ball",       "dmg": 225.0,   "rad": 4.8,  "price": 2030.0 },
+	{ "id": "06_silver",      "name": "Silver Bouncing Ball",        "dmg": 750.0,   "rad": 5.2,  "price": 9430.0 },
+	{ "id": "07_amethyst",    "name": "Amethyst Bouncing Ball",      "dmg": 2250.0,   "rad": 5.7,  "price": 28300.0 },
+	{ "id": "08_gold",        "name": "Gold Bouncing Ball",          "dmg": 7500.0,  "rad": 6.2,  "price": 94400.0 },
+	{ "id": "09_ruby",        "name": "Ruby Bouncing Ball",          "dmg": 22500.0,  "rad": 6.8,  "price": 283000.0 },
+	{ "id": "10_diamond",     "name": "Diamond Bouncing Ball",       "dmg": 150000.0,  "rad": 7.4,  "price": 2360000.0 },
+	{ "id": "11_pinkdiamond", "name": "Pink Diamond Bouncing Ball",  "dmg": 375000.0,  "rad": 8.0, "price": 6700000.0 },
+	{ "id": "12_spinel",      "name": "Spinel Bouncing Ball",        "dmg": 37500000.0,  "rad": 8.6, "price": 670000000.0 },
+	{ "id": "13_uranium",     "name": "Uranium Bouncing Ball",       "dmg": 3.75e+11,  "rad": 9.2, "price": 6.7e+12 },
+	{ "id": "14_moonstone",   "name": "Moonstone Bouncing Ball",     "dmg": 3.75e+16, "rad": 9.8, "price": 6.7e+17 },
+	{ "id": "15_onyx",        "name": "Onyx Bouncing Ball",          "dmg": 3.75e+24, "rad": 10.5, "price": 6.7e+25 }
 ]
 
 func _load_image_texture(path: String) -> ImageTexture:
@@ -48,7 +48,7 @@ func _register_weapon_tiers() -> void:
 		var item = item_script.new()
 		item.itemID = "bouncing_ball_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Chaotic kinetic sphere ordnance.\nRebounds off cavern walls before detonating.\nDamage: %d | Blast Radius: %.1f tiles" % [int(t["dmg"]), float(t["rad"])]
+		item.itemDescription = "Chaotic kinetic sphere ordnance.\nRebounds off cavern walls before detonating.\nDamage: %s | Blast Radius: %.1f tiles" % [_fmt_num(float(t["dmg"])), float(t["rad"])]
 
 		var tex_path := "res://mods-unpacked/gareth-bouncing_ball_mod/textures/ball_%s.png" % t["id"]
 		item.itemTexture = _load_image_texture(tex_path)
@@ -96,3 +96,13 @@ func _register_profession() -> void:
 
 	pm.all_professions[103] = { "profession": p, "is_unlocked": true }
 	ModLoaderLog.info("Bouncing Ball Class (ID 103) registered cleanly.", MOD_DIR)
+
+func _fmt_num(val: float) -> String:
+	if val < 1000.0:
+		return "%.0f" % val
+	const SUFFIXES: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var tier: int = int(floor(log(val) / log(1000.0)))
+	if tier < SUFFIXES.size():
+		return "%.2f%s" % [val / pow(1000.0, float(tier)), SUFFIXES[tier]]
+	var exp10: int = int(floor(log(val) / log(10.0)))
+	return "%.2fe+%d" % [val / pow(10.0, float(exp10)), exp10]

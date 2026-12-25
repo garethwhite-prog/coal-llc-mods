@@ -85,13 +85,13 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | `gareth-beyond_onyx_mod` | `v1.0.0` | Extends all vanilla & custom Tier 15 Onyx weapons up to Tier 25 (*Obsidian* through *Omnium*) with scaled damage, capped AOE/rates, and colour-tinted icons. |
 | `gareth-endgame_arsenal_mod` | `v1.0.0` | Unlocks vanilla Tiers 12–15 Magic Staffs and all 15 Caustic Poison Guns in the equipment shop. |
 | `gareth-deep_layer_weapons_mod` | `v1.0.0` | Deep strata bonus weapon drops. |
-| `gareth-bouncing_ball_mod` | `v1.1.0` | 15 tiers of ricocheting kinetic demolition spheres with blast shockwaves. |
-| `gareth-laser_beam_mod` | `v1.0.0` | Continuous high-energy collimated laser beam weapon. |
+| `gareth-bouncing_ball_mod` | `v1.2.0` | 15 tiers of ricocheting kinetic demolition spheres with blast shockwaves. |
+| `gareth-laser_beam_mod` | `v1.1.0` | Continuous high-energy collimated laser beam weapon. |
 | `gareth-plasma_raygun_mod` | `v1.0.0` | Experimental plasma raygun module. |
 | `gareth-water_spirit_mod` | `v1.0.0` | Orbital Water Spirit companion that circles the player and saturates surrounding rock strata. |
 | `gareth-weapon_stacker_mod` | `v1.2.0` | Scales miniguns and water guns with stack count while capping bursts at 16 bullets / 0.06s (folding excess fire rate into damage to protect FPS). |
 | `gareth-dual_multipliers_mod` | `v1.0.0` | Adds secondary passive scaling (`drill_speed`, `axe_speed`, `gun_rate`) for quadratic late-game progression. |
-| `gareth-excavation_frenzy_mod` | `v1.1.0` | 5-hit mining combo buffing swing speed and unleashing shockwaves (zero log spam). |
+| `gareth-excavation_frenzy_mod` | `v1.2.0` | 5-hit mining combo buffing swing speed and unleashing shockwaves (zero log spam). |
 
 ---
 
@@ -103,13 +103,13 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | :--- | :--- | :--- |
 | `gareth-tank_arsenal_mod` | `v1.1.0` | 45 tiered Incendiary, Caustic, and Depleted Uranium tanks with dynamic elemental passive scaling. |
 | `gareth-elemental_airstrikes_mod` | `v1.0.0` | Consumable radios: Dragon Strike (Fire), Water Bomber (Wet), Agent Orange (Poison), and B-52 Carpet Bomber. |
-| `gareth-heavy_turrets_mod` | `v1.0.0` | Deployable automated perimeter mining turrets scanning a 14-tile radius. |
-| `gareth-more_drills_mod` | `v1.0.0` | Drills Tiers 5–10 scaling from 100K up to 50B damage. |
-| `gareth-more_mortars_mod` | `v1.0.0` | Mortar Guns Tiers 6–10 scaling from 7.5M up to 500B damage. |
-| `gareth-grenade_mod` | `v1.0.0` | 15 tiers of bouncing timed-fuse grenades. |
-| `gareth-more_nukes_mod` | `v1.0.0` | 15 tiers of Tactical Nukes (up to 66-tile radius). |
-| `gareth-hydrogen_bomb_mod` | `v2.0.0` | 15 tiers of massive cavern excavation Hydrogen Bombs (up to 144-tile radius; frame-budgeted cleanly with Hardware Booster v2.0). |
-| `gareth-neutron_bomb_mod` | `v2.0.0` | 15 tiers of compact, extreme-yield Neutron Bombs for shattering dense bedrock. |
+| `gareth-heavy_turrets_mod` | `v1.1.0` | Deployable automated perimeter mining turrets scanning a 14-tile radius. |
+| `gareth-more_drills_mod` | `v1.1.0` | Drills Tiers 5–10 scaling from 100K up to 50B damage. |
+| `gareth-more_mortars_mod` | `v1.1.0` | Mortar Guns Tiers 6–10 scaling from 7.5M up to 500B damage. |
+| `gareth-grenade_mod` | `v1.1.0` | 15 tiers of bouncing timed-fuse grenades. |
+| `gareth-more_nukes_mod` | `v1.1.0` | 15 tiers of Tactical Nukes (up to 66-tile radius). |
+| `gareth-hydrogen_bomb_mod` | `v2.1.0` | 15 tiers of massive cavern excavation Hydrogen Bombs (up to 144-tile radius; frame-budgeted cleanly with Hardware Booster v2.0). |
+| `gareth-neutron_bomb_mod` | `v2.1.0` | 15 tiers of compact, extreme-yield Neutron Bombs for shattering dense bedrock. |
 | `gareth-heavy_bombs_mod` | `v1.0.0` | Heavy demolition bomb framework. |
 
 ---
@@ -121,15 +121,15 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | Mod ID | Version | Description |
 | :--- | :--- | :--- |
 | `gareth-custom_classes_mod` | `v1.1.0` | Fallback 9-Class Suite registration (deferred so standalone 15-tier class mods always take priority without overwriting). |
-| `gareth-knight_class_mod` | `v1.0.0` | Chivalric blade specialist with 15 sword tiers cleaving wide 180° arcs. |
-| `gareth-jedi_class_mod` | `v1.1.0` | Energy saber wielder across 15 mineral tiers. |
+| `gareth-knight_class_mod` | `v1.1.0` | Chivalric blade specialist with 15 sword tiers cleaving wide 180° arcs. |
+| `gareth-jedi_class_mod` | `v1.2.0` | Energy saber wielder across 15 mineral tiers. |
 | `gareth-martial_legends_mod` | `v1.0.0` | Extends Martial Artist with Tyson, Van Damme, and Chuck Norris signature equipment. |
-| `gareth-chrono_industrialist_mod` | `v1.1.0` | Temporal harvester triggering Stasis Shockwaves every 10th strike (15 tiers). |
-| `gareth-debt_executioner_mod` | `v1.1.0` | High-risk corporate enforcer starting at `-\$50M` debt with 15 rotary minigun tiers. |
-| `gareth-grav_dreadnought_mod` | `v1.1.0` | Heavy exo-suit fortress wielding 15 orbital cannon tiers. |
-| `gareth-sinclairity_class_mod` | `v1.1.1` | Spectral optics miner firing continuous prismatic beams across 15 tiers. |
-| `gareth-tectonic_fracker_mod` | `v1.2.0` | Acoustic fracture pulse miner shattering entire continuous ore seams (15 tiers). |
-| `gareth-void_siphon_mod` | `v1.1.1` | Gravitational singularity core harvester pulling ore inward across 15 tiers. |
+| `gareth-chrono_industrialist_mod` | `v1.2.0` | Temporal harvester triggering Stasis Shockwaves every 10th strike (15 tiers). |
+| `gareth-debt_executioner_mod` | `v1.2.0` | High-risk corporate enforcer starting at `-\$50M` debt with 15 rotary minigun tiers. |
+| `gareth-grav_dreadnought_mod` | `v1.2.0` | Heavy exo-suit fortress wielding 15 orbital cannon tiers. |
+| `gareth-sinclairity_class_mod` | `v1.2.0` | Spectral optics miner firing continuous prismatic beams across 15 tiers. |
+| `gareth-tectonic_fracker_mod` | `v1.3.0` | Acoustic fracture pulse miner shattering entire continuous ore seams (15 tiers). |
+| `gareth-void_siphon_mod` | `v1.2.0` | Gravitational singularity core harvester pulling ore inward across 15 tiers. |
 
 ---
 
@@ -157,7 +157,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | :--- | :--- | :--- |
 | `gareth-more_employees_mod` | `v1.1.1` | Executive Miner tiers (Executive VP, Managing Director, Chief Mining Officer, Titan Miner). |
 | `gareth-more_collectors_mod` | `v1.1.1` | Cosmic Collector tiers (Vortex, Quantum, Abyssal, Singularity Collectors). |
-| `gareth-weapon_workers_mod` | `v1.2.0` | Monopoly-themed colour-coded Title Deed × Pokemon Card Weapon Workers chart with Search/Affordable filters and 1-click Chain Promotion Calculator. |
+| `gareth-weapon_workers_mod` | `v1.3.0` | Monopoly-themed colour-coded Title Deed × Pokemon Card Weapon Workers chart with Search/Affordable filters and 1-click Chain Promotion Calculator. |
 | `gareth-employee_passives_mod` | `v1.1.0` | Adds Employee Miner Range, Miner Pickup Speed, and Collector Magnet Range passives (cached `LootDrops` + throttled magnet pull). |
 | `gareth-drone_workforce_mod` | `v1.0.0` | Transforms walking miners into hovering quadcopter laser drones and UFOs into heavy-lift cargo quadcopters. |
 | `gareth-collector_priority_mod` | `v1.0.0` | Settings toggle for Collector target priority: Closest First vs. Most Valuable Gem First. |
@@ -180,8 +180,8 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | `gareth-more_inventory_slots_mod` | `v1.1.0` | Inventory slot expansions Tiers 4–10 (+20 to +250 slots) with scrollable inventory window. |
 | `gareth-more_inventory_stacks_mod` | `v1.2.0` | Stack size upgrades Tiers 7–16 using `IncreaseStackSizeFloat` (fixes 64-bit integer overflow past `9e+18` and auto-repairs negative stacks on save load!). |
 | `gareth-chest_variance_mod` | `v1.1.0` | Dynamic ±2 chest tier variance, custom weapon scroll seeding, and 3% booby-trap explosions. |
-| `gareth-elemental_transmutation_mod` | `v1.2.0` | Destroying burned/poisoned tiles transmutes them into bonus cash payouts and localized thermal bursts (recursion-safe, single payout). |
-| `gareth-prospectors_beacon_mod` | `v1.2.0` | Periodic acoustic pulses near the player chipping surrounding strata (zero log spam). |
+| `gareth-elemental_transmutation_mod` | `v1.3.0` | Destroying burned/poisoned tiles transmutes them into bonus cash payouts and localized thermal bursts (recursion-safe, single payout). |
+| `gareth-prospectors_beacon_mod` | `v1.3.0` | Periodic acoustic pulses near the player chipping surrounding strata (zero log spam). |
 | `gareth-game_speed_mod` | `v1.0.0` | In-game simulation speed HUD (`0.5x`–`2.0x`, `[` / `]`) plus emergency shift finisher (`F8`). |
 | `gareth-auto_ladder_mod` | `v1.0.0` | Center-column auto-ladder helper. |
 

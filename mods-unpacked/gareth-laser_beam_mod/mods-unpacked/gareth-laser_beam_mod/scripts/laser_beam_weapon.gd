@@ -40,7 +40,10 @@ func fire_beam(origin: Vector2, target: Vector2, tilemap: TileMapManager) -> voi
 		var mining_mult: float = 1.0
 		if Gvars and ("passives" in Gvars) and Gvars.passives:
 			mining_mult = 1.0 + float(Gvars.passives.player_pickaxe_mining_damage)
-		var tick_damage = base_damage_per_tick * mining_mult
+		var base_scale: float = base_damage_per_tick
+		if Game and ("player" in Game) and is_instance_valid(Game.player) and ("pickaxe_strength" in Game.player):
+			base_scale = maxf(base_scale, float(Game.player.pickaxe_strength) * 0.85)
+		var tick_damage: float = base_scale * mining_mult
 
 		while current_step < max_range:
 			var test_pos := origin + dir * current_step

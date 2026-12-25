@@ -6,21 +6,21 @@ var starter_weapon = null
 var all_fracker_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Tectonic Fracker",        "dmg": 80.0,    "seam": 18,  "price": 0.0 },
-	{ "id": "02_copper",      "name": "Copper Tectonic Fracker",        "dmg": 115.0,   "seam": 24,  "price": 350.0 },
-	{ "id": "03_iron",        "name": "Iron Tectonic Fracker",          "dmg": 160.0,   "seam": 32,  "price": 1800.0 },
-	{ "id": "04_sapphire",    "name": "Sapphire Tectonic Fracker",      "dmg": 230.0,   "seam": 42,  "price": 9500.0 },
-	{ "id": "05_emerald",     "name": "Emerald Tectonic Fracker",       "dmg": 330.0,   "seam": 54,  "price": 45000.0 },
-	{ "id": "06_silver",      "name": "Silver Tectonic Fracker",        "dmg": 480.0,   "seam": 68,  "price": 200000.0 },
-	{ "id": "07_amethyst",    "name": "Amethyst Tectonic Fracker",      "dmg": 700.0,   "seam": 85,  "price": 850000.0 },
-	{ "id": "08_gold",        "name": "Gold Tectonic Fracker",          "dmg": 1000.0,  "seam": 110, "price": 4000000.0 },
-	{ "id": "09_ruby",        "name": "Ruby Tectonic Fracker",          "dmg": 1500.0,  "seam": 145, "price": 20000000.0 },
-	{ "id": "10_diamond",     "name": "Diamond Tectonic Fracker",       "dmg": 2300.0,  "seam": 190, "price": 100000000.0 },
-	{ "id": "11_pinkdiamond", "name": "Pink Diamond Tectonic Fracker",  "dmg": 3500.0,  "seam": 250, "price": 600000000.0 },
-	{ "id": "12_spinel",      "name": "Spinel Tectonic Fracker",        "dmg": 5500.0,  "seam": 330, "price": 3500000000.0 },
-	{ "id": "13_uranium",     "name": "Uranium Tectonic Fracker",       "dmg": 8500.0,  "seam": 440, "price": 25000000000.0 },
-	{ "id": "14_moonstone",   "name": "Moonstone Tectonic Fracker",     "dmg": 13500.0, "seam": 600, "price": 180000000000.0 },
-	{ "id": "15_onyx",        "name": "Onyx Tectonic Fracker",          "dmg": 22000.0, "seam": 850, "price": 1500000000000.0 }
+	{ "id": "01_shoddy",      "name": "Shoddy Tectonic Fracker",        "dmg": 24.0,    "seam": 18,  "price": 0.0 },
+	{ "id": "02_copper",      "name": "Copper Tectonic Fracker",        "dmg": 42.0,   "seam": 22,  "price": 470.0 },
+	{ "id": "03_iron",        "name": "Iron Tectonic Fracker",          "dmg": 60.0,   "seam": 26,  "price": 670.0 },
+	{ "id": "04_sapphire",    "name": "Sapphire Tectonic Fracker",      "dmg": 120.0,   "seam": 32,  "price": 1360.0 },
+	{ "id": "05_emerald",     "name": "Emerald Tectonic Fracker",       "dmg": 180.0,   "seam": 38,  "price": 2030.0 },
+	{ "id": "06_silver",      "name": "Silver Tectonic Fracker",        "dmg": 600.0,   "seam": 46,  "price": 9430.0 },
+	{ "id": "07_amethyst",    "name": "Amethyst Tectonic Fracker",      "dmg": 1800.0,   "seam": 55,  "price": 28300.0 },
+	{ "id": "08_gold",        "name": "Gold Tectonic Fracker",          "dmg": 6000.0,  "seam": 65, "price": 94400.0 },
+	{ "id": "09_ruby",        "name": "Ruby Tectonic Fracker",          "dmg": 18000.0,  "seam": 76, "price": 283000.0 },
+	{ "id": "10_diamond",     "name": "Diamond Tectonic Fracker",       "dmg": 120000.0,  "seam": 88, "price": 2360000.0 },
+	{ "id": "11_pinkdiamond", "name": "Pink Diamond Tectonic Fracker",  "dmg": 300000.0,  "seam": 100, "price": 6700000.0 },
+	{ "id": "12_spinel",      "name": "Spinel Tectonic Fracker",        "dmg": 30000000.0,  "seam": 114, "price": 670000000.0 },
+	{ "id": "13_uranium",     "name": "Uranium Tectonic Fracker",       "dmg": 3e+11,  "seam": 128, "price": 6.7e+12 },
+	{ "id": "14_moonstone",   "name": "Moonstone Tectonic Fracker",     "dmg": 3e+16, "seam": 144, "price": 6.7e+17 },
+	{ "id": "15_onyx",        "name": "Onyx Tectonic Fracker",          "dmg": 3e+24, "seam": 160, "price": 6.7e+25 }
 ]
 
 func _load_image_texture(path: String) -> ImageTexture:
@@ -48,7 +48,7 @@ func _register_weapon_tiers() -> void:
 		var item = item_script.new()
 		item.itemID = "tectonic_fracker_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Industrial seismic harvester.\nFires acoustic fracture pulses that shatter continuous ore seams.\nDamage: %d | Max Seam: %d\nScales with Fracker upgrades." % [int(t["dmg"]), int(t["seam"])]
+		item.itemDescription = "Industrial seismic harvester.\nFires acoustic fracture pulses that shatter continuous ore seams.\nDamage: %s | Max Seam: %d\nScales with Fracker upgrades." % [_fmt_num(float(t["dmg"])), int(t["seam"])]
 
 		var tex_path := "res://mods-unpacked/gareth-tectonic_fracker_mod/textures/fracker_%s.png" % t["id"]
 		item.itemTexture = _load_image_texture(tex_path)
@@ -96,3 +96,13 @@ func _register_profession() -> void:
 
 	pm.all_professions[109] = { "profession": p, "is_unlocked": true }
 	ModLoaderLog.info("Tectonic Fracker Class (ID 109) registered cleanly.", MOD_DIR)
+
+func _fmt_num(val: float) -> String:
+	if val < 1000.0:
+		return "%.0f" % val
+	const SUFFIXES: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var tier: int = int(floor(log(val) / log(1000.0)))
+	if tier < SUFFIXES.size():
+		return "%.2f%s" % [val / pow(1000.0, float(tier)), SUFFIXES[tier]]
+	var exp10: int = int(floor(log(val) / log(10.0)))
+	return "%.2fe+%d" % [val / pow(10.0, float(exp10)), exp10]

@@ -12,8 +12,8 @@ script = ExtResource("1")
 
 [sub_resource type="Resource" id="Resource_equip"]
 script = ExtResource("3")
-damage = 250000000.0
-blast_radius = 16.0
+damage = 45000.0
+blast_radius = 11.0
 animated_texture = ExtResource("2")
 
 [sub_resource type="Resource" id="Resource_pickup"]
@@ -32,8 +32,8 @@ itemTexture = SubResource("AtlasTexture_icon")
 itemEquipEffect = SubResource("Resource_equip")
 itemPickupEffect = SubResource("Resource_pickup")
 pickupSound = ExtResource("5")
-itemBuyPrice = 5000000.0
-itemSellPrice = 2500000.0
+itemBuyPrice = 30800.0
+itemSellPrice = 15400.0
 itemUnlocked = true
 itemBuyEffect = SubResource("Resource_buy")
 itemType = "nuke"

@@ -1,7 +1,7 @@
 {
     "name":  "excavation_frenzy_mod",
     "namespace":  "gareth",
-    "version_number":  "1.1.0",
+    "version_number":  "1.2.0",
     "description":  "Maintains a mining combo counter that buffs player movement, pickaxe speed, and triggers shockwaves.",
     "website_url":  "",
     "dependencies":  [

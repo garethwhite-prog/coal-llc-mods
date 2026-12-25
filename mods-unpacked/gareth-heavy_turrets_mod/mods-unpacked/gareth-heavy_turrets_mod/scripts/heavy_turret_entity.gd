@@ -1,11 +1,13 @@
 class_name HeavyTurretEntity
 extends Node2D
 
-var fire_timer: float = 0.0
 const FIRE_INTERVAL: float = 0.35
-const DAMAGE: float = 40.0
+const BASE_DAMAGE: float = 40.0
+const BOOM_SFX := preload("res://assets/sound/sound effects/box_1.wav")
 
+var fire_timer: float = 0.0
 var sprite: Sprite2D
+var audio_player: AudioStreamPlayer2D
 var tilemap = null
 
 func _ready() -> void:
@@ -13,6 +15,13 @@ func _ready() -> void:
 	if ResourceLoader.exists("res://assets/Equipment/vehicles/tank_turret.png"):
 		sprite.texture = load("res://assets/Equipment/vehicles/tank_turret.png")
 	add_child(sprite)
+
+	audio_player = AudioStreamPlayer2D.new()
+	audio_player.stream = BOOM_SFX
+	audio_player.pitch_scale = 1.4
+	audio_player.max_distance = 220.0
+	add_child(audio_player)
+
 	_resolve_tilemap()
 
 func _resolve_tilemap() -> void:
@@ -33,9 +42,9 @@ func _physics_process(delta: float) -> void:
 		_acquire_and_fire()
 
 func _acquire_and_fire() -> void:
-	if not tilemap:
+	if not is_instance_valid(tilemap):
 		_resolve_tilemap()
-		if not tilemap:
+		if not is_instance_valid(tilemap):
 			return
 
 	var center: Vector2i = tilemap.local_to_map(global_position)
@@ -45,8 +54,10 @@ func _acquire_and_fire() -> void:
 	for r in range(1, 14):
 		for dx in range(-r, r + 1):
 			for dy in range(-r, r + 1):
+				if abs(dx) != r and abs(dy) != r:
+					continue
 				var check_pos: Vector2i = center + Vector2i(dx, dy)
-				if tilemap.has_method("is_tile_collision") and tilemap.is_tile_collision(check_pos):
+				if tilemap.has_method("is_tile_breakable") and tilemap.is_tile_breakable(check_pos):
 					best_target = check_pos
 					found = true
 					break
@@ -58,14 +69,12 @@ func _acquire_and_fire() -> void:
 	if found:
 		var target_world: Vector2 = tilemap.map_to_local(best_target)
 		sprite.rotation = (target_world - global_position).angle()
+		var shot_dmg: float = BASE_DAMAGE
+		if Game and ("player" in Game) and is_instance_valid(Game.player) and ("pickaxe_strength" in Game.player):
+			shot_dmg = maxf(shot_dmg, float(Game.player.pickaxe_strength) * 1.2)
+		if Gvars and ("passives" in Gvars) and Gvars.passives:
+			shot_dmg *= (1.0 + float(Gvars.passives.employee_miner_damage))
 		if tilemap.has_method("damageTileCoords"):
-			tilemap.damageTileCoords(best_target, DAMAGE)
-
-		var boom = AudioStreamPlayer2D.new()
-		boom.stream = load("res://assets/sound/sound effects/box_1.wav")
-		boom.pitch_scale = 1.4
-		boom.global_position = global_position
-		get_tree().current_scene.add_child(boom)
-		boom.play()
-		boom.finished.connect(boom.queue_free)
-
+			tilemap.damageTileCoords(best_target, shot_dmg)
+		if is_instance_valid(audio_player):
+			audio_player.play()

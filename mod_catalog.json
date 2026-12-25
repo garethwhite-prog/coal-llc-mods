@@ -22,7 +22,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.1.0",
+        "tag_name":  "v1.2.0",
         "name":  "Bouncing Ball Class",
         "body":  "Specialist in chaotic kinetic sphere ordnance. Bouncy balls rebound off cavern walls before detonating across 15 mineral tiers.",
         "assets":  [
@@ -55,7 +55,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.1.0",
+        "tag_name":  "v1.2.0",
         "name":  "Chrono-Industrialist Class",
         "body":  "Temporal excavation engineer wielding 15 tiers of chrono harvesters.",
         "assets":  [
@@ -88,7 +88,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.1.0",
+        "tag_name":  "v1.2.0",
         "name":  "Debt Executioner Class",
         "body":  "Corporate enforcer starting at -$50M debt with 15 tiers of rotary miniguns.",
         "assets":  [
@@ -165,7 +165,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.2.0",
+        "tag_name":  "v1.3.0",
         "name":  null,
         "body":  "Destroying burned or poisoned tiles transmutes them into bonus cash payouts and localized thermal bursts.",
         "assets":  [
@@ -198,7 +198,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.1.0",
+        "tag_name":  "v1.2.0",
         "name":  null,
         "body":  "Maintains a mining combo counter that buffs player movement, pickaxe speed, and triggers shockwaves.",
         "assets":  [
@@ -220,7 +220,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.1.0",
+        "tag_name":  "v1.2.0",
         "name":  "Gravitational Dreadnought Class",
         "body":  "Heavy armored fortress wielding 15 tiers of orbital cannons.",
         "assets":  [
@@ -231,7 +231,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  null,
         "body":  "Adds 15 tiers of bouncing grenades that arc, rebound off solid walls, and detonate on timed fuses.",
         "assets":  [
@@ -264,7 +264,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  "Heavy Automated Turrets",
         "body":  "Deployable automated heavy defense and mining turret utilizing unused tank_turret.png asset.",
         "assets":  [
@@ -286,7 +286,7 @@
                    ]
     },
     {
-        "tag_name":  "v2.0.0",
+        "tag_name":  "v2.1.0",
         "name":  null,
         "body":  "Adds 15 tiered Hydrogen Bombs spanning Shoddy to Onyx with massive blast radii for cavern excavation.",
         "assets":  [
@@ -308,7 +308,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.1.0",
+        "tag_name":  "v1.2.0",
         "name":  "Jedi Class",
         "body":  "Wielder of plasma energy sabers across 15 mineral tiers.",
         "assets":  [
@@ -319,9 +319,9 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  "The Knight Class",
-        "body":  "Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180Â° frontal arc cleaving rock and ore.",
+        "body":  "Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180Ã‚Â° frontal arc cleaving rock and ore.",
         "assets":  [
                        {
                            "name":  "knight_class_mod.zip",
@@ -330,7 +330,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  "High-Energy Laser Beam",
         "body":  "Continuous collimated high-energy laser beam weapon using native shader and audio assets.",
         "assets":  [
@@ -418,7 +418,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  null,
         "body":  "Adds Tiers 5 through 10 of Drills with damage scaling from 100,000 up to 50 Billion, inserted directly after Drill 4.",
         "assets":  [
@@ -473,7 +473,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  null,
         "body":  "Adds Tiers 6 through 10 of Mortar Guns with damage scaling from 7.5 Million up to 500 Billion, inserted directly after Mortar Gun 5.",
         "assets":  [
@@ -484,7 +484,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  null,
         "body":  "Adds 15 tiered Tactical Nukes spanning Shoddy to Onyx with balanced blast radius and damage.",
         "assets":  [
@@ -517,7 +517,7 @@
                    ]
     },
     {
-        "tag_name":  "v2.0.0",
+        "tag_name":  "v2.1.0",
         "name":  null,
         "body":  "Adds 15 tiered Neutron Bombs spanning Shoddy to Onyx with extreme kinetic yield for shattering bedrock.",
         "assets":  [
@@ -539,7 +539,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.2.0",
+        "tag_name":  "v1.3.0",
         "name":  null,
         "body":  "Periodic acoustic beacon pulses near the player to chip surrounding subterranean strata.",
         "assets":  [
@@ -583,7 +583,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.1.1",
+        "tag_name":  "v1.2.0",
         "name":  "Rainbow Sinclairity Class",
         "body":  "Experimental spectral optics miner with continuous prismatic beam across 15 tiers.",
         "assets":  [
@@ -616,7 +616,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.2.0",
+        "tag_name":  "v1.3.0",
         "name":  "The Tectonic Fracker Class",
         "body":  "Industrial seismic harvester. Fires acoustic fracture pulses that shatter entire continuous ore seams simultaneously across 15 mineral tiers.",
         "assets":  [
@@ -671,7 +671,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.1.1",
+        "tag_name":  "v1.2.0",
         "name":  "Void Siphon Class",
         "body":  "Gravitational singularity harvester with 15 tiers of void cores and implosion mechanics.",
         "assets":  [

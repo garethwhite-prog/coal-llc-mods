@@ -4,14 +4,14 @@ Adds 9 playable professions (Knight, Martial Legends, Chrono-Industrialist, Debt
 [size=3][b]Included Mods (9)[/b][/size]
 [list]
 [*] [b]gareth-custom_classes_mod[/b] (v1.1.0) - Deferred fallback 9-Class Suite (preserves standalone 15-tier class mods without overwriting): Knight, Jedi, Bouncing Demolitionist, Rainbow Sinclairity, Void Siphon, Debt Executioner, Chrono-Industrialist, Gravitational Dreadnought, and Tectonic Fracker.
-[*] [b]gareth-knight_class_mod[/b] (v1.0.0) - Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180° frontal arc cleaving rock and ore.
+[*] [b]gareth-knight_class_mod[/b] (v1.1.0) - Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180° frontal arc cleaving rock and ore.
 [*] [b]gareth-martial_legends_mod[/b] (v1.0.0) - Extends Martial Artist with Mike Tyson, Jean-Claude Van Damme, and Chuck Norris moves and equipment.
-[*] [b]gareth-chrono_industrialist_mod[/b] (v1.1.0) - Temporal excavation engineer wielding 15 tiers of chrono harvesters.
-[*] [b]gareth-debt_executioner_mod[/b] (v1.1.0) - Corporate enforcer starting at -$50M debt with 15 tiers of rotary miniguns.
-[*] [b]gareth-grav_dreadnought_mod[/b] (v1.1.0) - Heavy armored fortress wielding 15 tiers of orbital cannons.
-[*] [b]gareth-sinclairity_class_mod[/b] (v1.1.1) - Experimental spectral optics miner with continuous prismatic beam across 15 tiers.
-[*] [b]gareth-tectonic_fracker_mod[/b] (v1.2.0) - Industrial seismic harvester. Fires acoustic fracture pulses that shatter entire continuous ore seams simultaneously across 15 mineral tiers.
-[*] [b]gareth-void_siphon_mod[/b] (v1.1.1) - Gravitational singularity harvester with 15 tiers of void cores and implosion mechanics.
+[*] [b]gareth-chrono_industrialist_mod[/b] (v1.2.0) - Temporal excavation engineer wielding 15 tiers of chrono harvesters.
+[*] [b]gareth-debt_executioner_mod[/b] (v1.2.0) - Corporate enforcer starting at -$50M debt with 15 tiers of rotary miniguns.
+[*] [b]gareth-grav_dreadnought_mod[/b] (v1.2.0) - Heavy armored fortress wielding 15 tiers of orbital cannons.
+[*] [b]gareth-sinclairity_class_mod[/b] (v1.2.0) - Experimental spectral optics miner with continuous prismatic beam across 15 tiers.
+[*] [b]gareth-tectonic_fracker_mod[/b] (v1.3.0) - Industrial seismic harvester. Fires acoustic fracture pulses that shatter entire continuous ore seams simultaneously across 15 mineral tiers.
+[*] [b]gareth-void_siphon_mod[/b] (v1.2.0) - Gravitational singularity harvester with 15 tiers of void cores and implosion mechanics.
 [/list]
 
 [size=3][b]Installation (Vortex or Manual)[/b][/size]

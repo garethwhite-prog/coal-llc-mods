@@ -6,21 +6,21 @@ var starter_weapon = null
 var all_chrono_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Chrono Harvester",        "dmg": 70.0,    "rate": 0.20,  "price": 0.0 },
-	{ "id": "02_copper",      "name": "Copper Chrono Harvester",        "dmg": 100.0,   "rate": 0.19,  "price": 350.0 },
-	{ "id": "03_iron",        "name": "Iron Chrono Harvester",          "dmg": 140.0,   "rate": 0.18,  "price": 1800.0 },
-	{ "id": "04_sapphire",    "name": "Sapphire Chrono Harvester",      "dmg": 200.0,   "rate": 0.17,  "price": 9500.0 },
-	{ "id": "05_emerald",     "name": "Emerald Chrono Harvester",       "dmg": 290.0,   "rate": 0.16,  "price": 45000.0 },
-	{ "id": "06_silver",      "name": "Silver Chrono Harvester",        "dmg": 420.0,   "rate": 0.15,  "price": 200000.0 },
-	{ "id": "07_amethyst",    "name": "Amethyst Chrono Harvester",      "dmg": 600.0,   "rate": 0.14,  "price": 850000.0 },
-	{ "id": "08_gold",        "name": "Gold Chrono Harvester",          "dmg": 880.0,   "rate": 0.13,  "price": 4000000.0 },
-	{ "id": "09_ruby",        "name": "Ruby Chrono Harvester",          "dmg": 1300.0,  "rate": 0.12,  "price": 20000000.0 },
-	{ "id": "10_diamond",     "name": "Diamond Chrono Harvester",       "dmg": 1950.0,  "rate": 0.11,  "price": 100000000.0 },
-	{ "id": "11_pinkdiamond", "name": "Pink Diamond Chrono Harvester",  "dmg": 3000.0,  "rate": 0.10,  "price": 600000000.0 },
-	{ "id": "12_spinel",      "name": "Spinel Chrono Harvester",        "dmg": 4700.0,  "rate": 0.09,  "price": 3500000000.0 },
-	{ "id": "13_uranium",     "name": "Uranium Chrono Harvester",       "dmg": 7400.0,  "rate": 0.08,  "price": 25000000000.0 },
-	{ "id": "14_moonstone",   "name": "Moonstone Chrono Harvester",     "dmg": 11800.0, "rate": 0.07,  "price": 180000000000.0 },
-	{ "id": "15_onyx",        "name": "Onyx Chrono Harvester",          "dmg": 19000.0, "rate": 0.06,  "price": 1500000000000.0 }
+	{ "id": "01_shoddy",      "name": "Shoddy Chrono Harvester",        "dmg": 18.0,    "rate": 0.20,  "price": 0.0 },
+	{ "id": "02_copper",      "name": "Copper Chrono Harvester",        "dmg": 31.5,   "rate": 0.19,  "price": 470.0 },
+	{ "id": "03_iron",        "name": "Iron Chrono Harvester",          "dmg": 45.0,   "rate": 0.18,  "price": 670.0 },
+	{ "id": "04_sapphire",    "name": "Sapphire Chrono Harvester",      "dmg": 90.0,   "rate": 0.17,  "price": 1360.0 },
+	{ "id": "05_emerald",     "name": "Emerald Chrono Harvester",       "dmg": 135.0,   "rate": 0.16,  "price": 2030.0 },
+	{ "id": "06_silver",      "name": "Silver Chrono Harvester",        "dmg": 450.0,   "rate": 0.15,  "price": 9430.0 },
+	{ "id": "07_amethyst",    "name": "Amethyst Chrono Harvester",      "dmg": 1350.0,   "rate": 0.14,  "price": 28300.0 },
+	{ "id": "08_gold",        "name": "Gold Chrono Harvester",          "dmg": 4500.0,   "rate": 0.13,  "price": 94400.0 },
+	{ "id": "09_ruby",        "name": "Ruby Chrono Harvester",          "dmg": 13500.0,  "rate": 0.12,  "price": 283000.0 },
+	{ "id": "10_diamond",     "name": "Diamond Chrono Harvester",       "dmg": 90000.0,  "rate": 0.11,  "price": 2360000.0 },
+	{ "id": "11_pinkdiamond", "name": "Pink Diamond Chrono Harvester",  "dmg": 225000.0,  "rate": 0.10,  "price": 6700000.0 },
+	{ "id": "12_spinel",      "name": "Spinel Chrono Harvester",        "dmg": 22500000.0,  "rate": 0.09,  "price": 670000000.0 },
+	{ "id": "13_uranium",     "name": "Uranium Chrono Harvester",       "dmg": 2.25e+11,  "rate": 0.08,  "price": 6.7e+12 },
+	{ "id": "14_moonstone",   "name": "Moonstone Chrono Harvester",     "dmg": 2.25e+16, "rate": 0.07,  "price": 6.7e+17 },
+	{ "id": "15_onyx",        "name": "Onyx Chrono Harvester",          "dmg": 2.25e+24, "rate": 0.06,  "price": 6.7e+25 }
 ]
 
 func _load_image_texture(path: String) -> ImageTexture:
@@ -48,7 +48,7 @@ func _register_weapon_tiers() -> void:
 		var item = item_script.new()
 		item.itemID = "chrono_drill_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Temporal excavation harvester.\nHigh-speed chronometric strikes trigger Stasis Shockwaves every 10th hit.\nDamage: %d | Strike Cycle: %.2fs" % [int(t["dmg"]), float(t["rate"])]
+		item.itemDescription = "Temporal excavation harvester.\nHigh-speed chronometric strikes trigger Stasis Shockwaves every 10th hit.\nDamage: %s | Strike Cycle: %.2fs" % [_fmt_num(float(t["dmg"])), float(t["rate"])]
 
 		var tex_path := "res://mods-unpacked/gareth-chrono_industrialist_mod/textures/chrono_drill_%s.png" % t["id"]
 		item.itemTexture = _load_image_texture(tex_path)
@@ -96,3 +96,13 @@ func _register_profession() -> void:
 
 	pm.all_professions[107] = { "profession": p, "is_unlocked": true }
 	ModLoaderLog.info("Chrono-Industrialist Class (ID 107) registered cleanly.", MOD_DIR)
+
+func _fmt_num(val: float) -> String:
+	if val < 1000.0:
+		return "%.0f" % val
+	const SUFFIXES: Array[String] = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
+	var tier: int = int(floor(log(val) / log(1000.0)))
+	if tier < SUFFIXES.size():
+		return "%.2f%s" % [val / pow(1000.0, float(tier)), SUFFIXES[tier]]
+	var exp10: int = int(floor(log(val) / log(10.0)))
+	return "%.2fe+%d" % [val / pow(10.0, float(exp10)), exp10]

@@ -10,8 +10,8 @@ Emergency ore teleportation beacon (F6/G), auto-ladders, infinite platforms, exp
 [*] [b]gareth-more_inventory_slots_mod[/b] (v1.1.0) - Adds Tiers 4 through 10 of inventory slot expansions with exponentially scaling capacities (+20 to +250 slots) and prices, inserted directly after Slot 3.
 [*] [b]gareth-more_inventory_stacks_mod[/b] (v1.2.0) - Adds Tiers 7 through 16 of inventory stack upgrades using float-safe IncreaseStackSizeFloat (fixes negative int64 overflow past 9e+18 and auto-repairs existing saves).
 [*] [b]gareth-chest_variance_mod[/b] (v1.1.0) - Dynamic chest tier variance, weighted class weapon seeding, and dangerous booby-trap explosions.
-[*] [b]gareth-elemental_transmutation_mod[/b] (v1.2.0) - Destroying burned or poisoned tiles transmutes them into bonus cash payouts and localized thermal bursts (recursion-safe, zero log spam).
-[*] [b]gareth-prospectors_beacon_mod[/b] (v1.2.0) - Periodic acoustic beacon pulses near the player to chip surrounding subterranean strata (zero log spam).
+[*] [b]gareth-elemental_transmutation_mod[/b] (v1.3.0) - Destroying burned or poisoned tiles transmutes them into bonus cash payouts and localized thermal bursts (recursion-safe, zero log spam).
+[*] [b]gareth-prospectors_beacon_mod[/b] (v1.3.0) - Periodic acoustic beacon pulses near the player to chip surrounding subterranean strata (zero log spam).
 [*] [b]gareth-game_speed_mod[/b] (v1.0.0) - Adjust game simulation speed (0.5x, 0.75x, 1.0x, 1.5x, 2.0x) via on-screen HUD or hotkeys ([ / ]), plus emergency day finish (F8).
 [*] [b]gareth-hardware_booster_mod[/b] (v2.0.0) - Real Godot 4 performance engine: stratum-indexed multi-threaded chunk generation (WorkerThreadPool), batched wet/poison/fire overlays, O(1) loot drop merging, ItemPickup2 physics sleep & chunkloader cleanup, throttled chunk scanning, capped miner search radius, and frame-budgeted mega-bombs.
 [/list]

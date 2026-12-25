@@ -129,7 +129,10 @@ func _physics_process(delta: float) -> void:
 
 func _perform_weapon_strike() -> void:
     var aoe: int = int(worker_def.get("aoe", 2))
-    var total_dmg: float = float(worker_def.get("dmg", 25.0)) * float(stacked_count)
+    var emp_mult: float = 1.0
+    if Gvars and ("passives" in Gvars) and Gvars.passives:
+        emp_mult += float(Gvars.passives.employee_miner_damage)
+    var total_dmg: float = float(worker_def.get("dmg", 25.0)) * float(stacked_count) * emp_mult
     var style: String = str(worker_def.get("style", "melee"))
     var col: Color = worker_def.get("color", Color.WHITE)
 
