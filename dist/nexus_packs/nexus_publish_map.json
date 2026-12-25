@@ -364,5 +364,17 @@
                                        "version":  "2.5.0",
                                        "nexus_mod_id":  34,
                                        "nexus_file_id":  0
-                                   }
+                                   },
+    "gareth-controller_support_mod":  {
+                                          "pack":  "07_Mining_QoL_Logistics_And_Performance",
+                                          "version":  "1.0.0",
+                                          "nexus_mod_id":  34,
+                                          "nexus_file_id":  0
+                                      },
+    "gareth-multi_language_mod":  {
+                                      "pack":  "08_Universal_Multi_Language_Pack",
+                                      "version":  "1.0.0",
+                                      "nexus_mod_id":  0,
+                                      "nexus_file_id":  0
+                                  }
 }

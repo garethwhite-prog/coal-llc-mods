@@ -1,0 +1,35 @@
+[size=4][b]Coal LLC — Universal Language Pack (28 Languages)[/b][/size]
+Live multi-language translation suite for [b]Coal LLC[/b] (v1.4.1.1 / Godot ModLoader 7.0.1) supporting [b]28 world languages out of the box[/b], with zero required dependencies!
+
+[size=3][b]28 Built-In Languages[/b][/size]
+English (Original) • Deutsch (German) • Français (French) • Español (Spanish) • Português (Portuguese) • Italiano (Italian) • Nederlands (Dutch) • Polski (Polish) • Русский (Russian) • Українська (Ukrainian) • Türkçe (Turkish) • Čeština (Czech) • Svenska (Swedish) • Dansk (Danish) • Norsk (Norwegian) • Suomi (Finnish) • Magyar (Hungarian) • Română (Romanian) • Ελληνικά (Greek) • 日本語 (Japanese) • 한국어 (Korean) • 简体中文 (Simplified Chinese) • 繁體中文 (Traditional Chinese) • Tiếng Việt (Vietnamese) • Bahasa Indonesia (Indonesian) • ไทย (Thai) • العربية (Arabic) • हिन्दी (Hindi)
+
+[size=3][b]Key Features[/b][/size]
+[list]
+[*] [b]Instant Live Switching (Settings -> Language):[/b] Switch between all 28 languages in real time without restarting the game — original English text is preserved losslessly so switching back is instant.
+[*] [b]Smart Compositional Item Engine (400+ Items):[/b] Translates menus, HUD, quotas, shops, settings, professions, maps, dynamic counters ([i]Cash, Day, Quota, Progress, Total[/i]), and automatically composes 18 material tiers x 26 weapon/tool/ore nouns across vanilla and modded equipment!
+[*] [b]Automatic Unicode System Font Fallbacks:[/b] Registers OS font fallbacks onto Coal LLC's global theme so Cyrillic, Greek, Japanese, Korean, Simplified/Traditional Chinese, Thai, Arabic, and Hindi render crisply with zero missing-glyph boxes.
+[*] [b]Community-Extensible Open JSON System:[/b] Click [i]"Export Editable Language Template JSON"[/i] in Settings -> Language to drop custom overrides or brand-new languages directly into [code]user://coal_llc_translations/[/code].
+[*] [b]100% Standalone & Zero Lag:[/b] No other mods required, memoized O(1) string cache, works seamlessly alongside all Gareth suite packs and Der-Floh mods.
+[/list]
+
+[size=3][b]Installation (Vortex or Manual)[/b][/size]
+[list=1]
+[*]Install [b]Godot ModLoader 7.0.1[/b] for Coal LLC.
+[*]Install via [b]Vortex[/b] (using Der-Floh's Coal LLC Support extension) or place [code]gareth-multi_language_mod.zip[/code] inside [code]<Coal LLC>\Coal LLC\mods\[/code].
+[*]Open [b]Settings -> Language[/b] in-game and pick your language!
+[/list]
+
+[size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
+AI coding and translation assistance was used for initial GDScript scaffolding and draft multi-language dictionaries across all 28 locales. All files are open JSON and community refinements are warmly welcomed via [code]user://coal_llc_translations/[/code] or GitHub PRs.
+
+[size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics, Performance, Controller & HD Visual Overhaul[/b][/url]
+[/list]

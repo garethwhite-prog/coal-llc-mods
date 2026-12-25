@@ -89,7 +89,8 @@ All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All
         <img src="docs/media/pack_07_qol_performance.jpg" alt="Pack 07: Mining QoL, Logistics & Performance" width="60%" />
       </a>
       <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL, Logistics &amp; Performance</a></h3>
-      <p><b>12 mods:</b> Hardware Multi-Thread &amp; High-RAM Booster v2.2, Coal LLC Remastered HD Graphics &amp; GPU Overhaul v2.0, Emergency Ore Deposit v1.2 (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
+      <p><b>13 mods:</b> Hardware Multi-Thread &amp; High-RAM Booster v2.2, Coal LLC Remastered HD Graphics &amp; GPU Overhaul v2.5, Full Twin-Stick Controller &amp; Steam Deck Support v1.0, Emergency Ore Deposit v1.2 (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
+      <p><b>+ Standalone Pack 08:</b> <b>Universal Language Pack (28 Languages)</b> — Live translation switcher, 400+ compositional item translations, automatic Unicode CJK/Cyrillic/Arabic/Hindi font fallbacks, and open community JSON overrides.</p>
     </td>
   </tr>
 </table>

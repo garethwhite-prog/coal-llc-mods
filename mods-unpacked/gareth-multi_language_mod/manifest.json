@@ -1,0 +1,37 @@
+{
+	"name": "multi_language_mod",
+	"namespace": "gareth",
+	"version_number": "1.0.0",
+	"description": "Coal LLC Universal Language Pack — Live multi-language localization supporting 28 world languages out of the box (German, French, Spanish, Portuguese, Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Czech, Swedish, Danish, Norwegian, Finnish, Hungarian, Romanian, Greek, Japanese, Korean, Simplified & Traditional Chinese, Vietnamese, Indonesian, Thai, Arabic, Hindi, English), compositional equipment/ore translation (400+ items), Unicode CJK/Cyrillic/Arabic system font fallbacks, live Settings -> Language switcher, and open community JSON overrides.",
+	"website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"display_name": "Universal Multi-Language Pack (28 Languages)",
+			"authors": [
+				"Gareth White"
+			],
+			"optional_dependencies": [
+				"gareth-mod_manager_mod"
+			],
+			"compatible_game_version": [
+				"1.4.1.1"
+			],
+			"compatible_mod_loader_version": [
+				"7.0.1"
+			],
+			"incompatibilities": [],
+			"load_before": [],
+			"tags": [
+				"Translation",
+				"Localization",
+				"Languages",
+				"Accessibility",
+				"UI"
+			],
+			"config_schema": {},
+			"description_rich": "",
+			"image": null
+		}
+	}
+}
