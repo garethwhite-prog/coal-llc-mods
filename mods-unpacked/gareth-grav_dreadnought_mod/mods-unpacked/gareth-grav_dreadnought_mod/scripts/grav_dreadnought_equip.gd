@@ -19,6 +19,8 @@ const ORBIT_SPEED: float = 3.8
 func start(player, item):
 	if "tool" in player and player.tool:
 		player.tool.visible = false
+	if "equipped_item_sprite" in player and player.equipped_item_sprite:
+		player.equipped_item_sprite.visible = false
 
 	if ResourceLoader.exists("res://assets/sound/sound effects/gun.wav"):
 		audio_player = AudioStreamPlayer2D.new()
@@ -28,7 +30,7 @@ func start(player, item):
 	weapon_visual = Sprite2D.new()
 	weapon_visual.texture = item.itemTexture
 	weapon_visual.offset = Vector2(8, 0)
-	weapon_visual.position = Vector2(4, 2)
+	weapon_visual.position = Vector2(4, -5)
 	weapon_visual.visible = true
 	player.add_child(weapon_visual)
 	_is_using = false
@@ -151,11 +153,8 @@ func _update_orbiting_shells(player, delta: float) -> void:
 
 		var collided: bool = false
 		if tilemap:
-			var local_pos: Vector2 = tilemap.to_local(shell_pos)
-			var cell: Vector2i = tilemap.local_to_map(local_pos)
+			var cell: Vector2i = tilemap.local_to_map(shell_pos)
 			if tilemap.is_tile_breakable(cell):
-				if tilemap.has_method("damageTile"):
-					tilemap.damageTile(shell_pos, eff_dmg)
 				if tilemap.has_method("damageTileCoords"):
 					tilemap.damageTileCoords(cell, eff_dmg)
 				_spawn_kinetic_burst(player, shell_pos)
@@ -174,14 +173,17 @@ func _spawn_kinetic_burst(player: Node2D, at_pos: Vector2) -> void:
 	var ring := Line2D.new()
 	ring.top_level = true
 	ring.z_index = 50
+	ring.global_position = at_pos
 	ring.width = 3.0
 	ring.default_color = Color(0.65, 1.0, 0.25, 0.95)
 	for i in range(13):
 		var ang: float = float(i) * TAU / 12.0
-		ring.add_point(at_pos + Vector2(cos(ang), sin(ang)) * 6.0)
+		ring.add_point(Vector2(cos(ang), sin(ang)) * 6.0)
 	parent.add_child(ring)
 
 	var tween = parent.create_tween()
+	tween.set_parallel(true)
 	tween.tween_property(ring, "scale", Vector2(2.4, 2.4), 0.10)
 	tween.tween_property(ring, "modulate:a", 0.0, 0.10)
+	tween.set_parallel(false)
 	tween.tween_callback(ring.queue_free)

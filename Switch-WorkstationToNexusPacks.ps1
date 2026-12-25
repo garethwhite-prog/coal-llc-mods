@@ -16,6 +16,17 @@ $running = Get-Process | Where-Object { $_.ProcessName -match '^Coal' }
 if ($running) {
     throw "Coal LLC is currently running (PID $($running.Id)). Please close Coal LLC before switching mod packs!"
 }
+if (Test-Path $modsDir) {
+    $probeZip = Get-ChildItem $modsDir -Filter "*.zip" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($probeZip) {
+        try {
+            $testStream = [System.IO.File]::Open($probeZip.FullName, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+            $testStream.Dispose()
+        } catch {
+            throw "Coal LLC is currently open and locking $($probeZip.Name). Please close Coal LLC first, then re-run Switch-WorkstationToNexusPacks.ps1!"
+        }
+    }
+}
 
 function Clear-HookCache {
     if (Test-Path $hooksZip) {

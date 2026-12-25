@@ -13,6 +13,8 @@ var audio_player: AudioStreamPlayer2D = null
 func start(player, item):
 	if "tool" in player and player.tool:
 		player.tool.visible = false
+	if "equipped_item_sprite" in player and player.equipped_item_sprite:
+		player.equipped_item_sprite.visible = false
 
 	if ResourceLoader.exists("res://assets/sound/sound effects/SwordThud.wav"):
 		audio_player = AudioStreamPlayer2D.new()
@@ -22,7 +24,7 @@ func start(player, item):
 	weapon_visual = Sprite2D.new()
 	weapon_visual.texture = item.itemTexture
 	weapon_visual.offset = Vector2(0, -4)
-	weapon_visual.position = Vector2(4, 2)
+	weapon_visual.position = Vector2(4, -5)
 	weapon_visual.visible = true
 	player.add_child(weapon_visual)
 	_is_using = false
@@ -100,15 +102,17 @@ func _trigger_singularity_implosion(player) -> void:
 				if tilemap.is_tile_breakable(cell):
 					tilemap.damageTileCoords(cell, eff_dmg)
 
-	var items = player.get_tree().get_nodes_in_group("pickups")
-	for item_node in items:
-		if is_instance_valid(item_node) and "global_position" in item_node:
-			if (item_node.global_position - center_pos).length() <= (eff_rad * 24.0):
-				var pull_dir = (p_pos - item_node.global_position).normalized()
-				if "velocity" in item_node:
-					item_node.velocity += pull_dir * 320.0
-				else:
-					item_node.global_position += pull_dir * 12.0
+	var mine = player.get_parent()
+	if is_instance_valid(mine):
+		var ld = mine.find_child("LootDrops", true, false)
+		if is_instance_valid(ld):
+			var pull_r: float = eff_rad * 26.0
+			for item_node in ld.get_children():
+				if is_instance_valid(item_node) and (item_node is RigidBody2D):
+					var rb := item_node as RigidBody2D
+					if (rb.global_position - center_pos).length() <= pull_r:
+						var pull_dir: Vector2 = (p_pos - rb.global_position).normalized()
+						rb.linear_velocity = rb.linear_velocity * 0.35 + pull_dir * 260.0
 
 	_spawn_singularity_visual(player, center_pos, eff_rad * 14.0)
 
@@ -118,12 +122,15 @@ func _spawn_singularity_visual(player: Node2D, at_pos: Vector2, max_radius: floa
 		parent = player
 
 	var ring := Line2D.new()
+	ring.top_level = true
+	ring.z_index = 50
+	ring.global_position = at_pos
 	ring.width = 3.5
 	ring.default_color = Color(0.7, 0.2, 0.95, 0.95)
 	var segs: int = 18
 	for i in range(segs + 1):
 		var ang: float = float(i) * TAU / float(segs)
-		ring.add_point(at_pos + Vector2(cos(ang), sin(ang)) * max_radius)
+		ring.add_point(Vector2(cos(ang), sin(ang)) * max_radius)
 	parent.add_child(ring)
 
 	var tween = parent.create_tween()

@@ -93,6 +93,55 @@ static func refresh_live_inventories(enabled: bool) -> void:
 							if hd_tex != null:
 								inv_item.item.itemTexture = hd_tex
 
+static func normalize_pickup_sprites(pickup_obj) -> void:
+	if not is_instance_valid(pickup_obj) or not ("sprites" in pickup_obj):
+		return
+	for spr in pickup_obj.sprites:
+		if not is_instance_valid(spr) or not (spr is Sprite2D):
+			continue
+		var s := spr as Sprite2D
+		if not s.has_meta("hd_base_scale"):
+			s.set_meta("hd_base_scale", s.scale)
+		var base_sc: Vector2 = s.get_meta("hd_base_scale")
+		var tex: Texture2D = s.texture
+		if tex != null:
+			var max_dim: int = maxi(tex.get_width(), tex.get_height())
+			if max_dim > 22:
+				var factor: float = 16.0 / float(max_dim)
+				s.scale = base_sc * factor
+				s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			else:
+				s.scale = base_sc
+				s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+static func normalize_all_mine_pickups(mine: Node) -> void:
+	if not is_instance_valid(mine):
+		return
+	for child in mine.find_children("*", "RigidBody2D", true, false):
+		if "sprites" in child and "pickupItem" in child:
+			normalize_pickup_sprites(child)
+
+static func normalize_player_equipped_sprite(player_obj) -> void:
+	if not is_instance_valid(player_obj) or not ("equipped_item_sprite" in player_obj):
+		return
+	var s = player_obj.equipped_item_sprite
+	if not is_instance_valid(s) or not (s is Sprite2D):
+		return
+	var spr := s as Sprite2D
+	if not spr.has_meta("hd_base_scale"):
+		spr.set_meta("hd_base_scale", spr.scale)
+	var base_sc: Vector2 = spr.get_meta("hd_base_scale")
+	var tex: Texture2D = spr.texture
+	if tex != null:
+		var max_dim: int = maxi(tex.get_width(), tex.get_height())
+		if max_dim > 28:
+			var factor: float = 18.0 / float(max_dim)
+			spr.scale = base_sc * factor
+			spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		else:
+			spr.scale = base_sc
+			spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
 static func _apply_ores(enabled: bool) -> void:
 	for res_path in ORE_MAP.keys():
 		if not ResourceLoader.exists(res_path):

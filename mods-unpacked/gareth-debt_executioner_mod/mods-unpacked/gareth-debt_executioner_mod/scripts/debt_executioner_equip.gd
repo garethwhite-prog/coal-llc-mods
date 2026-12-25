@@ -17,6 +17,8 @@ func start(player, item):
 
 	if "tool" in player and player.tool:
 		player.tool.visible = false
+	if "equipped_item_sprite" in player and player.equipped_item_sprite:
+		player.equipped_item_sprite.visible = false
 
 	if ResourceLoader.exists("res://assets/sound/sound effects/gun.wav"):
 		audio_player = AudioStreamPlayer2D.new()
@@ -26,7 +28,7 @@ func start(player, item):
 	weapon_visual = Sprite2D.new()
 	weapon_visual.texture = item.itemTexture
 	weapon_visual.offset = Vector2(8, 0)
-	weapon_visual.position = Vector2(4, 2)
+	weapon_visual.position = Vector2(4, -5)
 	weapon_visual.visible = true
 	player.add_child(weapon_visual)
 	_is_using = false
@@ -118,8 +120,6 @@ func _discharge_minigun(player) -> void:
 	_spawn_tracer(player, muzzle_pos, hit_pos)
 
 	if hit_cell != null:
-		if tilemap.has_method("damageTile"):
-			tilemap.damageTile(hit_pos, eff_dmg)
 		if tilemap.has_method("damageTileCoords"):
 			tilemap.damageTileCoords(hit_cell, eff_dmg)
 		_spawn_spark(player, hit_pos)
@@ -149,11 +149,12 @@ func _spawn_spark(player: Node2D, at_pos: Vector2) -> void:
 	var spark := Line2D.new()
 	spark.top_level = true
 	spark.z_index = 51
+	spark.global_position = at_pos
 	spark.width = 2.5
 	spark.default_color = Color(1.0, 0.9, 0.4, 0.95)
 	for i in range(5):
 		var ang: float = float(i) * TAU / 4.0
-		spark.add_point(at_pos + Vector2(cos(ang), sin(ang)) * 4.0)
+		spark.add_point(Vector2(cos(ang), sin(ang)) * 4.0)
 	parent.add_child(spark)
 	var tween = parent.create_tween()
 	tween.tween_property(spark, "scale", Vector2(1.8, 1.8), 0.06)

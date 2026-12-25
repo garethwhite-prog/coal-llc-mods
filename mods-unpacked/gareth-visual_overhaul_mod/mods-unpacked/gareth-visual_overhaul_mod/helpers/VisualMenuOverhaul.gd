@@ -269,19 +269,21 @@ static func apply_mine_sky_panorama(mine: Node) -> void:
 			hd_layer.add_child(spr)
 
 			pb.add_child(hd_layer)
-			# Place AFTER Parallax2D10/Parallax2D9 (underground stone layers) so painted sky is visible above ground on Funnel/Standard/all maps!
+			# Place AFTER BOTH Parallax2D10 and Parallax2D9 (underground stone layers) so painted sky is visible above ground on Sparse/SkyMine/Funnel/all maps!
 			var idx_under: int = 0
-			var p9 = pb.get_node_or_null("Parallax2D9")
-			if is_instance_valid(p9):
-				idx_under = p9.get_index() + 1
-			pb.move_child(hd_layer, idx_under)
+			for under_name in ["Parallax2D10", "Parallax2D9"]:
+				var pu = pb.get_node_or_null(under_name)
+				if is_instance_valid(pu):
+					idx_under = maxi(idx_under, pu.get_index() + 1)
+			pb.move_child(hd_layer, mini(idx_under, pb.get_child_count() - 1))
 			hd_layer.z_index = 0
 		hd_layer.visible = true
 	elif is_instance_valid(hd_layer):
 		hd_layer.visible = false
 
-	# Upgrade surface Miner's Cottage & Coal Stockpile Depot with Nano Banana HD sprites!
+	# Upgrade surface Miner's Cottage, Stockpile, Caravan, Doghouse, Mushroom, Trees & HUD Stopwatch!
 	_apply_surface_hd_props(mine, enable_hd)
+	_apply_surface_hd_props.call_deferred(mine, enable_hd)
 
 static func _apply_surface_hd_props(mine: Node, enable_hd: bool) -> void:
 	var depot_tex: Texture2D = ASSETS.get_texture("hd_coal_depot.png") if enable_hd else null
@@ -336,14 +338,40 @@ static func _apply_surface_hd_props(mine: Node, enable_hd: bool) -> void:
 					s.scale = s.get_meta("hd_orig_scale")
 					s.offset = s.get_meta("hd_orig_offset")
 					s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			elif "EmployeeHouse.png" in rpath or s.has_meta("hd_is_caravan"):
+			elif "EmployeeHouse.png" in rpath or "house_03.png" in rpath or s.has_meta("hd_is_caravan"):
 				_swap_world_prop(s, "hd_is_caravan", caravan_tex, 88.0, -0.06, enable_hd)
 			elif "house_dog.png" in rpath or s.has_meta("hd_is_dog"):
 				_swap_world_prop(s, "hd_is_dog", dog_tex, 58.0, -0.08, enable_hd)
 			elif "house_mushroom.png" in rpath or s.has_meta("hd_is_mush"):
 				_swap_world_prop(s, "hd_is_mush", mush_tex, 78.0, -0.08, enable_hd)
-			elif ("BigTree" in rpath or "simpleTree.png" in rpath or "simpleMediumTree.png" in rpath or s.has_meta("hd_is_tree")) and not ("Dead" in rpath or "Dying" in rpath):
+			elif ("BigTree" in rpath or "simpleTree" in rpath or "simpleMediumTree" in rpath or s.has_meta("hd_is_tree")) and not ("Dead" in rpath or "Dying" in rpath):
 				_swap_world_prop(s, "hd_is_tree", tree_tex, 64.0, -0.10, enable_hd)
+
+	# Also upgrade HUD Stopwatch face if present
+	var watch_tex: Texture2D = ASSETS.get_texture("props/hd_stopwatch_face.png") if enable_hd else null
+	if watch_tex != null or not enable_hd:
+		var gui_root: Node = Game.gui if (Game and "gui" in Game and is_instance_valid(Game.gui)) else mine
+		for tr_node in gui_root.find_children("*", "TextureRect", true, false):
+			var tr := tr_node as TextureRect
+			if not is_instance_valid(tr) or not tr.texture:
+				continue
+			var tr_path: String = str(tr.texture.resource_path)
+			if "stopwatch_face.png" in tr_path or tr.has_meta("hd_is_stopwatch"):
+				if not tr.has_meta("hd_is_stopwatch"):
+					tr.set_meta("hd_is_stopwatch", true)
+					tr.set_meta("hd_orig_tex", tr.texture)
+					tr.set_meta("hd_orig_expand", tr.expand_mode)
+					tr.set_meta("hd_orig_stretch", tr.stretch_mode)
+				if enable_hd and watch_tex != null:
+					tr.texture = watch_tex
+					tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+					tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+					tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				elif not enable_hd:
+					tr.texture = tr.get_meta("hd_orig_tex")
+					tr.expand_mode = int(tr.get_meta("hd_orig_expand"))
+					tr.stretch_mode = int(tr.get_meta("hd_orig_stretch"))
+					tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 static func _swap_world_prop(s: Sprite2D, tag: String, hd_tex: Texture2D, target_w: float, y_off_ratio: float, enable_hd: bool) -> void:
 	if not s.has_meta(tag):

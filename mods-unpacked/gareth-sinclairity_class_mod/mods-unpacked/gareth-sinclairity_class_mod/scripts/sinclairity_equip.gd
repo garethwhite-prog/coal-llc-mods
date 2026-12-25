@@ -14,11 +14,13 @@ var _hue: float = 0.0
 func start(player, item):
 	if "tool" in player and player.tool:
 		player.tool.visible = false
+	if "equipped_item_sprite" in player and player.equipped_item_sprite:
+		player.equipped_item_sprite.visible = false
 
 	weapon_visual = Sprite2D.new()
 	weapon_visual.texture = item.itemTexture
 	weapon_visual.offset = Vector2(8, 0)
-	weapon_visual.position = Vector2(3, 2)
+	weapon_visual.position = Vector2(3, -5)
 	weapon_visual.visible = true
 	player.add_child(weapon_visual)
 
@@ -128,8 +130,6 @@ func _process_prismatic_beam(player, delta) -> void:
 
 	if hit_cell != null:
 		var eff_dmg: float = damage * (1.0 + _get_passive_stat("sinclair_melt_damage")) * delta * 60.0
-		if tilemap.has_method("damageTile"):
-			tilemap.damageTile(hit_pos, eff_dmg)
 		if tilemap.has_method("damageTileCoords"):
 			tilemap.damageTileCoords(hit_cell, eff_dmg)
 		_spawn_melt_spark(player, hit_pos, beam_col)
@@ -141,11 +141,12 @@ func _spawn_melt_spark(player: Node2D, at_pos: Vector2, col: Color) -> void:
 	var spark := Line2D.new()
 	spark.top_level = true
 	spark.z_index = 51
+	spark.global_position = at_pos
 	spark.width = 3.0
 	spark.default_color = col
 	for i in range(7):
 		var ang: float = float(i) * TAU / 6.0
-		spark.add_point(at_pos + Vector2(cos(ang), sin(ang)) * 4.0)
+		spark.add_point(Vector2(cos(ang), sin(ang)) * 4.0)
 	parent.add_child(spark)
 	var tween = parent.create_tween()
 	tween.tween_property(spark, "scale", Vector2(2.0, 2.0), 0.08)

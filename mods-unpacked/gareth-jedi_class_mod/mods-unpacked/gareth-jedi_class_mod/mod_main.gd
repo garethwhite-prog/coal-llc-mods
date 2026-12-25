@@ -6,7 +6,7 @@ var starter_weapon = null
 var all_saber_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Energy Saber",        "dmg": 22.0,    "reach": 28.0, "rate": 0.28, "price": 0.0 },
+	{ "id": "01_shoddy",      "name": "Shoddy Energy Saber",        "dmg": 22.0,    "reach": 28.0, "rate": 0.28, "price": 150.0 },
 	{ "id": "02_copper",      "name": "Copper Energy Saber",        "dmg": 38.5,   "reach": 30.0, "rate": 0.26, "price": 470.0 },
 	{ "id": "03_iron",        "name": "Iron Energy Saber",          "dmg": 55.0,   "reach": 32.0, "rate": 0.25, "price": 670.0 },
 	{ "id": "04_sapphire",    "name": "Sapphire Energy Saber",      "dmg": 110.0,   "reach": 34.0, "rate": 0.24, "price": 1360.0 },

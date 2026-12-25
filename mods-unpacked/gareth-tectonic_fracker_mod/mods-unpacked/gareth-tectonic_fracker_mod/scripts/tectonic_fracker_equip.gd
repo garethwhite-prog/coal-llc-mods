@@ -13,6 +13,8 @@ var audio_player: AudioStreamPlayer2D = null
 func start(player, item):
 	if "tool" in player and player.tool:
 		player.tool.visible = false
+	if "equipped_item_sprite" in player and player.equipped_item_sprite:
+		player.equipped_item_sprite.visible = false
 
 	if ResourceLoader.exists("res://assets/sound/sound effects/SwordThud.wav"):
 		audio_player = AudioStreamPlayer2D.new()
@@ -22,7 +24,7 @@ func start(player, item):
 	weapon_visual = Sprite2D.new()
 	weapon_visual.texture = item.itemTexture
 	weapon_visual.offset = Vector2(10, 0)
-	weapon_visual.position = Vector2(2, 2)
+	weapon_visual.position = Vector2(4, -5)
 	weapon_visual.visible = true
 	player.add_child(weapon_visual)
 	_is_using = false
@@ -126,9 +128,9 @@ func _fire_seismic_pulse(player) -> void:
 	var queue: Array[Vector2i] = [hit_cell]
 	visited.append(hit_cell)
 
-	var target_atlas = null
-	if tilemap.has_method("get_cell_atlas_coords"):
-		target_atlas = tilemap.get_cell_atlas_coords(hit_cell)
+	var target_enum = null
+	if tilemap.has_method("get_tile_enum"):
+		target_enum = tilemap.get_tile_enum(hit_cell)
 
 	while queue.size() > 0 and visited.size() <= eff_limit:
 		var curr = queue.pop_front()
@@ -139,10 +141,9 @@ func _fire_seismic_pulse(player) -> void:
 			if not visited.has(neighbor):
 				visited.append(neighbor)
 				if tilemap.is_tile_breakable(neighbor):
-					var is_same_seam = true
-					if target_atlas != null and tilemap.has_method("get_cell_atlas_coords"):
-						var n_atlas = tilemap.get_cell_atlas_coords(neighbor)
-						is_same_seam = (n_atlas == target_atlas)
+					var is_same_seam: bool = true
+					if target_enum != null and tilemap.has_method("get_tile_enum"):
+						is_same_seam = (tilemap.get_tile_enum(neighbor) == target_enum)
 					if is_same_seam:
 						queue.append(neighbor)
 
@@ -152,6 +153,8 @@ func _spawn_acoustic_beam(player: Node2D, from_pos: Vector2, to_pos: Vector2) ->
 		parent = player
 
 	var beam := Line2D.new()
+	beam.top_level = true
+	beam.z_index = 49
 	beam.width = 6.0
 	beam.default_color = Color(0.2, 0.95, 1.0, 0.95)
 	beam.add_point(from_pos)
@@ -171,17 +174,20 @@ func _spawn_impact_ring(player: Node2D, at_pos: Vector2) -> void:
 		parent = player
 
 	var ring := Line2D.new()
+	ring.top_level = true
+	ring.z_index = 50
+	ring.global_position = at_pos
 	ring.width = 2.5
 	ring.default_color = Color(0.9, 1.0, 1.0, 0.9)
 	var segs: int = 16
 	for i in range(segs + 1):
 		var ang: float = float(i) * TAU / float(segs)
-		ring.add_point(at_pos + Vector2(cos(ang), sin(ang)) * 4.0)
+		ring.add_point(Vector2(cos(ang), sin(ang)) * 6.0)
 	parent.add_child(ring)
 
 	var tween = parent.create_tween()
 	tween.set_parallel(true)
-	tween.tween_property(ring, "scale", Vector2(3.5, 3.5), 0.16)
+	tween.tween_property(ring, "scale", Vector2(3.2, 3.2), 0.16)
 	tween.tween_property(ring, "modulate:a", 0.0, 0.16)
 	tween.set_parallel(false)
 	tween.tween_callback(ring.queue_free)

@@ -6,7 +6,7 @@ var starter_weapon = null
 var all_debt_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Enforcer Minigun",        "dmg": 14.0,   "rate": 0.09,  "price": 0.0 },
+	{ "id": "01_shoddy",      "name": "Shoddy Enforcer Minigun",        "dmg": 14.0,   "rate": 0.09,  "price": 150.0 },
 	{ "id": "02_copper",      "name": "Copper Enforcer Minigun",        "dmg": 24.5,   "rate": 0.085, "price": 658.0 },
 	{ "id": "03_iron",        "name": "Iron Enforcer Minigun",          "dmg": 35.0,   "rate": 0.08,  "price": 938.0 },
 	{ "id": "04_sapphire",    "name": "Sapphire Enforcer Minigun",      "dmg": 70.0,   "rate": 0.075, "price": 1904.0 },

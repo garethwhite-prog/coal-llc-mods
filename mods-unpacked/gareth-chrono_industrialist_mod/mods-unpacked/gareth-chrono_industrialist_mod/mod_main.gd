@@ -6,7 +6,7 @@ var starter_weapon = null
 var all_chrono_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Chrono Harvester",        "dmg": 18.0,    "rate": 0.20,  "price": 0.0 },
+	{ "id": "01_shoddy",      "name": "Shoddy Chrono Harvester",        "dmg": 18.0,    "rate": 0.18,  "price": 150.0 },
 	{ "id": "02_copper",      "name": "Copper Chrono Harvester",        "dmg": 31.5,   "rate": 0.19,  "price": 470.0 },
 	{ "id": "03_iron",        "name": "Iron Chrono Harvester",          "dmg": 45.0,   "rate": 0.18,  "price": 670.0 },
 	{ "id": "04_sapphire",    "name": "Sapphire Chrono Harvester",      "dmg": 90.0,   "rate": 0.17,  "price": 1360.0 },
@@ -53,7 +53,7 @@ func _register_weapon_tiers() -> void:
 		var item = item_script.new()
 		item.itemID = "chrono_drill_" + t["id"]
 		item.itemName = t["name"]
-		item.itemDescription = "Temporal excavation harvester.\nHigh-speed chronometric strikes trigger Stasis Shockwaves every 10th hit.\nDamage: %s | Strike Cycle: %.2fs" % [_fmt_num(float(t["dmg"])), float(t["rate"])]
+		item.itemDescription = "Temporal excavation harvester.\nGolden-cyan chronometric beam triggers Clockwork Stasis Fields, Temporal Echo aftershocks & Shift Time Rewind every 6th strike.\nDamage: %s | Strike Cycle: %.2fs" % [_fmt_num(float(t["dmg"])), float(t["rate"])]
 
 		var tex_path := "res://mods-unpacked/gareth-chrono_industrialist_mod/textures/chrono_drill_%s.png" % t["id"]
 		item.itemTexture = _load_image_texture(tex_path)
@@ -92,7 +92,7 @@ func _register_profession() -> void:
 	var prof_script = load("res://mods-unpacked/gareth-chrono_industrialist_mod/scripts/chrono_industrialist_profession.gd")
 	var p = prof_script.new()
 	p.profession_name = "Chrono-Industrialist"
-	p.description = "Temporal excavation engineer.\nHigh-speed chronometric strikes trigger Stasis Shockwaves every 10th hit.\nStarts with the Shoddy Chrono Harvester."
+	p.description = "Temporal excavation engineer.\nChronometric beam triggers Clockwork Stasis Fields, Temporal Echoes & Shift Clock Rewind every 6th hit.\nStarts with the Shoddy Chrono Harvester."
 
 	var icon_path := "res://mods-unpacked/gareth-chrono_industrialist_mod/textures/chrono_industrialist_icon.png"
 	var icon_tex = _load_image_texture(icon_path)

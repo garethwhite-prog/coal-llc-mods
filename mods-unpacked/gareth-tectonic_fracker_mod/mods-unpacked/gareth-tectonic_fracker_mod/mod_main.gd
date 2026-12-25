@@ -6,7 +6,7 @@ var starter_weapon = null
 var all_fracker_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Tectonic Fracker",        "dmg": 24.0,    "seam": 18,  "price": 0.0 },
+	{ "id": "01_shoddy",      "name": "Shoddy Tectonic Fracker",        "dmg": 24.0,    "seam": 18,  "price": 150.0 },
 	{ "id": "02_copper",      "name": "Copper Tectonic Fracker",        "dmg": 42.0,   "seam": 22,  "price": 470.0 },
 	{ "id": "03_iron",        "name": "Iron Tectonic Fracker",          "dmg": 60.0,   "seam": 26,  "price": 670.0 },
 	{ "id": "04_sapphire",    "name": "Sapphire Tectonic Fracker",      "dmg": 120.0,   "seam": 32,  "price": 1360.0 },

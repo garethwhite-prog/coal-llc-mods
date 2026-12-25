@@ -1,5 +1,5 @@
 {
-  "name": "gareth-deep_layer_weapons_mod",
+  "name": "deep_layer_weapons_mod",
   "namespace": "gareth",
   "version_number": "1.0.0",
   "description": "Injects extreme high-tier weapons into chests spawned deep in the earth (Stratum 50+).",

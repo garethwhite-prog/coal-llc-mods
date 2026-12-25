@@ -6,7 +6,7 @@ var starter_weapon = null
 var all_sinc_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Optical Emitter",        "dmg": 20.0,    "width": 6.0,  "price": 0.0 },
+	{ "id": "01_shoddy",      "name": "Shoddy Optical Emitter",        "dmg": 20.0,    "width": 6.0,  "price": 150.0 },
 	{ "id": "02_copper",      "name": "Copper Optical Emitter",        "dmg": 35.0,   "width": 7.0,  "price": 470.0 },
 	{ "id": "03_iron",        "name": "Iron Optical Emitter",          "dmg": 50.0,   "width": 8.0,  "price": 670.0 },
 	{ "id": "04_sapphire",    "name": "Sapphire Optical Emitter",      "dmg": 100.0,   "width": 9.0,  "price": 1360.0 },

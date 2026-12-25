@@ -589,6 +589,7 @@ func _process(delta: float) -> void:
 				var want_ui_m: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_ui_enabled
 				var want_art_m: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_art_enabled
 				ICON_REMASTER.apply_all.call_deferred(want_art_m)
+				ICON_REMASTER.normalize_all_mine_pickups.call_deferred(cur_node)
 				UI_THEME.enhance_ui_subtree.call_deferred(cur_node, want_ui_m)
 			else:
 				_tracked_mine = null
@@ -614,6 +615,8 @@ func _process(delta: float) -> void:
 		if _ui_scan_timer >= 0.45:
 			_ui_scan_timer = 0.0
 			UI_THEME.enhance_ui_subtree(_tracked_scene, true)
+			if is_instance_valid(_tracked_mine) and CFG.hd_art_enabled:
+				MENU_FX._apply_surface_hd_props(_tracked_mine, true)
 			# Hide MainMenu subtitle pill whenever ProfessionSelect / LevelSelect / submenus cover MainMenuScreen
 			var badge = _tracked_scene.get_node_or_null("RemasteredTitleSubtitle")
 			var mms = _tracked_scene.get_node_or_null("MainMenuScreen")

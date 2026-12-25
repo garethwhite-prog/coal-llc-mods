@@ -6,7 +6,7 @@ var starter_weapon = null
 var all_void_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Void Core",        "dmg": 26.0,   "rad": 3.5,  "price": 0.0 },
+	{ "id": "01_shoddy",      "name": "Shoddy Void Core",        "dmg": 26.0,   "rad": 3.5,  "price": 150.0 },
 	{ "id": "02_copper",      "name": "Copper Void Core",        "dmg": 45.5,   "rad": 3.8,  "price": 470.0 },
 	{ "id": "03_iron",        "name": "Iron Void Core",          "dmg": 65.0,   "rad": 4.2,  "price": 670.0 },
 	{ "id": "04_sapphire",    "name": "Sapphire Void Core",      "dmg": 130.0,   "rad": 4.6,  "price": 1360.0 },

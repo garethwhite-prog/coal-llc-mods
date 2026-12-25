@@ -6,7 +6,7 @@ var starter_weapon = null
 var all_dread_items: Array = []
 
 const TIER_DATA := [
-	{ "id": "01_shoddy",      "name": "Shoddy Dreadnought Cannon",        "dmg": 28.0,   "rate": 0.55,  "price": 0.0 },
+	{ "id": "01_shoddy",      "name": "Shoddy Dreadnought Cannon",        "dmg": 28.0,   "rate": 0.55,  "price": 150.0 },
 	{ "id": "02_copper",      "name": "Copper Dreadnought Cannon",        "dmg": 49.0,   "rate": 0.52,  "price": 517.0 },
 	{ "id": "03_iron",        "name": "Iron Dreadnought Cannon",          "dmg": 70.0,   "rate": 0.49,  "price": 737.0 },
 	{ "id": "04_sapphire",    "name": "Sapphire Dreadnought Cannon",      "dmg": 140.0,   "rate": 0.46,  "price": 1496.0 },
