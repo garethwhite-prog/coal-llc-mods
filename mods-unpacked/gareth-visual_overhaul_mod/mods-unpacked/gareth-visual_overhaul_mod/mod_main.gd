@@ -4,7 +4,7 @@ const MOD_ID := "gareth-visual_overhaul_mod"
 const CONTROLLER_SCRIPT := preload("res://mods-unpacked/gareth-visual_overhaul_mod/scripts/visual_overhaul_controller.gd")
 
 func _init() -> void:
-	ModLoaderLog.info("Initializing Coal LLC Remastered GPU Visual Overhaul v1.0.0...", MOD_ID)
+	ModLoaderLog.info("Initializing Coal LLC Remastered HD Graphics & GPU Overhaul v2.0.0...", MOD_ID)
 	ModLoaderMod.install_script_hooks(
 		"res://scenes/Interfaces/Menus/settings_2.gd",
 		"res://mods-unpacked/gareth-visual_overhaul_mod/extensions/scenes/Interfaces/Menus/settings_2.hooks.gd"

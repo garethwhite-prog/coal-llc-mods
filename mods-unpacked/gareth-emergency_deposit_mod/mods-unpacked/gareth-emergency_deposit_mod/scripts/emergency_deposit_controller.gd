@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
             _scene_check_timer = 1.0
             _cached_stockpile = _find_active_stockpile()
 
-    var in_mine: bool = is_instance_valid(_cached_stockpile)
+    var in_mine: bool = is_instance_valid(_cached_stockpile) and Game and ("current_node" in Game) and is_instance_valid(Game.current_node) and (Game.current_node is MineRegion)
     if _status_label and is_instance_valid(_status_label):
         _status_label.visible = in_mine
         if in_mine:

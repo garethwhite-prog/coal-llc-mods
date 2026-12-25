@@ -21,16 +21,18 @@ static var _loaded: bool = false
 static var active_controller: Node = null
 
 static var preset: int = PRESET_ULTRA
-static var bloom_intensity: float = 0.72
-static var atmosphere_strength: float = 0.68
-static var vignette_strength: float = 0.36
-static var saturation: float = 1.15
-static var contrast: float = 1.07
+static var bloom_intensity: float = 0.52
+static var atmosphere_strength: float = 0.65
+static var vignette_strength: float = 0.34
+static var saturation: float = 1.12
+static var contrast: float = 1.05
 static var headlamp_enabled: bool = true
-static var headlamp_energy: float = 1.10
+static var headlamp_energy: float = 1.00
 static var particles_enabled: bool = true
 static var shockwaves_enabled: bool = true
 static var sharp_pixel_aa: bool = true
+static var hd_art_enabled: bool = true
+static var hd_tilemap_shader: bool = true
 static var fps_cap: int = 144
 static var vsync: bool = false
 
@@ -50,16 +52,18 @@ static func ensure_loaded() -> void:
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return
 	preset = clampi(int(parsed.get("preset", PRESET_ULTRA)), 0, 3)
-	bloom_intensity = clampf(float(parsed.get("bloom_intensity", 0.72)), 0.0, 1.5)
-	atmosphere_strength = clampf(float(parsed.get("atmosphere_strength", 0.68)), 0.0, 1.0)
-	vignette_strength = clampf(float(parsed.get("vignette_strength", 0.36)), 0.0, 1.0)
-	saturation = clampf(float(parsed.get("saturation", 1.15)), 0.7, 1.5)
-	contrast = clampf(float(parsed.get("contrast", 1.07)), 0.8, 1.4)
+	bloom_intensity = clampf(float(parsed.get("bloom_intensity", 0.52)), 0.0, 1.5)
+	atmosphere_strength = clampf(float(parsed.get("atmosphere_strength", 0.65)), 0.0, 1.0)
+	vignette_strength = clampf(float(parsed.get("vignette_strength", 0.34)), 0.0, 1.0)
+	saturation = clampf(float(parsed.get("saturation", 1.12)), 0.7, 1.5)
+	contrast = clampf(float(parsed.get("contrast", 1.05)), 0.8, 1.4)
 	headlamp_enabled = bool(parsed.get("headlamp_enabled", true))
-	headlamp_energy = clampf(float(parsed.get("headlamp_energy", 1.10)), 0.0, 2.0)
+	headlamp_energy = clampf(float(parsed.get("headlamp_energy", 1.00)), 0.0, 2.0)
 	particles_enabled = bool(parsed.get("particles_enabled", true))
 	shockwaves_enabled = bool(parsed.get("shockwaves_enabled", true))
 	sharp_pixel_aa = bool(parsed.get("sharp_pixel_aa", true))
+	hd_art_enabled = bool(parsed.get("hd_art_enabled", true))
+	hd_tilemap_shader = bool(parsed.get("hd_tilemap_shader", true))
 	fps_cap = maxi(0, int(parsed.get("fps_cap", 144)))
 	vsync = bool(parsed.get("vsync", false))
 
@@ -76,6 +80,8 @@ static func save_config() -> void:
 		"particles_enabled": particles_enabled,
 		"shockwaves_enabled": shockwaves_enabled,
 		"sharp_pixel_aa": sharp_pixel_aa,
+		"hd_art_enabled": hd_art_enabled,
+		"hd_tilemap_shader": hd_tilemap_shader,
 		"fps_cap": fps_cap,
 		"vsync": vsync
 	}
@@ -88,42 +94,48 @@ static func apply_preset(new_preset: int, notify: bool = true) -> void:
 	preset = clampi(new_preset, 0, 3)
 	match preset:
 		PRESET_ULTRA:
-			bloom_intensity = 0.72
-			atmosphere_strength = 0.68
-			vignette_strength = 0.36
-			saturation = 1.15
-			contrast = 1.07
+			bloom_intensity = 0.52
+			atmosphere_strength = 0.65
+			vignette_strength = 0.34
+			saturation = 1.12
+			contrast = 1.05
 			headlamp_enabled = true
-			headlamp_energy = 1.10
+			headlamp_energy = 1.00
 			particles_enabled = true
 			shockwaves_enabled = true
 			sharp_pixel_aa = true
+			hd_art_enabled = true
+			hd_tilemap_shader = true
 			if fps_cap == 60:
 				fps_cap = 144
 		PRESET_HIGH:
-			bloom_intensity = 0.50
-			atmosphere_strength = 0.48
-			vignette_strength = 0.24
-			saturation = 1.10
-			contrast = 1.05
+			bloom_intensity = 0.38
+			atmosphere_strength = 0.45
+			vignette_strength = 0.22
+			saturation = 1.08
+			contrast = 1.04
 			headlamp_enabled = true
-			headlamp_energy = 0.90
+			headlamp_energy = 0.85
 			particles_enabled = true
 			shockwaves_enabled = true
 			sharp_pixel_aa = true
+			hd_art_enabled = true
+			hd_tilemap_shader = true
 			if fps_cap == 60:
 				fps_cap = 120
 		PRESET_CRISP_HD:
-			bloom_intensity = 0.32
-			atmosphere_strength = 0.18
-			vignette_strength = 0.08
-			saturation = 1.14
-			contrast = 1.06
+			bloom_intensity = 0.25
+			atmosphere_strength = 0.16
+			vignette_strength = 0.06
+			saturation = 1.10
+			contrast = 1.05
 			headlamp_enabled = true
-			headlamp_energy = 0.70
+			headlamp_energy = 0.65
 			particles_enabled = true
 			shockwaves_enabled = true
 			sharp_pixel_aa = true
+			hd_art_enabled = true
+			hd_tilemap_shader = true
 		PRESET_VANILLA_OFF:
 			bloom_intensity = 0.0
 			atmosphere_strength = 0.0
@@ -135,6 +147,8 @@ static func apply_preset(new_preset: int, notify: bool = true) -> void:
 			particles_enabled = false
 			shockwaves_enabled = false
 			sharp_pixel_aa = false
+			hd_art_enabled = false
+			hd_tilemap_shader = false
 			fps_cap = 60
 	save_config()
 	if notify:

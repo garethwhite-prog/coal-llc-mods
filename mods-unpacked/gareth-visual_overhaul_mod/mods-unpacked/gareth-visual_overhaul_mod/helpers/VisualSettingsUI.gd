@@ -35,7 +35,7 @@ static func build_graphics_tab(settings: Node) -> void:
 	margin.add_child(vbox)
 
 	var title := Label.new()
-	title.text = "Coal LLC Remastered — GPU Visual Overhaul"
+	title.text = "Coal LLC Remastered v2.0 — HD Graphics & GPU Overhaul"
 	title.add_theme_font_size_override("font_size", 20)
 	title.modulate = Color(0.45, 0.90, 1.0)
 	vbox.add_child(title)
@@ -156,6 +156,26 @@ static func build_graphics_tab(settings: Node) -> void:
 	)
 	vbox.add_child(shock_chk)
 
+	var hd_art_chk := CheckButton.new()
+	hd_art_chk.text = "HD Remastered Main Menu, Forged-Iron Logo & Seamless Alpine Sky Panorama"
+	hd_art_chk.button_pressed = CFG.hd_art_enabled
+	hd_art_chk.toggled.connect(func(pressed: bool):
+		CFG.hd_art_enabled = pressed
+		CFG.save_config()
+		CFG.notify_controller()
+	)
+	vbox.add_child(hd_art_chk)
+
+	var hd_tile_chk := CheckButton.new()
+	hd_tile_chk.text = "HD-2D TileMap 3D Bevel Relief & Crystalline Ore Shimmer Shader (GPU)"
+	hd_tile_chk.button_pressed = CFG.hd_tilemap_shader
+	hd_tile_chk.toggled.connect(func(pressed: bool):
+		CFG.hd_tilemap_shader = pressed
+		CFG.save_config()
+		CFG.notify_controller()
+	)
+	vbox.add_child(hd_tile_chk)
+
 	var sharp_chk := CheckButton.new()
 	sharp_chk.text = "HD-2D Crisp Ore Micro-Sharpening"
 	sharp_chk.button_pressed = CFG.sharp_pixel_aa
@@ -176,6 +196,8 @@ static func build_graphics_tab(settings: Node) -> void:
 		headlamp_chk.set_pressed_no_signal(CFG.headlamp_enabled)
 		particles_chk.set_pressed_no_signal(CFG.particles_enabled)
 		shock_chk.set_pressed_no_signal(CFG.shockwaves_enabled)
+		hd_art_chk.set_pressed_no_signal(CFG.hd_art_enabled)
+		hd_tile_chk.set_pressed_no_signal(CFG.hd_tilemap_shader)
 		sharp_chk.set_pressed_no_signal(CFG.sharp_pixel_aa)
 		fps_opt.selected = CFG.get_fps_index()
 	)

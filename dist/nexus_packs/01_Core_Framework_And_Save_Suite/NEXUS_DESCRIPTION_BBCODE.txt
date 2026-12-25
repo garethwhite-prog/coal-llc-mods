@@ -3,7 +3,7 @@ Foundational mod manager, settings tabs, multi-save profile manager, and career 
 
 [size=3][b]Included Mods (4)[/b][/size]
 [list]
-[*] [b]gareth-mod_manager_mod[/b] (v2.2.0) - Comprehensive Mod Store & Manager featuring multi-repository filtering, live name and author searches, accurate ModManifest author attribution, 9-category grouping, physical staging downloads, and integrated custom Title logo.
+[*] [b]gareth-mod_manager_mod[/b] (v2.2.1) - Comprehensive Mod Store & Manager featuring multi-repository filtering, live name and author searches, accurate ModManifest author attribution, 9-category grouping, physical staging downloads, and centered title plaque.
 [*] [b]gareth-mod_settings_mod[/b] (v1.1.0) - Settings compatibility bridge.
 [*] [b]gareth-multisave_mod[/b] (v2.2.0) - Multi-save slot manager with career progression restore and fullscreen pre-run mod selector.
 [*] [b]gareth-leaderboard_mod[/b] (v2.0.0) - Comprehensive all-time high scores and quest rewards leaderboard covering collectors, mortars, combat, and wealth.

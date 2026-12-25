@@ -26,7 +26,7 @@
 - **Stratum-Indexed Multi-Core Chunk Generation (`WorkerThreadPool`)**: Pre-indexes `GENERATIVE_TILES` by stratum (~12× fewer iterations per tile) and evaluates `FastNoiseLite.get_noise_3d()` in parallel across all logical CPU threads.
 - **Late-Game Hot-Path & Minigun Fixes (v2.1.0)**: Skips empty chunks in `apply_tile_effects()`, caps and pools `Bullet` nodes (sleeping idle bullets off physics ticks), prevents high-fire-rate miniguns from jamming (`cooldown_time` clamp with damage fold-over + watchdog), and throttles `QuestPoint` inventory polling from 60 Hz to 3 Hz.
 - **Batched Overlays, O(1) Loot Merging & Mega-Bombs**: Replaces per-tile Wet/Poison/Fire sprites with single-draw chunk overlays, merges stacked loot with physics sleep, removes dropped ore from `"chunkloaders"`, and budgets mega-bombs (`radius > 20`) across ticks.
-- **Coal LLC Remastered — Vulkan GPU Visual Overhaul (`gareth-visual_overhaul_mod` v1.0.0)**: Puts dedicated Vulkan GPUs to work with Forward+ HDR Bloom & ACES filmic tonemapping (world-only, HUD stays razor-sharp), depth-reactive subterranean color grading & miner headlamp flashlight shader, hardware `PointLight2D` lantern & blast flashes, GPU Compute atmospheric motes/embers/abyss starlight, blast shockwave refraction ripples, HD-2D ore micro-sharpening, and high-refresh FPS unlock (60–240/Unlimited + VSync) via **Settings → Graphics**.
+- **Coal LLC Remastered — HD Graphics & Vulkan GPU Overhaul (`gareth-visual_overhaul_mod` v2.0.0)**: Transforms vanilla visuals with Nano Banana HD painted Main Menu & Forged-Iron Crystal Logo, seamless HD alpine sky panorama, real-time GPU HD-2D TileMap 3D bevel relief & crystalline ore shimmer shader, Forward+ HDR Bloom & ACES filmic tonemapping (in-mine world-only, crisp menus & HUD), depth-reactive subterranean lighting & volumetric headlamp flashlight cone, hardware `PointLight2D`, GPU Compute motes/embers/starlight, blast shockwaves, and high-refresh FPS unlock (60–240/Unlimited + VSync) via **Settings → Graphics**.
 
 ---
 
@@ -89,7 +89,7 @@ All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All
         <img src="docs/media/pack_07_qol_performance.jpg" alt="Pack 07: Mining QoL, Logistics & Performance" width="60%" />
       </a>
       <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL, Logistics &amp; Performance</a></h3>
-      <p><b>12 mods:</b> Hardware Multi-Thread &amp; High-RAM Booster v2.2, Coal LLC Remastered GPU Visual Overhaul v1.0, Emergency Ore Deposit (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
+      <p><b>12 mods:</b> Hardware Multi-Thread &amp; High-RAM Booster v2.2, Coal LLC Remastered HD Graphics &amp; GPU Overhaul v2.0, Emergency Ore Deposit v1.2 (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
     </td>
   </tr>
 </table>

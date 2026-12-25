@@ -24,43 +24,24 @@ func _ready(chain: ModLoaderHookChain) -> void:
 				title_node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 				logo_loaded = true
 
-	# Procedural Hanging Plaque with Iron Chains beneath the Title Sign
+	# Procedural Hanging Plaque centered cleanly beneath the Title Sign
 	if not logo_loaded and not menu.has_node("HangingTitlePlaque"):
-		var plaque_container := Control.new()
+		var plaque_container := CenterContainer.new()
 		plaque_container.name = "HangingTitlePlaque"
-		plaque_container.set_anchors_preset(Control.PRESET_CENTER_TOP)
-		plaque_container.position = Vector2(0, 0)
+		plaque_container.set_anchors_preset(Control.PRESET_TOP_WIDE)
+		plaque_container.offset_top = 248.0
+		plaque_container.offset_bottom = 288.0
+		plaque_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		menu.add_child(plaque_container)
 
-		# Left Iron Chain Links
-		var chain_l := ColorRect.new()
-		chain_l.color = Color(0.28, 0.28, 0.32, 0.95)
-		chain_l.position = Vector2(488, 252)
-		chain_l.size = Vector2(8, 22)
-		plaque_container.add_child(chain_l)
-
-		# Right Iron Chain Links
-		var chain_r := ColorRect.new()
-		chain_r.color = Color(0.28, 0.28, 0.32, 0.95)
-		chain_r.position = Vector2(784, 252)
-		chain_r.size = Vector2(8, 22)
-		plaque_container.add_child(chain_r)
-
-		# Hanging Wooden Plaque Board
 		var wood_panel := PanelContainer.new()
-		wood_panel.position = Vector2(440, 274)
-		wood_panel.custom_minimum_size = Vector2(400, 36)
+		wood_panel.custom_minimum_size = Vector2(390, 34)
 
 		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.55, 0.32, 0.18, 0.98) # Warm timber brown
-		sb.border_color = Color(0.22, 0.12, 0.06, 1.0) # Dark wooden bark rim
+		sb.bg_color = Color(0.55, 0.32, 0.18, 0.96)
+		sb.border_color = Color(0.22, 0.12, 0.06, 1.0)
 		sb.set_border_width_all(3)
-		sb.corner_radius_top_left = 6
-		sb.corner_radius_top_right = 6
-		sb.corner_radius_bottom_left = 6
-		sb.corner_radius_bottom_right = 6
-		sb.expand_margin_top = 2
-		sb.expand_margin_bottom = 2
+		sb.set_corner_radius_all(6)
 		wood_panel.add_theme_stylebox_override("panel", sb)
 
 		var plaque_label := RichTextLabel.new()

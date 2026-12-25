@@ -1,7 +1,7 @@
 {
     "gareth-mod_manager_mod":  {
                                    "pack":  "01_Core_Framework_And_Save_Suite",
-                                   "version":  "2.2.0",
+                                   "version":  "2.2.1",
                                    "nexus_mod_id":  28,
                                    "nexus_file_id":  0
                                },
@@ -289,7 +289,7 @@
                                       },
     "gareth-emergency_deposit_mod":  {
                                          "pack":  "07_Mining_QoL_Logistics_And_Performance",
-                                         "version":  "1.1.0",
+                                         "version":  "1.2.0",
                                          "nexus_mod_id":  34,
                                          "nexus_file_id":  0
                                      },
@@ -361,7 +361,7 @@
                                   },
     "gareth-visual_overhaul_mod":  {
                                        "pack":  "07_Mining_QoL_Logistics_And_Performance",
-                                       "version":  "1.0.0",
+                                       "version":  "2.0.0",
                                        "nexus_mod_id":  34,
                                        "nexus_file_id":  0
                                    }
