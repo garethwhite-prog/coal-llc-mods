@@ -152,7 +152,7 @@ $packMeta = @{
     }
     "06_Workforce_Drones_And_Automation" = @{
         Name        = "pack_06_workforce_drones_aio"
-        Version     = "1.4.2"
+        Version     = "1.4.3"
         DisplayName = "Pack 06: Workforce, Drones & Automation (AIO)"
         ZipFile     = "06_Workforce_Drones_And_Automation_AIO.zip"
         Description = "Expanded Workforce Tiers, Autonomous Drone Swarms, Overcharged Weapon Wingmen, and Smart Collector Logistics."
@@ -168,7 +168,7 @@ $packMeta = @{
     }
     "09_Coal_LLC_2_0" = @{
         Name        = "coal_llc_2_0_aio"
-        Version     = "3.0.2"
+        Version     = "3.1.0"
         DisplayName = "Coal LLC 2.0 - Next-Gen Sequel Edition (AIO)"
         ZipFile     = "Coal_LLC_2_0_AIO.zip"
         Description = "100% Standalone Next-Gen Sequel Overhaul: Industrial Automation (Conveyors, Blast Furnaces, Seismic Thumpers, Quantum Pylons), Roguelite Boardroom Relic Drafts & Flash Contracts, Dynamic Dusk/Biomes & All-HD Remaster, 32GB High-RAM 144 FPS Engine (F3 HUD), and Twin-Stick Controller Support."

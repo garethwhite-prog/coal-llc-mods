@@ -5,6 +5,7 @@ const ASSETS := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/
 const MENU_FX := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualMenuOverhaul.gd")
 const UI_THEME := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualUITheme.gd")
 const ICON_REMASTER := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualIconRemaster.gd")
+const TILE_REMASTER := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualTileRemaster.gd")
 
 const POST_SHADER_CODE := """
 shader_type canvas_item;
@@ -358,6 +359,7 @@ func apply_settings() -> void:
 		UI_THEME.enhance_ui_subtree(_tracked_scene, want_ui)
 	if is_instance_valid(_tracked_mine):
 		MENU_FX.apply_mine_sky_panorama(_tracked_mine)
+		TILE_REMASTER.apply_to_mine(_tracked_mine, want_art, want_art and CFG.hd_tilemap_shader)
 		_refresh_all_chunk_materials()
 
 func _apply_fps_and_vsync() -> void:
@@ -448,6 +450,7 @@ func _apply_shader_uniforms() -> void:
 	if tm_mat:
 		tm_mat.set_shader_parameter("relief_strength", 0.62 if CFG.hd_tilemap_shader else 0.0)
 		tm_mat.set_shader_parameter("ore_shimmer", 0.68 if CFG.hd_tilemap_shader else 0.0)
+		tm_mat.set_shader_parameter("hd_inlay_enabled", 1.0 if (CFG.preset != CFG.PRESET_VANILLA_OFF and CFG.hd_art_enabled and CFG.hd_tilemap_shader) else 0.0)
 
 func _apply_scene_fx_state() -> void:
 	var off: bool = (CFG.preset == CFG.PRESET_VANILLA_OFF)
@@ -484,8 +487,10 @@ func _attach_mine_fx(mine: Node, player: Node2D) -> void:
 	_tracked_player = player
 	_smooth_depth = 0.0
 
-	# Upgrade surface ParallaxBackground with Nano Banana HD Sky Panorama
+	# Upgrade surface ParallaxBackground with Nano Banana HD Sky Panorama + HD Gem & Layer-Border TileSet
 	MENU_FX.apply_mine_sky_panorama(mine)
+	var want_art_tiles: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_art_enabled
+	TILE_REMASTER.apply_to_mine(mine, want_art_tiles, want_art_tiles and CFG.hd_tilemap_shader)
 
 	# Attach GPU HD-2D Relief & Crystalline Ore Shimmer shader to every TileMapChunk
 	var tm = mine.get_node_or_null("TileMapManager")
