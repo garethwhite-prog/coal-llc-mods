@@ -3,7 +3,7 @@ Adds 9 playable professions (Knight, Martial Legends, Chrono-Industrialist, Debt
 
 [size=3][b]Included Mods (9)[/b][/size]
 [list]
-[*] [b]gareth-custom_classes_mod[/b] (v1.0.0) - Complete 9-Class Suite: Knight, Jedi, Bouncing Demolitionist, Rainbow Sinclairity, Void Siphon, Debt Executioner, Chrono-Industrialist, Gravitational Dreadnought, and Tectonic Fracker.
+[*] [b]gareth-custom_classes_mod[/b] (v1.1.0) - Deferred fallback 9-Class Suite (preserves standalone 15-tier class mods without overwriting): Knight, Jedi, Bouncing Demolitionist, Rainbow Sinclairity, Void Siphon, Debt Executioner, Chrono-Industrialist, Gravitational Dreadnought, and Tectonic Fracker.
 [*] [b]gareth-knight_class_mod[/b] (v1.0.0) - Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180° frontal arc cleaving rock and ore.
 [*] [b]gareth-martial_legends_mod[/b] (v1.0.0) - Extends Martial Artist with Mike Tyson, Jean-Claude Van Damme, and Chuck Norris moves and equipment.
 [*] [b]gareth-chrono_industrialist_mod[/b] (v1.1.0) - Temporal excavation engineer wielding 15 tiers of chrono harvesters.
@@ -21,7 +21,7 @@ Adds 9 playable professions (Knight, Martial Legends, Chrono-Industrialist, Debt
 [/list]
 
 [size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
-AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation, and AI image generation (Nano Banana) was used for promotional pack cover artwork. All gameplay design, balancing, testing, and integration were directed and verified by the author.
 
 [size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
 [list]

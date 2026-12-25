@@ -5,10 +5,10 @@ Expands the org chart with Executive Miners and Cosmic Collectors, adds autonomo
 [list]
 [*] [b]gareth-more_employees_mod[/b] (v1.1.0) - Adds Executive Miner tiers with click-through tooltips and scaled position offsets.
 [*] [b]gareth-more_collectors_mod[/b] (v1.1.0) - Adds 4 ultra-high-tier Collector drones with click-through tooltips.
-[*] [b]gareth-employee_passives_mod[/b] (v1.0.0) - Expanded employee passives: Employee Miner Range, Employee Miner Pickup Speed, and Collector Range.
+[*] [b]gareth-employee_passives_mod[/b] (v1.1.0) - Expanded employee passives: Employee Miner Range, Employee Miner Pickup Speed, and Collector Range.
 [*] [b]gareth-drone_workforce_mod[/b] (v1.0.0) - Replaces all walking employee miners with hovering quadcopter laser drones and transforms UFO collectors into heavy-lift cargo quadcopters.
 [*] [b]gareth-collector_priority_mod[/b] (v1.0.0) - Configure Collector UFO target acquisition priority: Closest First vs Most Valuable Gem First.
-[*] [b]gareth-vacuum_depot_mod[/b] (v1.0.0) - Collectors depot at the vacuum nozzle when it is closer than the surface chest.
+[*] [b]gareth-vacuum_depot_mod[/b] (v1.1.0) - Collectors depot at the vacuum nozzle when it is closer than the surface chest.
 [*] [b]gareth-buyable_vacuums_mod[/b] (v1.0.0) - Makes Tabbitha vacuum upgrades directly purchasable in the Bonus shop in addition to quest rewards, and adds Levels 5 to 8 (up to 600 tiles).
 [*] [b]gareth-more_vacuum_quests_mod[/b] (v1.1.0) - Extends Tabatha's NPC questline past Diamond with Uranium, Moonstone, Onyx, and Abyssal vacuum upgrades.
 [/list]
@@ -20,7 +20,7 @@ Expands the org chart with Executive Miners and Cosmic Collectors, adds autonomo
 [/list]
 
 [size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
-AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation, and AI image generation (Nano Banana) was used for promotional pack cover artwork. All gameplay design, balancing, testing, and integration were directed and verified by the author.
 
 [size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
 [list]

@@ -3,13 +3,13 @@ Adds 5 custom expedition maps (Lost Expedition, Tectonic Faultline, Living Canva
 
 [size=3][b]Included Mods (7)[/b][/size]
 [list]
-[*] [b]gareth-lost_expedition_mod[/b] (v1.0.0) - Custom subterranean expedition map featuring unexploded ordnance and cryo-pod survivor rescue mechanics.
-[*] [b]gareth-tectonic_faultline_mod[/b] (v1.0.0) - Custom subterranean faultline map with active magma strata and high-pressure magma siphons.
+[*] [b]gareth-lost_expedition_mod[/b] (v1.1.0) - Custom subterranean expedition map featuring unexploded ordnance and cryo-pod survivor rescue mechanics.
+[*] [b]gareth-tectonic_faultline_mod[/b] (v1.1.0) - Custom subterranean faultline map with active magma strata and high-pressure magma siphons.
 [*] [b]gareth-living_canvas_mod[/b] (v1.0.0) - Custom subterranean map sculpted directly from real images, photos, and Minecraft screenshots with an in-game file picker.
-[*] [b]gareth-abyssal_trench_mod[/b] (v1.0.0) - Subterranean ocean trench featuring hydrothermal black smoker geysers, twilight sapphire strata, and abyssal basalt.
+[*] [b]gareth-abyssal_trench_mod[/b] (v1.1.0) - Subterranean ocean trench featuring hydrothermal black smoker geysers, twilight sapphire strata, and abyssal basalt.
 [*] [b]gareth-diagonal_map_mod[/b] (v1.0.0) - 45-degree rotated diagonal subterranean strata and Sky Mine variants.
 [*] [b]gareth-more_layer_shifts_mod[/b] (v1.1.0) - Adds Shift Rock Layers 6 to 12 with dynamic stratum progression past vanilla limits.
-[*] [b]gareth-seismic_hazards_mod[/b] (v1.1.0) - When a tile with poison, fire or water effects is destroyed while still having ticks left, those effects spread to nearby ores in a configurable radius.
+[*] [b]gareth-seismic_hazards_mod[/b] (v1.2.0) - Seismic cavern hazards framework (zero-overhead idle mode).
 [/list]
 
 [size=3][b]Installation (Vortex or Manual)[/b][/size]
@@ -19,7 +19,7 @@ Adds 5 custom expedition maps (Lost Expedition, Tectonic Faultline, Living Canva
 [/list]
 
 [size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
-AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation, and AI image generation (Nano Banana) was used for promotional pack cover artwork. All gameplay design, balancing, testing, and integration were directed and verified by the author.
 
 [size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
 [list]

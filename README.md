@@ -1,64 +1,123 @@
+<div align="center">
+
+![Coal LLC Modding Suite](docs/media/banner_coal_llc_suite.jpg)
+
 # Coal LLC Modding Suite
 
-A complete, high-performance ecosystem of gameplay overhauls, custom subterranean maps, unique character classes, industrial workforce hierarchies, high-tier demolition options, and quality-of-life tools for **[Coal LLC](https://store.steampowered.com/app/3361510/Coal_LLC/)**, built on the **[Godot ModLoader 7.x](https://godotengine.org/asset-library/asset/4107)** hook architecture.
+**A 60+ mod ecosystem of performance engineering, custom subterranean biomes, playable classes, heavy ordnance, autonomous workforces, and quality-of-life overhauls for [Coal LLC](https://store.steampowered.com/app/3361510/Coal_LLC/).**
 
-![Tectonic Faultline Preview](mods-unpacked/gareth-tectonic_faultline_mod/assets/tectonic_preview.png)
+[![Godot 4.4.1](https://img.shields.io/badge/Godot-4.4.1-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)](https://godotengine.org/)
+[![ModLoader 7.0.1](https://img.shields.io/badge/ModLoader-7.0.1-F59E0B?style=for-the-badge)](https://github.com/GodotModding/godot-mod-loader)
+[![Nexus Mods Suite](https://img.shields.io/badge/Nexus_Mods-7_Official_Packs-DA8E35?style=for-the-badge)](https://www.nexusmods.com/games/coalllc/mods)
+[![Wiki & Guide](https://img.shields.io/badge/Docs-Full_Mod_Wiki-10B981?style=for-the-badge)](docs/WIKI.md)
 
----
+[Browse the Full Wiki](docs/WIKI.md) • [Performance Engine v2.0](#-hardware-multi-thread--performance-engine-v20) • [7 Official Nexus Packs](#-the-7-official-nexus-mod-packs) • [Install Guide](#-installation) • [Modding Contracts](#-core-engine-modding-contracts)
 
-## Complete Mod Directory (51 mods)
-
-### 1. Custom Maps & Subterranean Overhauls (Maps 101–105)
-| Mod | ID | Type | Description |
-| :--- | :--- | :--- | :--- |
-| **The Lost Expedition** | `gareth-lost_expedition_mod` | Map (ID 101) | Subterranean cryo-abyss featuring ancient buried shelters, unexploded landmines (UXO), and survival extraction mechanics. |
-| **Tectonic Faultline** | `gareth-tectonic_faultline_mod` | Map (ID 102) | Seismic rift featuring vertical chasms, active magma fissures, 3x density elemental pods (Fire, Water, Poison), and an elemental tick rate progression engine. |
-| **The Living Canvas** | `gareth-living_canvas_mod` | Map (ID 103) | Image-to-strata mosaic quarry supporting custom PNG imports converted into mineable subterranean strata. |
-| **The Abyssal Trench** | `gareth-abyssal_trench_mod` | Map (ID 104) | Subterranean ocean trench featuring hydrothermal black smoker geysers, twilight sapphire strata, and abyssal basalt. |
-| **Diagonal Seams** | `gareth-diagonal_map_mod` | Map (ID 105) | 45-degree rotated diagonal subterranean strata layers requiring specialized diagonal tunneling and stepped excavation. |
-
-### 2. Character Classes & Combat Archetypes
-| Mod | ID | Description |
-| :--- | :--- | :--- |
-| **Knight Class** | `gareth-knight_class_mod` | Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180° frontal arc clearing rock and ore. |
-| **Jedi Class** | `gareth-jedi_class_mod` | Wielder of plasma energy sabers across 15 mineral tiers with rapid deflect swings and rock vaporisation. |
-| **Bouncing Demolitionist**| `gareth-custom_classes_mod` | Master of ricochet excavation using bouncy rubber demolition spheres. |
-| **Rainbow Sinclairity** | `gareth-sinclairity_class_mod` | Experimental spectral optics miner with continuous prismatic beam across 15 tiers. |
-| **Void Siphon** | `gareth-void_siphon_mod` | Gravitational vacuum imploder that collapses distant ore veins directly into personal inventory. |
-| **Debt Executioner** | `gareth-debt_executioner_mod` | High-risk financial class converting unpaid daily quotas into raw pickaxe excavation damage. |
-| **Chrono-Industrialist** | `gareth-chrono_industrialist_mod` | Temporal manipulation specialist that warps excavation speed and slows physics timers. |
-| **Gravitational Dreadnought** | `gareth-grav_dreadnought_mod` | Heavy exo-suit miner that crushes stone beneath accelerated downward terminal velocity. |
-| **Tectonic Fracker** | `gareth-tectonic_fracker_mod` | High-pressure hydraulic injection specialist that shatters surrounding strata veins. |
-
-### 3. Weapons, Demolition & Surface Hazards
-| Mod | ID | Description |
-| :--- | :--- | :--- |
-| **Elemental Airstrikes & B-52** | `gareth-elemental_airstrikes_mod` | Consumable tactical radios: Dragon Firebomber, Water Deluge, Agent Orange Defoliant, and **B-52 Carpet Bomber** (10 heavy ordnance bombs). |
-| **High-Energy Laser Beam** | `gareth-laser_beam_mod` | Continuous collimated beam that melts stone and ore in real time via scaled mining damage. |
-| **Donkey Kong Surface Hazard** | `gareth-donkey_kong_mod` | Surface plateau ape that rolls heavy wooden barrels into the shaft, stunning and immobilizing miners for 2.5 seconds. |
-| **Heavy Turrets** | `gareth-heavy_turrets_mod` | Deployable perimeter auto-turrets targeting subterranean stone clusters within a 14-tile radius. |
-| **Bouncing Grenades** | `gareth-grenade_mod` | 15 tiers of timed demolition grenades that rebound off solid walls before exploding. |
-| **Tank Arsenal** | `gareth-tank_arsenal_mod` | Heavy artillery tank shells with shockwave piercing and multi-block blast radiuses. |
-
-### 4. Workforce, Automation & Progression
-| Mod | ID | Description |
-| :--- | :--- | :--- |
-| **Workforce Chart** | `gareth-more_employees_mod` | Complete 5-tier employee hierarchy: Interns, Junior Miners, Engineers, Directors, and Executives. |
-| **Collector UFO Priority** | `gareth-collector_priority_mod` | Configurable in-game settings tab: Closest First, Most Valuable Gems First, or Quota Priority. |
-| **Auto-Ladder Builder** | `gareth-auto_ladder_mod` | Automatically drops scaffolding ladders under the miner when descending vertical shafts. |
-| **Scrap & Parachute Delivery**| `gareth-scrap_and_delivery_mod` | Mid-mine ore recycling for 50% cash and instant parachute deliveries via Amazon drone. |
-| **Bonus Upgrades Search & Filter** | `gareth-mod_manager_mod` | Search bar, A-Z sorting, and "Affordable Only" checkbox on both Equipment and Bonus Upgrades shop tabs. |
-| **Multisave Career Profiles** | `gareth-multisave_mod` | 6 isolated career save slots with independent JSON mod configurations and badge persistence. |
-| **In-Game Mod & Map Store** | `gareth-mod_manager_mod` | Title-screen community repository browser with category filtering and version checking. |
-| **Hardware Multi-Thread Booster** | `gareth-hardware_booster_mod` | Real Godot 4 performance engine: stratum-indexed multi-threaded chunk generation (`WorkerThreadPool`), batched wet/poison/fire overlays, O(1) loot drop merging, physics sleep & chunkloader cleanup, throttled chunk scanning, and frame-budgeted mega-bombs. |
+</div>
 
 ---
 
-## Core Engine Modding Contracts
+## ⚡ Hardware Multi-Thread & Performance Engine v2.0
 
-1. **Sky Code Contract:** `lvl_from_global_pos(pos)` must return `-2` whenever `pos.y <= 0`. Returning positive rock tiers at or above ground level fills the sky and spawn point with solid bedrock, crushing the player on spawn.
-2. **Tile Damage Signature:** In *Coal LLC*, tile damage is processed via `tilemap.damageTileCoords(coords: Vector2i, damage: float)`. Passing non-primitive objects into argument 2 triggers an unhandled conversion abort.
-3. **InputMap Restrictions:** Never query unmapped input action names (e.g., `"fire"`). Vanilla only registers `useItem`, `rightMouseClick`, and `toggle_use_item`. Querying unregistered strings logs errors on every physics tick.
-4. **Chunk Bounds Protection:** `TileMapManager.chunks_created` must be guarded with `.has(chunk_id)` before indexing. Querying unloaded chunk IDs throws an unhandled dictionary exception.
-5. **Ordnance & Tween Lifecycles:** Decouple falling projectiles from their parent launchers into standalone entities (`AirstrikeBomb`) to prevent `Instance is null` errors when parent nodes are freed while tween callbacks are pending.
-6. **Hot-Path Performance Contract:** Never call `find_child(..., true, false)`, `load(...)`, or `ModLoaderLog.info(...)` inside `_process`, `_physics_process`, `destroy_tile`, `damage_tile_idx`, or `lvl_from_global_pos`. Guard map-specific hooks with an immediate `if Gvars.level != <ID>` early return before any helper access, and use `float` (`IncreaseStackSizeFloat`) rather than 64-bit `int` for stack upgrades exceeding `9e+18`.
+*Coal LLC* runs GDScript, SceneTree queries, TileMap generation, and 2D physics on a single main thread. **`gareth-hardware_booster_mod` v2.0.0** (in Pack 07) eliminates the core engine and mod-stack bottlenecks without breaking vanilla saves or custom maps:
+
+- **Stratum-Indexed Multi-Core Chunk Generation (`WorkerThreadPool`)**: Pre-indexes `GENERATIVE_TILES` by stratum (~12× fewer iterations per tile) and evaluates `FastNoiseLite.get_noise_3d()` in parallel across all logical CPU threads.
+- **Batched Tile Effect Overlays (`TileEffectOverlay`)**: Replaces tens of thousands of per-tile Wet / Poison / Fire `Sprite2D` nodes with a single batched draw pass per chunk.
+- **O(1) Loot Merging & Physics Sleep**: Spawns stacked `ItemPickup` drops instead of 10–20 separate `RigidBody2D`s per ore block, removes dropped ore from `"chunkloaders"`, enables `can_sleep = true`, and patches vanilla `ItemPickup2.gd`'s inverted `tick % 40` merge loop.
+- **Throttled Chunk Scans & Frame-Budgeted Mega-Bombs**: Runs `load_chunks()` every 8 frames, caps `MultiMiner.search_range` at 64 tiles, caches collector `StateLabel` formatting, and spreads mega-bomb blasts (`radius > 20`) across physics frames at 1,400 tiles/tick.
+
+---
+
+## 📦 The 7 Official Nexus Mod Packs
+
+All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All-In-One zips or individual Vortex optional files). Install **Pack 01** first as the shared framework.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.nexusmods.com/coalllc/mods/28">
+        <img src="docs/media/pack_01_core_framework.jpg" alt="Pack 01: Core Framework & Save Suite" />
+      </a>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/28">Pack 01 — Core Framework &amp; Save Suite</a></h3>
+      <p><b>Required Base (4 mods):</b> Universal Mod Manager &amp; Store, Shop Search/Filter, Settings Compatibility Bridge, 6-Slot Multi-Save Manager, and All-Time Career Leaderboards.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.nexusmods.com/coalllc/mods/29">
+        <img src="docs/media/pack_02_beyond_onyx.jpg" alt="Pack 02: Beyond Onyx & Endgame Arsenal" />
+      </a>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/29">Pack 02 — Beyond Onyx &amp; Endgame Arsenal</a></h3>
+      <p><b>10 mods:</b> Extends Onyx weapons from Tier 15 to Tier 25 (Obsidian → Omnium), Endgame Staffs &amp; Poison Guns, Bouncing Balls, Laser Beam, Water Spirit, Dual Multipliers, Excavation Frenzy, and FPS-Safe Weapon Stacker.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.nexusmods.com/coalllc/mods/30">
+        <img src="docs/media/pack_03_heavy_ordnance.jpg" alt="Pack 03: Heavy Ordnance, Tanks & Airstrikes" />
+      </a>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/30">Pack 03 — Heavy Ordnance, Tanks &amp; Airstrikes</a></h3>
+      <p><b>10 mods:</b> 45-Tank Incendiary/Caustic/Uranium Arsenal, Elemental Airstrike Triad + B-52 Carpet Bomber, Heavy Automated Turrets, Drills T5–10, Mortars T6–10, Bouncing Grenades, Tactical Nukes, Hydrogen &amp; Neutron Bombs.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.nexusmods.com/coalllc/mods/31">
+        <img src="docs/media/pack_04_custom_classes.jpg" alt="Pack 04: Custom Classes & Professions Expansion" />
+      </a>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/31">Pack 04 — Custom Classes &amp; Professions</a></h3>
+      <p><b>9+ mods:</b> Knight, Jedi, Bouncing Demolitionist, Rainbow Sinclairity, Void Siphon, Debt Executioner, Chrono-Industrialist, Gravitational Dreadnought, Tectonic Fracker, and Martial Legends (with non-colliding fallback suite).</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://www.nexusmods.com/coalllc/mods/32">
+        <img src="docs/media/pack_05_custom_maps.jpg" alt="Pack 05: Custom Maps, Biomes & Seismic Hazards" />
+      </a>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/32">Pack 05 — Custom Maps, Biomes &amp; Hazards</a></h3>
+      <p><b>7 mods:</b> 5 bespoke maps — <i>The Lost Expedition</i> (101), <i>Tectonic Faultline</i> (102), <i>The Living Canvas</i> (103), <i>The Abyssal Trench</i> (104), and <i>Diagonal Seams</i> (105) — plus Rock Layer Shifts 6–12 and Seismic Hazards.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://www.nexusmods.com/coalllc/mods/33">
+        <img src="docs/media/pack_06_workforce_drones.jpg" alt="Pack 06: Workforce, Drones & Automation" />
+      </a>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/33">Pack 06 — Workforce, Drones &amp; Automation</a></h3>
+      <p><b>9 mods:</b> Executive Miners, Cosmic Collectors, Monopoly-themed Weapon Workers, Quadcopter Drone Workforce, Expanded Employee Passives, Collector Priority, Vacuum Depot, Buyable Vacuums, and Extended Vacuum Quests.</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" valign="top">
+      <a href="https://www.nexusmods.com/coalllc/mods/34">
+        <img src="docs/media/pack_07_qol_performance.jpg" alt="Pack 07: Mining QoL, Logistics & Performance" width="60%" />
+      </a>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL, Logistics &amp; Performance</a></h3>
+      <p><b>11 mods:</b> Hardware Multi-Thread Booster v2.0, Emergency Ore Deposit (F6/G), InfiniPlatform, Expanded Reach, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
+    </td>
+  </tr>
+</table>
+
+> For the complete mod-by-mod directory, keybindings, performance tuning tips, and troubleshooting, see the **[Full Coal LLC Mod Suite Wiki](docs/WIKI.md)**.
+
+---
+
+## 🛠️ Installation
+
+1. Install **Godot ModLoader 7.0.1** for *Coal LLC* (v1.4.1.1).
+2. Download **[Pack 01: Core Framework & Save Suite](https://www.nexusmods.com/coalllc/mods/28)** and any additional packs via **Vortex** (using Der-Floh's Coal LLC Support extension) or manually copy the `.zip` files into `<Coal LLC>\Coal LLC\mods\`.
+3. Whenever updating mods with new script hooks, delete `<Coal LLC>\Coal LLC\mod-hooks.zip` while the game is closed so ModLoader cleanly regenerates the hook cache on next launch.
+
+---
+
+## 📐 Core Engine Modding Contracts
+
+1. **Sky Code Contract:** `lvl_from_global_pos(pos)` must return `-2` whenever `pos.y <= 0`. Returning positive rock tiers at or above ground level fills the sky and spawn point with solid bedrock.
+2. **Tile Damage Signature:** Process tile damage via `tilemap.damageTileCoords(coords: Vector2i, damage: float)`. Passing non-primitive objects into argument 2 triggers an unhandled conversion abort.
+3. **InputMap Restrictions:** Only query registered vanilla actions (`useItem`, `rightMouseClick`, `toggle_use_item`). Querying unregistered strings logs errors every physics tick.
+4. **Chunk Bounds Protection:** Guard `TileMapManager.chunks_created.has(chunk_id)` before indexing to prevent dictionary lookup exceptions on unloaded chunks.
+5. **Ordnance & Tween Lifecycles:** Decouple falling projectiles into standalone entities so freeing a launcher never breaks pending tween callbacks.
+6. **Hot-Path Performance Contract:** Never call `find_child(..., true, false)`, `load(...)`, or `ModLoaderLog.info(...)` inside `_process`, `_physics_process`, `destroy_tile`, `damage_tile_idx`, or `lvl_from_global_pos`. Guard map hooks with an instant `if Gvars.level != <ID>` early return, and use `float` (`IncreaseStackSizeFloat`) rather than 64-bit `int` for stack upgrades above `9e+18`.
+
+---
+
+## 📚 Documentation Index
+
+- **[docs/WIKI.md](docs/WIKI.md)** — Complete 60+ mod reference, pack guides, controls, and performance optimization guide.
+- **[docs/ACTIVE_SPRINT_BOARD.md](docs/ACTIVE_SPRINT_BOARD.md)** — Current sprint status and recent releases.
+- **[docs/KNOWN_REGRESSIONS_AND_MISTAKES.md](docs/KNOWN_REGRESSIONS_AND_MISTAKES.md)** — Verified engine gotchas and regression safeguards.
+- **[nexus_publish_map.json](nexus_publish_map.json)** & **[mod_catalog.json](mod_catalog.json)** — Canonical Nexus Mods pack mapping and in-game Mod Store catalog.

@@ -10,9 +10,9 @@ Extends all vanilla and custom Onyx weapons from Tier 15 up to Tier 25 (Obsidian
 [*] [b]gareth-laser_beam_mod[/b] (v1.0.0) - Continuous collimated high-energy laser beam weapon using native shader and audio assets.
 [*] [b]gareth-plasma_raygun_mod[/b] (v1.0.0) - Equips the miner with an experimental high-energy Plasma Raygun on Right-Click that pierces multiple subterranean strata in a collimated beam.
 [*] [b]gareth-water_spirit_mod[/b] (v1.0.0) - Orbital Water Spirit that circles the player and saturates surrounding rock tiles, scaling in radius and brush coverage with price.
-[*] [b]gareth-weapon_stacker_mod[/b] (v1.1.1) - Multiplies miniguns and water guns based on stack count (forward-only trajectory).
+[*] [b]gareth-weapon_stacker_mod[/b] (v1.2.0) - Multiplies miniguns and water guns based on stack count with FPS-safe burst caps (excess fire rate folded into damage) and zero log spam.
 [*] [b]gareth-dual_multipliers_mod[/b] (v1.0.0) - Adds secondary scaling multipliers (drill_speed, axe_speed, gun_rate) to give single-multiplier weapons quadratic late-game scaling.
-[*] [b]gareth-excavation_frenzy_mod[/b] (v1.0.1) - Maintains a mining combo counter that buffs player movement, pickaxe speed, and triggers shockwaves.
+[*] [b]gareth-excavation_frenzy_mod[/b] (v1.1.0) - Maintains a mining combo counter that buffs player movement, pickaxe speed, and triggers shockwaves.
 [/list]
 
 [size=3][b]Installation (Vortex or Manual)[/b][/size]
@@ -22,7 +22,7 @@ Extends all vanilla and custom Onyx weapons from Tier 15 up to Tier 25 (Obsidian
 [/list]
 
 [size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
-AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation, and AI image generation (Nano Banana) was used for promotional pack cover artwork. All gameplay design, balancing, testing, and integration were directed and verified by the author.
 
 [size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
 [list]
