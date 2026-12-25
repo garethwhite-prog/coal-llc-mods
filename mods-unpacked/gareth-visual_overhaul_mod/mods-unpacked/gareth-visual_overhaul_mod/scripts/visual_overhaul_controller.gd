@@ -473,6 +473,14 @@ func _on_chunk_added(child: Node) -> void:
 		var use_hd: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_tilemap_shader
 		(child as CanvasItem).material = ASSETS.get_tilemap_hd_material() if use_hd else null
 
+func _on_loot_drop_spawned(child: Node) -> void:
+	if is_instance_valid(child):
+		ICON_REMASTER.normalize_pickup_sprites.call_deferred(child)
+
+func _on_mine_child_spawned(child: Node) -> void:
+	if is_instance_valid(child):
+		ICON_REMASTER.normalize_world_item_node.call_deferred(child)
+
 func _refresh_all_chunk_materials() -> void:
 	if not is_instance_valid(_tracked_chunks_parent):
 		return
@@ -499,6 +507,15 @@ func _attach_mine_fx(mine: Node, player: Node2D) -> void:
 		if not _tracked_chunks_parent.is_connected("child_entered_tree", _on_chunk_added):
 			_tracked_chunks_parent.connect("child_entered_tree", _on_chunk_added)
 		_refresh_all_chunk_materials()
+
+	# Hook-independent O(1) SceneTree listener so 128x128 HD ore pickups & FlyingItems ALWAYS scale to 16x16 world size (even on first boot before mod-hooks.zip!)
+	if not mine.is_connected("child_entered_tree", _on_mine_child_spawned):
+		mine.connect("child_entered_tree", _on_mine_child_spawned)
+	var ld_container = mine.find_child("LootDrops", true, false)
+	if is_instance_valid(ld_container):
+		if not ld_container.is_connected("child_entered_tree", _on_loot_drop_spawned):
+			ld_container.connect("child_entered_tree", _on_loot_drop_spawned)
+	ICON_REMASTER.normalize_player_equipped_sprite.call_deferred(player)
 
 	# 1. Dynamic Hardware PointLight2D Miner Headlamp
 	if not is_instance_valid(_headlamp_light) or _headlamp_light.get_parent() != player:

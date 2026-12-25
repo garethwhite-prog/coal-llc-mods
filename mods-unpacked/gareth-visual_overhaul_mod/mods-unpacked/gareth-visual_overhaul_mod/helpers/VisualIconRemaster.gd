@@ -117,9 +117,47 @@ static func normalize_pickup_sprites(pickup_obj) -> void:
 static func normalize_all_mine_pickups(mine: Node) -> void:
 	if not is_instance_valid(mine):
 		return
-	for child in mine.find_children("*", "RigidBody2D", true, false):
-		if "sprites" in child and "pickupItem" in child:
+	for child in mine.get_children():
+		normalize_world_item_node(child)
+	var ld = mine.find_child("LootDrops", true, false)
+	if is_instance_valid(ld):
+		for child in ld.get_children():
 			normalize_pickup_sprites(child)
+	else:
+		for child in mine.find_children("*", "RigidBody2D", true, false):
+			if "sprites" in child and "pickupItem" in child:
+				normalize_pickup_sprites(child)
+
+static func normalize_world_item_node(node: Node) -> void:
+	if not is_instance_valid(node):
+		return
+	if "sprites" in node and "pickupItem" in node:
+		normalize_pickup_sprites(node)
+		return
+	# Normalize FlyingItem.tscn (spawned as sibling of Stockpile on MineRegion when depositing ore!)
+	if "itemTexture" in node and "destination_coords" in node:
+		for child in node.find_children("*", "Sprite2D", true, false):
+			var s := child as Sprite2D
+			if not is_instance_valid(s):
+				continue
+			if not s.has_meta("hd_base_scale"):
+				s.set_meta("hd_base_scale", s.scale)
+			var base_sc: Vector2 = s.get_meta("hd_base_scale")
+			var tex: Texture2D = s.texture if s.texture != null else (node.itemTexture as Texture2D)
+			if tex != null:
+				var max_dim: int = maxi(tex.get_width(), tex.get_height())
+				if max_dim > 22:
+					s.scale = base_sc * (16.0 / float(max_dim))
+					s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		if node is Sprite2D:
+			var s0 := node as Sprite2D
+			if not s0.has_meta("hd_base_scale"):
+				s0.set_meta("hd_base_scale", s0.scale)
+			var b0: Vector2 = s0.get_meta("hd_base_scale")
+			var t0: Texture2D = s0.texture if s0.texture != null else (node.itemTexture as Texture2D)
+			if t0 != null and maxi(t0.get_width(), t0.get_height()) > 22:
+				s0.scale = b0 * (16.0 / float(maxi(t0.get_width(), t0.get_height())))
+				s0.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 
 static func normalize_player_equipped_sprite(player_obj) -> void:
 	if not is_instance_valid(player_obj) or not ("equipped_item_sprite" in player_obj):

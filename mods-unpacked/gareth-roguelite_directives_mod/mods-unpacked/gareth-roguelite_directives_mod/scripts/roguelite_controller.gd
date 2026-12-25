@@ -118,6 +118,7 @@ var _contract_baseline: float = 0.0
 var _contract_time_left: float = 0.0
 var _contract_reward: float = 0.0
 var _contract_hide_timer: float = 0.0
+var _pending_draft_day: int = -1
 
 func _ready() -> void:
 	name = "RogueliteDirectivesController"
@@ -216,6 +217,11 @@ func _process(delta: float) -> void:
 	else:
 		if is_instance_valid(_contract_panel) and _contract_panel.visible and not (cur is MineRegion):
 			_contract_panel.visible = false
+		if _pending_draft_day > 0 and str(cur.name) == "EndOfDayOverlay2" and not is_instance_valid(_draft_modal):
+			if not _is_earnings_summary_blocking(cur):
+				var d_day: int = _pending_draft_day
+				_pending_draft_day = -1
+				_open_boardroom_draft(cur, d_day)
 
 func _on_stage_changed(cur: Node) -> void:
 	if is_instance_valid(_draft_modal):
@@ -244,7 +250,9 @@ func _on_stage_changed(cur: Node) -> void:
 		_sync_relic_globals()
 		_attach_management_relic_badge.call_deferred(cur, upcoming_day)
 		if _is_draft_day(upcoming_day) and not _drafted_days.has(upcoming_day) and _active_relics.size() < RELICS.size():
-			_open_boardroom_draft.call_deferred(cur, upcoming_day)
+			_pending_draft_day = upcoming_day
+		else:
+			_pending_draft_day = -1
 
 	elif cur is MineRegion:
 		_in_mine_elapsed = 0.0
@@ -268,14 +276,33 @@ func _on_stage_changed(cur: Node) -> void:
 		if _active_relics.has("chrono_charter") and ("secondsLeft" in Gvars):
 			Gvars.secondsLeft += 20.0
 
+func _is_earnings_summary_blocking(mgmt: Node) -> bool:
+	if not is_instance_valid(mgmt):
+		return false
+	for b in mgmt.find_children("*", "Button", true, false):
+		var btn := b as Button
+		if is_instance_valid(btn) and btn.is_visible_in_tree():
+			if str(btn.text).strip_edges().to_lower() == "continue":
+				return true
+	return false
+
 func _attach_management_relic_badge(mgmt: Node, upcoming_day: int) -> void:
 	if not is_instance_valid(mgmt):
 		return
+	var existing = mgmt.get_node_or_null("BoardroomRelicsButton")
+	if is_instance_valid(existing):
+		existing.queue_free()
 	var btn := Button.new()
 	btn.name = "BoardroomRelicsButton"
 	btn.text = "✦ Corporate Relics (%d)" % _active_relics.size()
-	btn.position = Vector2(960.0, 14.0)
-	btn.size = Vector2(215.0, 34.0)
+	btn.anchor_left = 1.0
+	btn.anchor_right = 1.0
+	btn.anchor_top = 0.0
+	btn.anchor_bottom = 0.0
+	btn.offset_left = -232.0
+	btn.offset_right = -18.0
+	btn.offset_top = 14.0
+	btn.offset_bottom = 46.0
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.14, 0.17, 0.26, 0.96)
 	sb.border_color = Color(1.0, 0.82, 0.34, 0.96)
