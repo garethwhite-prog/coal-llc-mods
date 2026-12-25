@@ -1,4 +1,4 @@
-[size=5][b]Coal LLC 2.0 — Next-Gen Sequel Edition (v3.0.0)[/b][/size]
+[size=5][b]Coal LLC 2.0 — Next-Gen Sequel Edition (v3.0.1)[/b][/size]
 A [b]100% standalone[/b] next-generation sequel overhaul for Coal LLC bundling [b]5 flagship mods in one plug-and-play package[/b]: Subterranean Industrial Automation (Conveyors & Blast Furnaces), Roguelite Boardroom Relic Drafts & Live Flash Contracts, Complete HD-2D Living World & All-Icons Remaster, 32GB High-RAM 144 FPS Engine (`F3` Telemetry), and Full Twin-Stick Controller / Steam Deck Support!
 
 [size=3][b]What's Included (5 Flagship Next-Gen Mods — Zero Dependencies!)[/b][/size]
@@ -37,7 +37,7 @@ A [b]100% standalone[/b] next-generation sequel overhaul for Coal LLC bundling [
 [size=3][b]Installation (Universal Vortex + Manual Plug-and-Play)[/b][/size]
 [list=1]
 [*] [b]Vortex[/b]: Click [b]Mod Manager Download[/b] (uses Der-Floh's Coal LLC Support extension — deploys straight into [code]Coal LLC/mods/[/code]).
-[*] [b]Manual[/b]: Extract [code]Coal_LLC_2_0_AIO.zip[/code] directly into [code]steamapps/common/Coal LLC/Coal LLC/[/code] (places all 5 [code].zip[/code] mods straight into [code]Coal LLC/mods/[/code]).
+[*] [b]Manual[/b]: Drop [code]Coal_LLC_2_0_AIO.zip[/code] directly into [code]steamapps/common/Coal LLC/Coal LLC/mods/[/code] ([b]do not extract[/b] — Godot ModLoader loads the single flat [code].zip[/code] archive directly, with zero nested archives!).
 [*] [b]100% Standalone[/b] — requires zero other packs, and pairs cleanly with [url=https://www.nexusmods.com/coalllc/mods/36][b]Universal Language Pack (28 Languages)[/b][/url] and Packs 01-07 with zero file conflicts!
 [/list]
 
@@ -50,10 +50,10 @@ AI coding assistants were used during development for GDScript/GLSL shader engin
 [*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
-[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion (v1.4.1)[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion (v1.4.2)[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
-[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL & Logistics (v2.7.1)[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL & Logistics (v2.7.2)[/b][/url]
 [/list]
 
 [size=3][b]Support Development (Devion Ltd)[/b][/size]

@@ -26,7 +26,9 @@ function Clear-HookCache {
 
 function Backup-And-Clean-GarethZips {
     if (-not (Test-Path $modsDir)) { New-Item -ItemType Directory -Path $modsDir -Force | Out-Null }
-    $garethZips = Get-ChildItem $modsDir -Filter "gareth-*.zip" -ErrorAction SilentlyContinue
+    $garethZips = Get-ChildItem $modsDir -Filter "*.zip" -ErrorAction SilentlyContinue | Where-Object {
+        $_.Name -match '^(gareth-|0[1-9]_|Coal_LLC_2_0)'
+    }
     if ($garethZips.Count -gt 0 -and -not (Test-Path $backupDir)) {
         New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
         Copy-Item (Join-Path $modsDir "*.zip") $backupDir -Force
@@ -57,11 +59,10 @@ if ($Mode -eq "CleanForVortex") {
     exit 0
 }
 
-# Mode: InstallNexusAIO — deploys all 9 Nexus pack zips cleanly into Coal LLC\mods\
-Add-Type -AssemblyName System.IO.Compression.FileSystem
+# Mode: InstallNexusAIO — drops all 9 flat single-archive Nexus ModLoader .zip packs directly into Coal LLC\mods\
 Backup-And-Clean-GarethZips
 
-$multiModAIOs = @(
+$flatNexusPacks = @(
     "01_Core_Framework_And_Save_Suite\01_Core_Framework_And_Save_Suite_AIO.zip",
     "02_Beyond_Onyx_And_Endgame_Arsenal\02_Beyond_Onyx_And_Endgame_Arsenal_AIO.zip",
     "03_Heavy_Ordnance_Tanks_And_Airstrikes\03_Heavy_Ordnance_Tanks_And_Airstrikes_AIO.zip",
@@ -69,33 +70,20 @@ $multiModAIOs = @(
     "05_Custom_Maps_Biomes_And_Hazards\05_Custom_Maps_Biomes_And_Hazards_AIO.zip",
     "06_Workforce_Drones_And_Automation\06_Workforce_Drones_And_Automation_AIO.zip",
     "07_Mining_QoL_Logistics_And_Performance\07_Mining_QoL_Logistics_And_Performance_AIO.zip",
+    "08_Universal_Multi_Language_Pack\08_Universal_Multi_Language_Pack_v1.0.0.zip",
     "09_Coal_LLC_2_0\Coal_LLC_2_0_AIO.zip"
 )
 
-foreach ($relZip in $multiModAIOs) {
+$deployed = 0
+foreach ($relZip in $flatNexusPacks) {
     $fullZip = Join-Path $packsRoot $relZip
     if (-not (Test-Path $fullZip)) { Write-Warning "Missing: $fullZip"; continue }
-    $za = [System.IO.Compression.ZipFile]::OpenRead($fullZip)
-    try {
-        foreach ($entry in $za.Entries) {
-            if ([string]::IsNullOrEmpty($entry.Name)) { continue }
-            $dest = Join-Path $steamGame ($entry.FullName.Replace('/', '\'))
-            $pdir = Split-Path $dest -Parent
-            if (-not (Test-Path $pdir)) { New-Item -ItemType Directory -Path $pdir -Force | Out-Null }
-            [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $dest, $true)
-        }
-    } finally { $za.Dispose() }
-    Write-Host "Deployed AIO pack: $(Split-Path $fullZip -Leaf)"
-}
-
-# Single-mod Pack 08 drops straight into Coal LLC\mods\
-$p8 = Join-Path $packsRoot "08_Universal_Multi_Language_Pack\08_Universal_Multi_Language_Pack_v1.0.0.zip"
-if (Test-Path $p8) {
-    Copy-Item $p8 (Join-Path $modsDir "gareth-multi_language_mod.zip") -Force
-    Write-Host "Deployed single-mod pack: 08_Universal_Multi_Language_Pack_v1.0.0.zip"
+    $leaf = Split-Path $fullZip -Leaf
+    Copy-Item $fullZip (Join-Path $modsDir $leaf) -Force
+    $deployed++
+    Write-Host "Deployed flat ModLoader AIO -> Coal LLC\mods\$leaf"
 }
 
 Clear-HookCache
-$gCount = (Get-ChildItem $modsDir -Filter "gareth-*.zip").Count
 $tCount = (Get-ChildItem $modsDir -Filter "*.zip").Count
-Write-Host "`nSUCCESS! $gCount Gareth ModLoader zips + $($tCount - $gCount) third-party zips = $tCount total mods ready in Coal LLC\mods\!"
+Write-Host "`nSUCCESS! $deployed flat Nexus AIO zips + $($tCount - $deployed) third-party zips = $tCount total ModLoader archives ready in Coal LLC\mods\!"
