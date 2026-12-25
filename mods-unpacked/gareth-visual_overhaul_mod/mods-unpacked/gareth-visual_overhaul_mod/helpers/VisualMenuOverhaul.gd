@@ -223,9 +223,9 @@ static func apply_mine_sky_panorama(mine: Node) -> void:
 	var enable_hd: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_art_enabled
 	var sky_tex: Texture2D = ASSETS.get_texture("sky_panorama_hd.jpg") if enable_hd else null
 
-	# Hide flat MS-Paint sky/cloud/distant-hill parallax layers while preserving foreground grass/bushes
+	# Hide flat MS-Paint sky/cloud/distant-hill parallax layers (including Bg7-skyhigher!) while preserving foreground grass/bushes
 	var replace_nodes: Array[String] = [
-		"Parallax2D7", "Parallax2D6", "Parallax2D5", "Parallax2D4", "Parallax2D3", "Parallax2D2"
+		"Parallax2D8", "Parallax2D7", "Parallax2D6", "Parallax2D5", "Parallax2D4", "Parallax2D3", "Parallax2D2"
 	]
 	for pname in replace_nodes:
 		var pn = pb.get_node_or_null(pname)
@@ -237,18 +237,26 @@ static func apply_mine_sky_panorama(mine: Node) -> void:
 		if not is_instance_valid(hd_layer):
 			hd_layer = Parallax2D.new()
 			hd_layer.name = "RemasteredHDSkyParallax"
-			hd_layer.scroll_scale = Vector2(0.14, 0.10)
+			hd_layer.scroll_scale = Vector2(0.12, 0.08)
 			hd_layer.repeat_size = Vector2(2048.0, 0.0)
-			hd_layer.repeat_times = 4
+			hd_layer.repeat_times = 6
 			hd_layer.z_index = -10
+
+			# Deep sunlit zenith sky cap above the panorama so max zoom-out never shows a dark void
+			var zenith := ColorRect.new()
+			zenith.name = "ZenithSkyCap"
+			zenith.color = Color(0.24, 0.46, 0.74, 1.0)
+			zenith.position = Vector2(-1200.0, -2400.0)
+			zenith.size = Vector2(2400.0, 2100.0)
+			hd_layer.add_child(zenith)
 
 			var spr := Sprite2D.new()
 			spr.name = "HDSkySprite"
 			spr.texture = sky_tex
 			spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			spr.centered = true
-			spr.position = Vector2(0.0, -250.0)
-			spr.scale = Vector2(1.0, 1.05)
+			spr.position = Vector2(0.0, -90.0)
+			spr.scale = Vector2(1.0, 1.45)
 			hd_layer.add_child(spr)
 
 			pb.add_child(hd_layer)
@@ -256,3 +264,56 @@ static func apply_mine_sky_panorama(mine: Node) -> void:
 		hd_layer.visible = true
 	elif is_instance_valid(hd_layer):
 		hd_layer.visible = false
+
+	# Upgrade surface Miner's Cottage & Coal Stockpile Depot with Nano Banana HD sprites!
+	_apply_surface_hd_props(mine, enable_hd)
+
+static func _apply_surface_hd_props(mine: Node, enable_hd: bool) -> void:
+	var depot_tex: Texture2D = ASSETS.get_texture("hd_coal_depot.png") if enable_hd else null
+	var cottage_tex: Texture2D = ASSETS.get_texture("hd_miners_cottage.png") if enable_hd else null
+
+	# Upgrade Stockpile sprite cleanly matching 80x48 world footprint
+	var sp = mine.get_node_or_null("Stockpile")
+	if is_instance_valid(sp):
+		var sp_spr: Sprite2D = sp as Sprite2D if (sp is Sprite2D) else (sp.find_child("*Sprite*", true, false) as Sprite2D)
+		if is_instance_valid(sp_spr):
+			if not sp_spr.has_meta("hd_orig_tex"):
+				sp_spr.set_meta("hd_orig_tex", sp_spr.texture)
+				sp_spr.set_meta("hd_orig_scale", sp_spr.scale)
+				sp_spr.set_meta("hd_orig_offset", sp_spr.offset)
+			if enable_hd and depot_tex != null:
+				sp_spr.texture = depot_tex
+				sp_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				var sc: float = 96.0 / float(depot_tex.get_width())
+				sp_spr.scale = Vector2(sc, sc)
+				sp_spr.offset = Vector2(0.0, -float(depot_tex.get_height()) * 0.14)
+			elif not enable_hd and sp_spr.has_meta("hd_orig_tex"):
+				sp_spr.texture = sp_spr.get_meta("hd_orig_tex")
+				sp_spr.scale = sp_spr.get_meta("hd_orig_scale")
+				sp_spr.offset = sp_spr.get_meta("hd_orig_offset")
+				sp_spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+	# Upgrade Miner's HomeWithDoor sprite matching 80x80 world footprint
+	if cottage_tex != null or not enable_hd:
+		for child in mine.find_children("*", "Sprite2D", true, false):
+			var s := child as Sprite2D
+			if not is_instance_valid(s) or not s.texture:
+				continue
+			var rpath: String = str(s.texture.resource_path)
+			if ("HomeWithDoor" in rpath or s.has_meta("hd_is_cottage")) and not ("Mermaid" in s.name):
+				if not s.has_meta("hd_is_cottage"):
+					s.set_meta("hd_is_cottage", true)
+					s.set_meta("hd_orig_tex", s.texture)
+					s.set_meta("hd_orig_scale", s.scale)
+					s.set_meta("hd_orig_offset", s.offset)
+				if enable_hd and cottage_tex != null:
+					s.texture = cottage_tex
+					s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+					var sc2: float = 92.0 / float(cottage_tex.get_width())
+					s.scale = Vector2(sc2, sc2)
+					s.offset = Vector2(0.0, -float(cottage_tex.get_height()) * 0.08)
+				elif not enable_hd:
+					s.texture = s.get_meta("hd_orig_tex")
+					s.scale = s.get_meta("hd_orig_scale")
+					s.offset = s.get_meta("hd_orig_offset")
+					s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

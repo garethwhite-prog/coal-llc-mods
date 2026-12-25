@@ -3,6 +3,7 @@ extends Node
 const CFG := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualConfig.gd")
 const ASSETS := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualAssets.gd")
 const MENU_FX := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualMenuOverhaul.gd")
+const UI_THEME := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualUITheme.gd")
 
 const POST_SHADER_CODE := """
 shader_type canvas_item;
@@ -158,6 +159,7 @@ var _tracked_scene: Node = null
 var _tracked_mine: Node = null
 var _tracked_player: Node2D = null
 var _tracked_chunks_parent: Node = null
+var _ui_scan_timer: float = 0.0
 var _smooth_depth: float = 0.0
 var _smooth_aim: Vector2 = Vector2.RIGHT
 
@@ -287,12 +289,15 @@ func _on_bomb_explode(pos, radius) -> void:
 
 func apply_settings() -> void:
 	CFG.ensure_loaded()
+	var want_ui: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_ui_enabled
+	UI_THEME.apply_global_theme(want_ui)
 	_apply_fps_and_vsync()
 	_apply_world_environment()
 	_apply_shader_uniforms()
 	_apply_scene_fx_state()
 	if is_instance_valid(_tracked_scene):
 		MENU_FX.apply_to_scene(_tracked_scene, _mote_tex)
+		UI_THEME.enhance_ui_subtree(_tracked_scene, want_ui)
 	if is_instance_valid(_tracked_mine):
 		MENU_FX.apply_mine_sky_panorama(_tracked_mine)
 		_refresh_all_chunk_materials()
@@ -522,20 +527,30 @@ func _process(delta: float) -> void:
 					_tracked_chunks_parent = null
 					_apply_world_environment()
 					_apply_scene_fx_state()
+				var want_ui_m: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_ui_enabled
+				UI_THEME.enhance_ui_subtree.call_deferred(cur_node, want_ui_m)
 			else:
 				_tracked_mine = null
 				_tracked_player = null
 				_tracked_chunks_parent = null
 				_apply_world_environment()
 				_apply_scene_fx_state()
-				# Apply HD Main Menu / End-of-Day overhaul deferred so mod_manager buttons are mounted first
 				MENU_FX.apply_to_scene.call_deferred(cur_node, _mote_tex)
+				var want_ui_o: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_ui_enabled
+				UI_THEME.enhance_ui_subtree.call_deferred(cur_node, want_ui_o)
 		else:
 			_tracked_mine = null
 			_tracked_player = null
 			_tracked_chunks_parent = null
 			_apply_world_environment()
 			_apply_scene_fx_state()
+
+	# Periodic lightweight pass (1.2s) to style dynamically spawned shop cards, tooltips & popups
+	if CFG.preset != CFG.PRESET_VANILLA_OFF and CFG.hd_ui_enabled and is_instance_valid(_tracked_scene):
+		_ui_scan_timer += delta
+		if _ui_scan_timer >= 1.2:
+			_ui_scan_timer = 0.0
+			UI_THEME.enhance_ui_subtree(_tracked_scene, true)
 
 	if CFG.preset == CFG.PRESET_VANILLA_OFF:
 		return

@@ -1,7 +1,7 @@
 {
     "name":  "drone_workforce_mod",
     "namespace":  "gareth",
-    "version_number":  "1.1.0",
+    "version_number":  "2.0.0",
     "description":  "Replaces all walking employee miners with hovering quadcopter laser drones and transforms UFO collectors into heavy-lift cargo quadcopters.",
     "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
     "dependencies":  [

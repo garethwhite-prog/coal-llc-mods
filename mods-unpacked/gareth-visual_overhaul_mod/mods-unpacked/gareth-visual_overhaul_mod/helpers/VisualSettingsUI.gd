@@ -35,7 +35,7 @@ static func build_graphics_tab(settings: Node) -> void:
 	margin.add_child(vbox)
 
 	var title := Label.new()
-	title.text = "Coal LLC Remastered v2.0 — HD Graphics & GPU Overhaul"
+	title.text = "Coal LLC Remastered v2.5 — Full HD UI, Sprites & GPU Overhaul"
 	title.add_theme_font_size_override("font_size", 20)
 	title.modulate = Color(0.45, 0.90, 1.0)
 	vbox.add_child(title)
@@ -156,8 +156,18 @@ static func build_graphics_tab(settings: Node) -> void:
 	)
 	vbox.add_child(shock_chk)
 
+	var hd_ui_chk := CheckButton.new()
+	hd_ui_chk.text = "Remastered Dark-Gold HD UI Theme & GPU HD-2D Icon Shader (Shop, HUD, Org Chart)"
+	hd_ui_chk.button_pressed = CFG.hd_ui_enabled
+	hd_ui_chk.toggled.connect(func(pressed: bool):
+		CFG.hd_ui_enabled = pressed
+		CFG.save_config()
+		CFG.notify_controller()
+	)
+	vbox.add_child(hd_ui_chk)
+
 	var hd_art_chk := CheckButton.new()
-	hd_art_chk.text = "HD Remastered Main Menu, Forged-Iron Logo & Seamless Alpine Sky Panorama"
+	hd_art_chk.text = "HD Remastered Main Menu, Forged-Iron Logo, Surface Props & Sky Panorama"
 	hd_art_chk.button_pressed = CFG.hd_art_enabled
 	hd_art_chk.toggled.connect(func(pressed: bool):
 		CFG.hd_art_enabled = pressed
@@ -196,6 +206,7 @@ static func build_graphics_tab(settings: Node) -> void:
 		headlamp_chk.set_pressed_no_signal(CFG.headlamp_enabled)
 		particles_chk.set_pressed_no_signal(CFG.particles_enabled)
 		shock_chk.set_pressed_no_signal(CFG.shockwaves_enabled)
+		hd_ui_chk.set_pressed_no_signal(CFG.hd_ui_enabled)
 		hd_art_chk.set_pressed_no_signal(CFG.hd_art_enabled)
 		hd_tile_chk.set_pressed_no_signal(CFG.hd_tilemap_shader)
 		sharp_chk.set_pressed_no_signal(CFG.sharp_pixel_aa)

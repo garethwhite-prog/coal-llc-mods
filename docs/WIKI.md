@@ -157,9 +157,9 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | :--- | :--- | :--- |
 | `gareth-more_employees_mod` | `v1.1.1` | Executive Miner tiers (Executive VP, Managing Director, Chief Mining Officer, Titan Miner). |
 | `gareth-more_collectors_mod` | `v1.1.1` | Cosmic Collector tiers (Vortex, Quantum, Abyssal, Singularity Collectors). |
-| `gareth-weapon_workers_mod` | `v1.4.0` | Monopoly-themed colour-coded Title Deed × Pokemon Card Weapon Workers chart with Search/Affordable filters, 1-click Chain Promotion Calculator, cached player lookup, and breakable-tile targeting. |
+| `gareth-weapon_workers_mod` | `v1.5.0` | Monopoly-themed Title Deed × Pokemon Card Weapon Workers chart with Chain-Promotion Calculator, immediate mine deployment, shaft auto-warp, dynamic late-game damage scaling, and buffered icons. |
 | `gareth-employee_passives_mod` | `v1.1.0` | Adds Employee Miner Range, Miner Pickup Speed, and Collector Magnet Range passives (cached `LootDrops` + throttled magnet pull). |
-| `gareth-drone_workforce_mod` | `v1.1.0` | Transforms walking miners into hovering quadcopter laser drones and UFOs into heavy-lift cargo quadcopters (RAM-cached GPU textures, clean sprite hiding). |
+| `gareth-drone_workforce_mod` | `v2.0.0` | Replaces walking miners with Nano Banana 256×256 HD laser quadcopter drones and UFOs with HD amber-gold cargo quadcopters (RAM-cached textures). |
 | `gareth-collector_priority_mod` | `v2.0.0` | Settings → **Collector** fleet manager: Closest, Most Valuable, Quota (Coal First), Random / Mixed Workforce (different priorities per collector), Specific Mineral Target (15 ores/gems), and Auto-Assist & Complete Tabatha Quests. |
 | `gareth-vacuum_depot_mod` | `v1.1.0` | Collectors deposit directly into the vacuum nozzle when it is closer than the surface stockpile (cached nozzle reference). |
 | `gareth-buyable_vacuums_mod` | `v1.0.0` | Makes Vacuum upgrades directly purchasable in the Bonus Shop up to Level 8 (600 tiles). |
@@ -174,7 +174,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | Mod ID | Version | Description |
 | :--- | :--- | :--- |
 | `gareth-hardware_booster_mod` | `v2.2.0` | **Real Godot 4 High-RAM Performance Engine** (`WorkerThreadPool` chunk gen, **32 GB High-RAM predictive background chunk cache & resource pinning**, empty-chunk tile-effect skip, pooled bullets & minigun anti-jam watchdog, throttled quest UI polling, batched effect overlays, O(1) loot merging, physics sleep, frame-budgeted mega-bombs, and 30s `[PerfTelemetry]` logs). |
-| `gareth-visual_overhaul_mod` | `v2.0.0` | **Coal LLC Remastered HD Graphics & Vulkan GPU Overhaul**: Nano Banana HD Main Menu & Forged-Iron Crystal Logo, seamless HD alpine sky panorama, GPU HD-2D TileMap 3D bevel relief & crystalline ore shimmer shader, Vulkan Forward+ HDR Bloom & ACES tonemapping (in-mine only, crisp menus/HUD), depth-reactive lighting & headlamp cone, `PointLight2D`, GPU Compute motes/embers/starlight, blast shockwaves, and high-refresh FPS unlock (**Settings → Graphics**). |
+| `gareth-visual_overhaul_mod` | `v2.5.0` | **Coal LLC Remastered Complete HD Graphics & Vulkan GPU Overhaul**: Forged-Obsidian & Gold Global HD UI Theme, GPU HD-2D Icon Shader across all equipment/bonus/employee icons, Nano Banana HD Main Menu, Forged-Iron Logo, Seamless Alpine Sky, HD Explorer Backpack, HD Miner's Cottage & Coal Depot, GPU HD-2D TileMap relief & ore shimmer, Vulkan Forward+ HDR Bloom/Lighting/Shockwaves, and FPS unlock (**Settings → Graphics**). |
 | `gareth-emergency_deposit_mod` | `v1.2.0` | Emergency ore teleport beacon (`F6` / `G`): banks 25% of carried ore straight to stockpile from anywhere (HUD cleanly hidden outside mines). |
 | `gareth-infini_platform_mod` | `v1.0.0` | Builds a continuous horizontal bridge across open gaps up to solid walls (max 200 blocks). |
 | `gareth-reach_expansion_mod` | `v1.1.0` | Rare Bonus Shop perk (`$15,000`) expanding stockpile and NPC interaction reach by +1 tile (+24px) with O(1) cached player lookup. |
@@ -190,7 +190,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 ## 10. Bonus & Standalone Community Mods
 
-- **`gareth-henry_the_hoover_mod`** (`v1.1.0`) — Authentic Numatic Henry/Hetty/Harry/George/Charles 5-tier vacuum cleaner reskin (RAM-cached textures + 1.0s audio rate limit).
+- **`gareth-henry_the_hoover_mod`** (`v2.0.0`) — Nano Banana 256×256 HD Numatic Henry/Hetty/Harry/George/Charles 5-tier vacuum cleaner reskin (RAM-cached hue-shifted tiers + 1.0s audio rate limit).
 - **`gareth-scrap_and_delivery_mod`** (`v1.0.0`) — Mid-shift 50% scrap recycling and 10-second Amazon parachute deliveries (`B`).
 - **`gareth-donkey_kong_mod`** (`v1.0.0`) — Surface gorilla hazard tossing rolling stun barrels down shafts.
 - **`gareth-teletubbies_mod`** (`v1.1.0`) — Noo-Noo vacuum reskin, Baby Sun timer, and colourful workforce reskins (cached per-entity tinting).

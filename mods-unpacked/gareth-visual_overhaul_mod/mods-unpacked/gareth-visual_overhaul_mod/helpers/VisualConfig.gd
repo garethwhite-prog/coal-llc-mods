@@ -33,6 +33,7 @@ static var shockwaves_enabled: bool = true
 static var sharp_pixel_aa: bool = true
 static var hd_art_enabled: bool = true
 static var hd_tilemap_shader: bool = true
+static var hd_ui_enabled: bool = true
 static var fps_cap: int = 144
 static var vsync: bool = false
 
@@ -64,6 +65,7 @@ static func ensure_loaded() -> void:
 	sharp_pixel_aa = bool(parsed.get("sharp_pixel_aa", true))
 	hd_art_enabled = bool(parsed.get("hd_art_enabled", true))
 	hd_tilemap_shader = bool(parsed.get("hd_tilemap_shader", true))
+	hd_ui_enabled = bool(parsed.get("hd_ui_enabled", true))
 	fps_cap = maxi(0, int(parsed.get("fps_cap", 144)))
 	vsync = bool(parsed.get("vsync", false))
 
@@ -82,6 +84,7 @@ static func save_config() -> void:
 		"sharp_pixel_aa": sharp_pixel_aa,
 		"hd_art_enabled": hd_art_enabled,
 		"hd_tilemap_shader": hd_tilemap_shader,
+		"hd_ui_enabled": hd_ui_enabled,
 		"fps_cap": fps_cap,
 		"vsync": vsync
 	}
@@ -106,6 +109,7 @@ static func apply_preset(new_preset: int, notify: bool = true) -> void:
 			sharp_pixel_aa = true
 			hd_art_enabled = true
 			hd_tilemap_shader = true
+			hd_ui_enabled = true
 			if fps_cap == 60:
 				fps_cap = 144
 		PRESET_HIGH:
@@ -121,6 +125,7 @@ static func apply_preset(new_preset: int, notify: bool = true) -> void:
 			sharp_pixel_aa = true
 			hd_art_enabled = true
 			hd_tilemap_shader = true
+			hd_ui_enabled = true
 			if fps_cap == 60:
 				fps_cap = 120
 		PRESET_CRISP_HD:
@@ -136,6 +141,7 @@ static func apply_preset(new_preset: int, notify: bool = true) -> void:
 			sharp_pixel_aa = true
 			hd_art_enabled = true
 			hd_tilemap_shader = true
+			hd_ui_enabled = true
 		PRESET_VANILLA_OFF:
 			bloom_intensity = 0.0
 			atmosphere_strength = 0.0
@@ -149,6 +155,7 @@ static func apply_preset(new_preset: int, notify: bool = true) -> void:
 			sharp_pixel_aa = false
 			hd_art_enabled = false
 			hd_tilemap_shader = false
+			hd_ui_enabled = false
 			fps_cap = 60
 	save_config()
 	if notify:

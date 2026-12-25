@@ -636,11 +636,15 @@ func _load_weapon_tex(path: String) -> Texture2D:
         return _icon_tex_cache[path]
     var tex: Texture2D = null
     if ResourceLoader.exists(path):
-        tex = load(path)
-    elif FileAccess.file_exists(path):
-        var img: Image = Image.load_from_file(path)
-        if img:
-            tex = ImageTexture.create_from_image(img)
+        var res = load(path)
+        if res is Texture2D:
+            tex = res
+    if tex == null and FileAccess.file_exists(path):
+        var bytes: PackedByteArray = FileAccess.get_file_as_bytes(path)
+        if bytes.size() > 8:
+            var img := Image.new()
+            if img.load_png_from_buffer(bytes) == OK:
+                tex = ImageTexture.create_from_image(img)
     _icon_tex_cache[path] = tex
     return tex
 
