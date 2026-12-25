@@ -120,7 +120,7 @@ $packMeta = @{
     }
     "02_Beyond_Onyx_And_Endgame_Arsenal" = @{
         Name        = "pack_02_beyond_onyx_aio"
-        Version     = "1.3.2"
+        Version     = "1.3.3"
         DisplayName = "Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal (AIO)"
         ZipFile     = "02_Beyond_Onyx_And_Endgame_Arsenal_AIO.zip"
         Description = "Beyond Onyx Tiers 16-25 (330+ weapons) and Endgame Arsenal expansion for Coal LLC."
@@ -168,7 +168,7 @@ $packMeta = @{
     }
     "09_Coal_LLC_2_0" = @{
         Name        = "coal_llc_2_0_aio"
-        Version     = "3.2.0"
+        Version     = "3.2.1"
         DisplayName = "Coal LLC 2.0 - Next-Gen Sequel Edition (AIO)"
         ZipFile     = "Coal_LLC_2_0_AIO.zip"
         Description = "100% Standalone Next-Gen Sequel Overhaul: Industrial Automation (Conveyors, Blast Furnaces, Seismic Thumpers, Quantum Pylons), Roguelite Boardroom Relic Drafts & Flash Contracts, Dynamic Dusk/Biomes & All-HD Remaster, 32GB High-RAM 144 FPS Engine (F3 HUD), and Twin-Stick Controller Support."

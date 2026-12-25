@@ -1,11 +1,11 @@
-[size=5][b]Coal LLC 2.0 — Next-Gen Sequel Edition (v3.2.0)[/b][/size]
+[size=5][b]Coal LLC 2.0 — Next-Gen Sequel Edition (v3.2.1)[/b][/size]
 A [b]100% standalone[/b] next-generation sequel overhaul for Coal LLC bundling [b]5 flagship mods in one flat zero-nested-archive plug-and-play package[/b]: Subterranean Industrial Automation (Conveyors & Blast Furnaces), Roguelite Boardroom Relic Drafts & Live Flash Contracts, Complete HD-2D Geode Gem TileSet & All-Worlds/Icons Remaster, 32GB High-RAM 144 FPS Engine ([code]F3[/code] Telemetry), and Full Twin-Stick Controller / Steam Deck Support!
 
-[size=3][b]What's New in v3.2.0[/b][/size]
+[size=3][b]What's New in v3.2.1[/b][/size]
 [list]
+[*] [b]16x16 Logical HDScaledTexture2D Engine Wrapper & Frame-0 World Sprite Scaling[/b]: Wraps all 128x128 HD ores, gems, and high-res mod items in a custom [code]HDScaledTexture2D[/code] resource (16x16 logical world dimensions + 128x128 trilinear-mipmapped GPU rendering) with synchronous Frame-0 hooks on [code]ItemPickup2[/code], [code]FlyingCoal[/code], [code]Pickaxe[/code], and [code]player_2[/code] — completely eliminating oversized world pickups, oversized held items, and deposit clutter while keeping every UI hotbar/shop icon razor-sharp!
 [*] [b]All 12 World Select Maps Remastered in Hand-Painted HD-2D[/b]: Includes all 7 Vanilla worlds PLUS bespoke 800x450 geological cross-sections for all 5 [url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05 Custom Maps[/b][/url] ([i]Lost Expedition[/i], [i]Tectonic Faultline[/i], [i]The Living Canvas[/i], [i]The Abyssal Trench[/i], and [i]Diagonal Seams[/i])!
 [*] [b]64x64 Sculpted Geode Gem & Layer-Border TileSet Remaster[/b]: Every mineral and gem block in the mine now displays a crisp 64x64 sculpted gem or gleaming metallic nugget nested inside a recessed geode cavity while preserving clean native rock layer borders across all 12 strata!
-[*] [b]Crisp 16x16 World Pickups & Compact Translucent Deposit Wisps[/b]: Normalized 128x128 HD ore pickup stacks to clean 16x16 world scale and refined Stockpile deposit wisps to subtle 38%-opacity micro-gems so massive harvests never obscure gameplay, plus sequenced Day 3+ Boardroom Relic Drafts cleanly after End-of-Day Earnings.
 [/list]
 
 [size=3][b]What's Included (5 Flagship Next-Gen Mods — Zero Dependencies!)[/b][/size]

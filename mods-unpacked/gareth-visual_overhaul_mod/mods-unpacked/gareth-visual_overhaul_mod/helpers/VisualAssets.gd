@@ -108,6 +108,8 @@ static func get_texture(filename: String) -> Texture2D:
 		err = img.load_jpg_from_buffer(bytes)
 	if err != OK:
 		return null
+	if not filename.begins_with("tiles/"):
+		img.generate_mipmaps()
 	var tex := ImageTexture.create_from_image(img)
 	_tex_cache[filename] = tex
 	return tex

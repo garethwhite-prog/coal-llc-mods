@@ -461,9 +461,9 @@ static func enhance_ui_subtree(root: Node, enabled: bool) -> void:
 						elif not enabled and tr.has_meta("hd_orig_tex"):
 							tr.texture = tr.get_meta("hd_orig_tex")
 							tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-					elif tr.texture.get_width() > 64 or tr.texture.get_height() > 64:
+					elif ("source_texture" in tr.texture) or tr.texture.get_width() > 64 or tr.texture.get_height() > 64:
 						if enabled:
-							tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+							tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 							if tr.material == icon_mat:
 								tr.material = null
 						elif tr.material == icon_mat:
@@ -491,9 +491,9 @@ static func enhance_ui_subtree(root: Node, enabled: bool) -> void:
 						elif not enabled and tb.has_meta("hd_orig_tex"):
 							tb.texture_normal = tb.get_meta("hd_orig_tex")
 							tb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-					elif tb.texture_normal.get_width() > 64 or tb.texture_normal.get_height() > 64:
+					elif ("source_texture" in tb.texture_normal) or tb.texture_normal.get_width() > 64 or tb.texture_normal.get_height() > 64:
 						if enabled:
-							tb.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+							tb.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 							if tb.material == icon_mat:
 								tb.material = null
 						elif tb.material == icon_mat:

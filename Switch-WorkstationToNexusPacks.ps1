@@ -33,6 +33,11 @@ function Clear-HookCache {
         Remove-Item $hooksZip -Force
         Write-Host "Cleared stale mod-hooks.zip (will regenerate cleanly on next launch)."
     }
+    $mlCache = "C:\Users\garet\AppData\Roaming\Godot\app_userdata\Coal LLC\mod_loader_cache.json"
+    if (Test-Path $mlCache) {
+        Remove-Item $mlCache -Force
+        Write-Host "Cleared stale mod_loader_cache.json."
+    }
 }
 
 function Backup-And-Clean-GarethZips {

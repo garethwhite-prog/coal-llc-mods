@@ -2,6 +2,7 @@ class_name VisualIconRemaster
 extends RefCounted
 
 const ASSETS := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualAssets.gd")
+const HD_TEX := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/HDScaledTexture2D.gd")
 
 const ORE_MAP: Dictionary = {
 	"res://resources/Items/Coal.tres": "ores/ore_coal.png",
@@ -77,17 +78,52 @@ const CLASS_MAP: Dictionary = {
 }
 
 static var _orig_ore_tex: Dictionary = {}
+static var _wrapped_ore_tex: Dictionary = {}
 static var _orig_world_tex: Dictionary = {}
 static var _orig_class_tex: Dictionary = {}
+
+static func _get_wrapped_ore_texture(rel_path: String) -> Texture2D:
+	if _wrapped_ore_tex.has(rel_path):
+		return _wrapped_ore_tex[rel_path]
+	var raw_tex: Texture2D = ASSETS.get_texture(rel_path)
+	if raw_tex == null:
+		return null
+	var wrapped: Texture2D = HD_TEX.wrap(raw_tex, 16)
+	_wrapped_ore_tex[rel_path] = wrapped
+	return wrapped
 
 static func apply_all(enabled: bool) -> void:
 	_apply_ores(enabled)
 	_apply_worlds(enabled)
 	_apply_classes(enabled)
 	refresh_live_inventories(enabled)
+	_wrap_all_oversized_mod_items()
+
+static func _wrap_item_if_oversized(item) -> void:
+	if not item or not ("itemTexture" in item) or item.itemTexture == null:
+		return
+	var tex: Texture2D = item.itemTexture
+	if "source_texture" in tex:
+		return
+	if tex.get_width() > 22 or tex.get_height() > 22:
+		item.itemTexture = HD_TEX.wrap(tex, 16)
+
+static func _wrap_all_oversized_mod_items() -> void:
+	if not Gvars:
+		return
+	if "item_unlocks" in Gvars and Gvars.item_unlocks:
+		var iu = Gvars.item_unlocks
+		for list_prop in ["all_items", "all_sellables"]:
+			if list_prop in iu and iu.get(list_prop) is Array:
+				for it in iu.get(list_prop):
+					_wrap_item_if_oversized(it)
+	for g_prop in ["resources_to_save", "all_sellables"]:
+		if g_prop in Gvars and Gvars.get(g_prop) is Array:
+			for it in Gvars.get(g_prop):
+				_wrap_item_if_oversized(it)
 
 static func refresh_live_inventories(enabled: bool) -> void:
-	if not enabled or not Gvars:
+	if not Gvars:
 		return
 	for inv_prop in ["playerInventory", "stockpileInventory"]:
 		if inv_prop in Gvars and Gvars.get(inv_prop):
@@ -97,12 +133,21 @@ static func refresh_live_inventories(enabled: bool) -> void:
 					if inv_item and ("item" in inv_item) and inv_item.item:
 						var rp: String = str(inv_item.item.resource_path)
 						if ORE_MAP.has(rp):
-							var hd_tex: Texture2D = ASSETS.get_texture(str(ORE_MAP[rp]))
-							if hd_tex != null:
-								inv_item.item.itemTexture = hd_tex
+							if enabled:
+								var hd_tex: Texture2D = _get_wrapped_ore_texture(str(ORE_MAP[rp]))
+								if hd_tex != null:
+									inv_item.item.itemTexture = hd_tex
+							elif _orig_ore_tex.has(rp):
+								inv_item.item.itemTexture = _orig_ore_tex[rp]
+						else:
+							_wrap_item_if_oversized(inv_item.item)
 
 static func normalize_pickup_sprites(pickup_obj) -> void:
-	if not is_instance_valid(pickup_obj) or not ("sprites" in pickup_obj):
+	if not is_instance_valid(pickup_obj):
+		return
+	if "pickupItem" in pickup_obj and pickup_obj.pickupItem:
+		_wrap_item_if_oversized(pickup_obj.pickupItem)
+	if not ("sprites" in pickup_obj):
 		return
 	for spr in pickup_obj.sprites:
 		if not is_instance_valid(spr) or not (spr is Sprite2D):
@@ -112,15 +157,57 @@ static func normalize_pickup_sprites(pickup_obj) -> void:
 			s.set_meta("hd_base_scale", s.scale)
 		var base_sc: Vector2 = s.get_meta("hd_base_scale")
 		var tex: Texture2D = s.texture
+		if tex != null and not ("source_texture" in tex) and (tex.get_width() > 22 or tex.get_height() > 22):
+			tex = HD_TEX.wrap(tex, 16)
+			s.texture = tex
 		if tex != null:
 			var max_dim: int = maxi(tex.get_width(), tex.get_height())
 			if max_dim > 22:
-				var factor: float = 16.0 / float(max_dim)
-				s.scale = base_sc * factor
-				s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+				s.scale = base_sc * (16.0 / float(max_dim))
+				s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			elif "source_texture" in tex:
+				s.scale = base_sc
+				s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 			else:
 				s.scale = base_sc
 				s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+static func normalize_flying_item(node: Node) -> void:
+	if not is_instance_valid(node):
+		return
+	var parent_n: Node = node.get_parent()
+	if is_instance_valid(parent_n):
+		var active_flying: int = 0
+		for sib in parent_n.get_children():
+			if is_instance_valid(sib) and ("destination_coords" in sib) and not sib.is_queued_for_deletion():
+				active_flying += 1
+		if active_flying > 8:
+			node.visible = false
+			node.queue_free()
+			return
+	if "itemTexture" in node and node.itemTexture != null:
+		node.itemTexture = HD_TEX.wrap(node.itemTexture, 16)
+	if node is CanvasItem:
+		(node as CanvasItem).modulate.a = 0.38
+	var scaled_any: bool = false
+	for child in node.find_children("*", "Sprite2D", true, false):
+		var s := child as Sprite2D
+		if not is_instance_valid(s):
+			continue
+		if not s.has_meta("hd_base_scale"):
+			s.set_meta("hd_base_scale", s.scale)
+		var base_sc: Vector2 = s.get_meta("hd_base_scale")
+		var tex: Texture2D = s.texture if s.texture != null else (node.get("itemTexture") as Texture2D)
+		if tex != null and not ("source_texture" in tex) and (tex.get_width() > 22 or tex.get_height() > 22):
+			tex = HD_TEX.wrap(tex, 16)
+		if tex != null:
+			s.texture = tex
+		var max_dim: int = maxi(tex.get_width(), tex.get_height()) if tex != null else 16
+		s.scale = base_sc * (9.5 / float(maxi(16, max_dim)))
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		scaled_any = true
+	if not scaled_any and (node is Node2D):
+		(node as Node2D).scale = Vector2.ONE * (9.5 / 16.0)
 
 static func normalize_all_mine_pickups(mine: Node) -> void:
 	if not is_instance_valid(mine):
@@ -142,69 +229,43 @@ static func normalize_world_item_node(node: Node) -> void:
 	if "sprites" in node and "pickupItem" in node:
 		normalize_pickup_sprites(node)
 		return
-	# Normalize FlyingItem.tscn (spawned via Stockpile.add_sibling when depositing ore: compact 9x9 translucent wisp, capped cleanly!)
 	if "itemTexture" in node and "destination_coords" in node:
-		var parent_n: Node = node.get_parent()
-		if is_instance_valid(parent_n):
-			var active_flying: int = 0
-			for sib in parent_n.get_children():
-				if is_instance_valid(sib) and ("destination_coords" in sib) and not sib.is_queued_for_deletion():
-					active_flying += 1
-			if active_flying > 8:
-				node.visible = false
-				node.queue_free()
-				return
-		if node is CanvasItem:
-			(node as CanvasItem).modulate.a = 0.38
-		var scaled_any: bool = false
-		for child in node.find_children("*", "Sprite2D", true, false):
-			var s := child as Sprite2D
-			if not is_instance_valid(s):
-				continue
-			if not s.has_meta("hd_base_scale"):
-				s.set_meta("hd_base_scale", s.scale)
-			var base_sc: Vector2 = s.get_meta("hd_base_scale")
-			var tex: Texture2D = s.texture if s.texture != null else (node.itemTexture as Texture2D)
-			var max_dim: int = maxi(tex.get_width(), tex.get_height()) if tex != null else 16
-			s.scale = base_sc * (9.5 / float(maxi(16, max_dim)))
-			s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-			scaled_any = true
-		if node is Sprite2D:
-			var s0 := node as Sprite2D
-			if not s0.has_meta("hd_base_scale"):
-				s0.set_meta("hd_base_scale", s0.scale)
-			var b0: Vector2 = s0.get_meta("hd_base_scale")
-			var t0: Texture2D = s0.texture if s0.texture != null else (node.itemTexture as Texture2D)
-			var m0: int = maxi(t0.get_width(), t0.get_height()) if t0 != null else 16
-			s0.scale = b0 * (9.5 / float(maxi(16, m0)))
-			s0.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-			scaled_any = true
-		if not scaled_any and (node is Node2D):
-			var n2 := node as Node2D
-			var t_fb: Texture2D = node.itemTexture as Texture2D
-			var m_fb: int = maxi(t_fb.get_width(), t_fb.get_height()) if t_fb != null else 16
-			n2.scale = Vector2.ONE * (9.5 / float(maxi(16, m_fb)))
+		normalize_flying_item(node)
 
 static func normalize_player_equipped_sprite(player_obj) -> void:
 	if not is_instance_valid(player_obj) or not ("equipped_item_sprite" in player_obj):
 		return
+	if "item_equipped" in player_obj and player_obj.item_equipped:
+		_wrap_item_if_oversized(player_obj.item_equipped)
 	var s = player_obj.equipped_item_sprite
 	if not is_instance_valid(s) or not (s is Sprite2D):
 		return
 	var spr := s as Sprite2D
-	if not spr.has_meta("hd_base_scale"):
-		spr.set_meta("hd_base_scale", spr.scale)
-	var base_sc: Vector2 = spr.get_meta("hd_base_scale")
 	var tex: Texture2D = spr.texture
-	if tex != null:
-		var max_dim: int = maxi(tex.get_width(), tex.get_height())
-		if max_dim > 28:
-			var factor: float = 18.0 / float(max_dim)
-			spr.scale = base_sc * factor
-			spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		else:
-			spr.scale = base_sc
-			spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if tex != null and not ("source_texture" in tex) and (tex.get_width() > 22 or tex.get_height() > 22):
+		tex = HD_TEX.wrap(tex, 16)
+		spr.texture = tex
+	if tex != null and ("source_texture" in tex):
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	else:
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# Keep scale.x = 1.0 and preserve +/-1.0 flip sign on scale.y set by player_2.gd make_sprite_follow_mouse()
+	spr.scale.x = 1.0
+	spr.scale.y = -1.0 if spr.scale.y < 0.0 else 1.0
+
+static func normalize_pickaxe_pointer(pickaxe_obj) -> void:
+	if not is_instance_valid(pickaxe_obj) or not ("pointer" in pickaxe_obj):
+		return
+	var p = pickaxe_obj.pointer
+	if not is_instance_valid(p) or not (p is Sprite2D):
+		return
+	var spr := p as Sprite2D
+	var tex: Texture2D = spr.texture
+	if tex != null and not ("source_texture" in tex) and (tex.get_width() > 22 or tex.get_height() > 22):
+		tex = HD_TEX.wrap(tex, 16)
+		spr.texture = tex
+	if tex != null and ("source_texture" in tex):
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 static func _apply_ores(enabled: bool) -> void:
 	for res_path in ORE_MAP.keys():
@@ -216,7 +277,7 @@ static func _apply_ores(enabled: bool) -> void:
 		if not _orig_ore_tex.has(res_path):
 			_orig_ore_tex[res_path] = item.itemTexture
 		if enabled:
-			var hd_tex: Texture2D = ASSETS.get_texture(str(ORE_MAP[res_path]))
+			var hd_tex: Texture2D = _get_wrapped_ore_texture(str(ORE_MAP[res_path]))
 			if hd_tex != null:
 				item.itemTexture = hd_tex
 		else:

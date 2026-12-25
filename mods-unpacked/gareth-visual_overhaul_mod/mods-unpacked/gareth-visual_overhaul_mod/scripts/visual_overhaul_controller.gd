@@ -479,6 +479,8 @@ func _on_loot_drop_spawned(child: Node) -> void:
 
 func _on_mine_child_spawned(child: Node) -> void:
 	if is_instance_valid(child):
+		if "destination_coords" in child and (child is CanvasItem):
+			(child as CanvasItem).modulate.a = 0.38
 		ICON_REMASTER.normalize_world_item_node.call_deferred(child)
 
 func _refresh_all_chunk_materials() -> void:
@@ -518,6 +520,8 @@ func _attach_mine_fx(mine: Node, player: Node2D) -> void:
 			sp_parent.connect("child_entered_tree", _on_mine_child_spawned)
 	var ld_container = mine.find_child("LootDrops", true, false)
 	if is_instance_valid(ld_container):
+		if ld_container is CanvasItem and want_art_tiles:
+			(ld_container as CanvasItem).texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		if not ld_container.is_connected("child_entered_tree", _on_loot_drop_spawned):
 			ld_container.connect("child_entered_tree", _on_loot_drop_spawned)
 	ICON_REMASTER.normalize_player_equipped_sprite.call_deferred(player)
@@ -657,6 +661,11 @@ func _process(delta: float) -> void:
 
 	if not is_instance_valid(_tracked_mine) or not is_instance_valid(_tracked_player):
 		return
+
+	if "equipped_item_sprite" in _tracked_player and is_instance_valid(_tracked_player.equipped_item_sprite):
+		var eq_tex: Texture2D = _tracked_player.equipped_item_sprite.texture
+		if eq_tex != null and not ("source_texture" in eq_tex) and (eq_tex.get_width() > 22 or eq_tex.get_height() > 22):
+			ICON_REMASTER.normalize_player_equipped_sprite(_tracked_player)
 
 	var vp: Viewport = get_viewport()
 	if not vp:

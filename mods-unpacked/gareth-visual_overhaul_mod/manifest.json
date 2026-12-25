@@ -1,7 +1,7 @@
 {
   "name": "visual_overhaul_mod",
   "namespace": "gareth",
-  "version_number": "4.1.0",
+  "version_number": "4.1.1",
   "description": "Coal LLC Remastered - Standalone HD Graphics & Vulkan GPU Overhaul. Features Nano Banana HD painted Main Menu & Forged-Iron Logo, all 12 Vanilla + Pack 05 Custom HD World Select geological cross-sections, 64x64 sculpted geode gem TileSet inlay, seamless HD alpine sky panorama, Vulkan Forward+ HDR Bloom & ACES tonemapping, depth-reactive subterranean lighting & volumetric headlamp cone, GPU Compute atmospheric particles, blast shockwaves, and high-refresh FPS unlock.",
   "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
   "dependencies": [],
