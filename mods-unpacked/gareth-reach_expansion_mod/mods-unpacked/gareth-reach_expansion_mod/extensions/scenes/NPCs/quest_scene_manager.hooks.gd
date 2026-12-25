@@ -3,11 +3,12 @@ extends Object
 func _ready(chain: ModLoaderHookChain) -> void:
 	await chain.execute_next_async([])
 	var qm = chain.reference_object
-	if not is_instance_valid(qm): return
+	if not is_instance_valid(qm):
+		return
 
-	var extra_reach = 0.0
-	if Gvars and ("passives" in Gvars) and Gvars.passives and ("player_reach_bonus" in Gvars.passives):
-		extra_reach = float(Gvars.passives.player_reach_bonus) * 24.0
+	var extra_reach: float = 0.0
+	if Gvars and ("passives" in Gvars) and Gvars.passives and Gvars.passives.has_meta("player_reach_bonus"):
+		extra_reach = float(Gvars.passives.get_meta("player_reach_bonus")) * 24.0
 
 	if extra_reach > 0.0:
 		for qp in qm.find_children("*", "Area2D", true, false):

@@ -1,5 +1,5 @@
 ﻿# US-EXT-04: The Living Canvas Image Quantizer Subterranean Map
-**Status:** In Progress
+**Status:** Completed (`gareth-living_canvas_mod` v1.0.0)
 **Mod:** gareth-living_canvas_mod
 
 **Description:**

@@ -1,5 +1,5 @@
 ﻿# US-EXT-07: Workforce Scaling & Cross-Passive Multipliers
-**Status:** In Progress
+**Status:** Completed (`gareth-employee_passives_mod` v1.1.0, `gareth-dual_multipliers_mod` v1.0.0)
 **Mod:** gareth-employee_passives_mod, gareth-dual_multipliers_mod
 
 **Description:**

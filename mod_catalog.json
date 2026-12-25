@@ -22,7 +22,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.2.0",
+        "tag_name":  "v1.3.0",
         "name":  "Bouncing Ball Class",
         "body":  "Specialist in chaotic kinetic sphere ordnance. Bouncy balls rebound off cavern walls before detonating across 15 mineral tiers.",
         "assets":  [
@@ -132,7 +132,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  "Quadcopter Drone Workforce Overhaul",
         "body":  "Replaces all walking employee miners with hovering quadcopter laser drones and transforms UFO collectors into heavy-lift cargo quadcopters.",
         "assets":  [
@@ -242,7 +242,7 @@
                    ]
     },
     {
-        "tag_name":  "v2.1.0",
+        "tag_name":  "v2.2.0",
         "name":  "Hardware Multi-Thread Booster",
         "body":  "Real Godot 4 performance engine: multi-threaded chunk generation, empty-chunk tile effect skip, pooled bullets \u0026 minigun anti-jam watchdog, throttled quest UI polling, batched overlays, O(1) loot merging, physics sleep, and frame-budgeted mega-bombs.",
         "assets":  [
@@ -275,7 +275,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.5",
+        "tag_name":  "v1.1.0",
         "name":  "Henry the Hoover (Vacuum Reskin)",
         "body":  "Authentic Henry the Hoover visual skin for the industrial vacuum. Body color dynamically updates based on upgrade tier (Henry, Hetty, Harry, George, Charles).",
         "assets":  [
@@ -321,7 +321,7 @@
     {
         "tag_name":  "v1.1.0",
         "name":  "The Knight Class",
-        "body":  "Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180Ãƒâ€šÃ‚Â° frontal arc cleaving rock and ore.",
+        "body":  "Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â° frontal arc cleaving rock and ore.",
         "assets":  [
                        {
                            "name":  "knight_class_mod.zip",
@@ -385,7 +385,7 @@
                    ]
     },
     {
-        "tag_name":  "v2.1.0",
+        "tag_name":  "v2.2.0",
         "name":  "COAL LLC UNIVERSAL MOD MANAGER",
         "body":  "Comprehensive Mod Store featuring multi-repository filtering, live name and author searches, physical staging downloads, and integrated custom Title logo.",
         "assets":  [
@@ -550,7 +550,7 @@
                    ]
     },
     {
-        "tag_name":  "v1.0.0",
+        "tag_name":  "v1.1.0",
         "name":  "Expanded Interaction \u0026 Collection Reach",
         "body":  "Subtly expands the player\u0027s interaction and collection reach by 1 tile. Pick up ore, deposit at the stockpile, and converse with NPCs (like Tabatha the Mermaid) from further away. Appears as a rare, non-exponential upgrade in the bonus shop.",
         "assets":  [
@@ -724,7 +724,7 @@
     },
     {
         "tag_name":  "v1.0.0",
-        "name":  "Coal LLC Remastered — GPU Visual Overhaul",
+        "name":  "Coal LLC Remastered â€” GPU Visual Overhaul",
         "body":  "Hardware Vulkan Forward+ HDR Bloom \u0026 ACES filmic tonemapping, depth-reactive subterranean lighting \u0026 miner headlamp flashlight shader, dynamic PointLight2D lantern \u0026 blast flashes, GPU Compute atmospheric motes/embers/starlight, blast shockwaves, HD-2D sharpening, and high-refresh FPS unlock.",
         "assets":  [
                        {

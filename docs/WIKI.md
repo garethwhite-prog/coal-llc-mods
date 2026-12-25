@@ -48,10 +48,10 @@ ModLoader will rebuild `mod-hooks.zip` cleanly on the next launch.
 
 If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and low GPU utilization, you are hitting **Godot 4's single main-thread bottleneck** (GDScript + SceneTree + 2D Physics capped at 60 FPS).
 
-### What `gareth-hardware_booster_mod` v2.0.0 Fixes Automatically
-| Bottleneck | Vanilla / Legacy Behaviour | Hardware Booster v2.0.0 Optimization |
+### What `gareth-hardware_booster_mod` v2.2.0 Fixes Automatically
+| Bottleneck | Vanilla / Legacy Behaviour | Hardware Booster v2.2.0 Optimization |
 | :--- | :--- | :--- |
-| **Chunk Generation Stutter** | Loops through all 192 `GENERATIVE_TILES` per tile (~307k iterations per 40×40 chunk) on the main thread. | Pre-indexes tiles by stratum (~12× fewer iterations) and evaluates `FastNoiseLite` across CPU cores via `WorkerThreadPool`. |
+| **Chunk Generation Stutter** | Loops through all 192 `GENERATIVE_TILES` per tile (~307k iterations per 40×40 chunk) on the main thread. | Pre-indexes tiles by stratum (~12× fewer iterations), evaluates `FastNoiseLite` across CPU cores via `WorkerThreadPool`, and on `>= 12 GB` RAM PCs **predictively pre-generates chunks into RAM** ahead of the player (with startup `.tres`/`.tscn` resource pinning & 30s `[PerfTelemetry]` diagnostics). |
 | **Elemental Effect Node Storms** | Spawns a separate `Sprite2D` node for every wet, poisoned, or burning tile (10,000–30,000+ nodes). | Batches all wet/poison/fire tiles per chunk into a single `TileEffectOverlay` draw pass. |
 | **Ore Drop Physics Lag** | Spawns 10–20 `RigidBody2D` drops per ore block, puts every drop in `"chunkloaders"` with `can_sleep = false`, and runs `mergeWithNeighbours()` 39/40 frames due to a vanilla modulo bug. | O(1) immediate drop merging into single stacked drops, removes ore from `"chunkloaders"`, enables `can_sleep = true`, and fixes the merge modulo to 1/45 frames. |
 | **Mega-Bomb Freezes** | Radius 66–144 bombs loop over 13,000–65,000 tiles synchronously in 1 frame. | Queues blasts with `radius > 20` into a frame-budgeted shockwave processor (1,400 tiles/physics tick). |
@@ -69,7 +69,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 | Mod ID | Version | Description |
 | :--- | :--- | :--- |
-| `gareth-mod_manager_mod` | `v2.1.0` | In-game Mod Manager & Store with live search, author/category filtering, physical staging downloads, shop search/sort/affordable filters, and camera zoom improvements. |
+| `gareth-mod_manager_mod` | `v2.2.0` | In-game Mod Manager & Store with live search, accurate `ModManifest.authors` attribution, 9-category grouping, physical staging downloads, shop search/sort/affordable filters, and camera zoom improvements. |
 | `gareth-mod_settings_mod` | `v1.1.0` | Settings menu compatibility bridge for Gareth suite tabs. |
 | `gareth-multisave_mod` | `v2.2.0` | 6 isolated career save slots with independent run configs and progression/badge restore. |
 | `gareth-leaderboard_mod` | `v2.0.0` | All-time high scores and career records tracker accessible from the Main Menu & Settings. |
@@ -85,7 +85,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | `gareth-beyond_onyx_mod` | `v1.0.0` | Extends all vanilla & custom Tier 15 Onyx weapons up to Tier 25 (*Obsidian* through *Omnium*) with scaled damage, capped AOE/rates, and colour-tinted icons. |
 | `gareth-endgame_arsenal_mod` | `v1.0.0` | Unlocks vanilla Tiers 12–15 Magic Staffs and all 15 Caustic Poison Guns in the equipment shop. |
 | `gareth-deep_layer_weapons_mod` | `v1.0.0` | Deep strata bonus weapon drops. |
-| `gareth-bouncing_ball_mod` | `v1.2.0` | 15 tiers of ricocheting kinetic demolition spheres with blast shockwaves. |
+| `gareth-bouncing_ball_mod` | `v1.3.0` | 15 tiers of ricocheting kinetic demolition spheres with blast shockwaves (buffered PNG loader + RAM texture cache). |
 | `gareth-laser_beam_mod` | `v1.1.0` | Continuous high-energy collimated laser beam weapon. |
 | `gareth-plasma_raygun_mod` | `v1.0.0` | Experimental plasma raygun module. |
 | `gareth-water_spirit_mod` | `v1.0.0` | Orbital Water Spirit companion that circles the player and saturates surrounding rock strata. |
@@ -159,7 +159,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | `gareth-more_collectors_mod` | `v1.1.1` | Cosmic Collector tiers (Vortex, Quantum, Abyssal, Singularity Collectors). |
 | `gareth-weapon_workers_mod` | `v1.4.0` | Monopoly-themed colour-coded Title Deed × Pokemon Card Weapon Workers chart with Search/Affordable filters, 1-click Chain Promotion Calculator, cached player lookup, and breakable-tile targeting. |
 | `gareth-employee_passives_mod` | `v1.1.0` | Adds Employee Miner Range, Miner Pickup Speed, and Collector Magnet Range passives (cached `LootDrops` + throttled magnet pull). |
-| `gareth-drone_workforce_mod` | `v1.0.0` | Transforms walking miners into hovering quadcopter laser drones and UFOs into heavy-lift cargo quadcopters. |
+| `gareth-drone_workforce_mod` | `v1.1.0` | Transforms walking miners into hovering quadcopter laser drones and UFOs into heavy-lift cargo quadcopters (RAM-cached GPU textures, clean sprite hiding). |
 | `gareth-collector_priority_mod` | `v2.0.0` | Settings → **Collector** fleet manager: Closest, Most Valuable, Quota (Coal First), Random / Mixed Workforce (different priorities per collector), Specific Mineral Target (15 ores/gems), and Auto-Assist & Complete Tabatha Quests. |
 | `gareth-vacuum_depot_mod` | `v1.1.0` | Collectors deposit directly into the vacuum nozzle when it is closer than the surface stockpile (cached nozzle reference). |
 | `gareth-buyable_vacuums_mod` | `v1.0.0` | Makes Vacuum upgrades directly purchasable in the Bonus Shop up to Level 8 (600 tiles). |
@@ -173,11 +173,11 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 | Mod ID | Version | Description |
 | :--- | :--- | :--- |
-| `gareth-hardware_booster_mod` | `v2.1.0` | **Real Godot 4 Performance Engine** (`WorkerThreadPool` chunk gen, empty-chunk tile-effect skip, pooled bullets & minigun anti-jam watchdog, throttled quest UI polling, batched effect overlays, O(1) loot merging, physics sleep, frame-budgeted mega-bombs). |
+| `gareth-hardware_booster_mod` | `v2.2.0` | **Real Godot 4 High-RAM Performance Engine** (`WorkerThreadPool` chunk gen, **32 GB High-RAM predictive background chunk cache & resource pinning**, empty-chunk tile-effect skip, pooled bullets & minigun anti-jam watchdog, throttled quest UI polling, batched effect overlays, O(1) loot merging, physics sleep, frame-budgeted mega-bombs, and 30s `[PerfTelemetry]` logs). |
 | `gareth-visual_overhaul_mod` | `v1.0.0` | **Coal LLC Remastered GPU Visual Overhaul**: Vulkan Forward+ HDR Bloom & ACES tonemapping (world-only, crisp HUD), depth-reactive lighting & miner headlamp flashlight cone, hardware `PointLight2D`, GPU Compute motes/embers/starlight, blast shockwaves, HD-2D sharpening, and high-refresh FPS unlock (**Settings → Graphics**). |
 | `gareth-emergency_deposit_mod` | `v1.1.0` | Emergency ore teleport beacon (`F6` / `G`): banks 25% of carried ore straight to stockpile from anywhere (clean HUD placement below hotbar). |
 | `gareth-infini_platform_mod` | `v1.0.0` | Builds a continuous horizontal bridge across open gaps up to solid walls (max 200 blocks). |
-| `gareth-reach_expansion_mod` | `v1.0.0` | Rare Bonus Shop perk expanding pickup, stockpile, and NPC interaction reach by +1 tile. |
+| `gareth-reach_expansion_mod` | `v1.1.0` | Rare Bonus Shop perk (`$15,000`) expanding stockpile and NPC interaction reach by +1 tile (+24px) with O(1) cached player lookup. |
 | `gareth-more_inventory_slots_mod` | `v1.1.0` | Inventory slot expansions Tiers 4–10 (+20 to +250 slots) with scrollable inventory window. |
 | `gareth-more_inventory_stacks_mod` | `v1.2.0` | Stack size upgrades Tiers 7–16 using `IncreaseStackSizeFloat` (fixes 64-bit integer overflow past `9e+18` and auto-repairs negative stacks on save load!). |
 | `gareth-chest_variance_mod` | `v1.1.0` | Dynamic ±2 chest tier variance, custom weapon scroll seeding, and 3% booby-trap explosions. |
@@ -190,7 +190,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 ## 10. Bonus & Standalone Community Mods
 
-- **`gareth-henry_the_hoover_mod`** (`v1.0.5`) — Authentic Numatic Henry/Hetty/Harry/George/Charles vacuum cleaner reskin.
+- **`gareth-henry_the_hoover_mod`** (`v1.1.0`) — Authentic Numatic Henry/Hetty/Harry/George/Charles 5-tier vacuum cleaner reskin (RAM-cached textures + 1.0s audio rate limit).
 - **`gareth-scrap_and_delivery_mod`** (`v1.0.0`) — Mid-shift 50% scrap recycling and 10-second Amazon parachute deliveries (`B`).
 - **`gareth-donkey_kong_mod`** (`v1.0.0`) — Surface gorilla hazard tossing rolling stun barrels down shafts.
 - **`gareth-teletubbies_mod`** (`v1.1.0`) — Noo-Noo vacuum reskin, Baby Sun timer, and colourful workforce reskins (cached per-entity tinting).

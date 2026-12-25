@@ -17,9 +17,11 @@
 
 ---
 
-## ⚡ Hardware Multi-Thread Engine v2.1 & GPU Visual Overhaul
+## ⚡ Hardware Multi-Thread & High-RAM Engine v2.2 + GPU Visual Overhaul
 
-*Coal LLC* runs GDScript, SceneTree queries, TileMap generation, and 2D physics on a single main thread while leaving dedicated GPUs nearly idle. **`gareth-hardware_booster_mod` v2.1.0** and **`gareth-visual_overhaul_mod` v1.0.0** (both in Pack 07) completely transform both performance and visual fidelity:
+*Coal LLC* runs GDScript, SceneTree queries, TileMap generation, and 2D physics on a single main thread while leaving dedicated GPUs and system RAM nearly idle. **`gareth-hardware_booster_mod` v2.2.0** and **`gareth-visual_overhaul_mod` v1.0.0** (both in Pack 07) completely transform both performance and visual fidelity:
+
+- **32 GB High-RAM Predictive Chunk Cache & Resource Pinning (v2.2.0)**: Auto-detects `>= 12 GB` RAM to pin core `.tres`/`.tscn`/mineral resources permanently in memory, predictively pre-generate subterranean chunks ahead of the miner on background `WorkerThreadPool` threads (with task-handle reaping), drain 2 chunks/tick, and write non-spammy 30s `[PerfTelemetry]` summaries + `[PerfSpike]` diagnostics to `godot.log`.
 
 - **Stratum-Indexed Multi-Core Chunk Generation (`WorkerThreadPool`)**: Pre-indexes `GENERATIVE_TILES` by stratum (~12× fewer iterations per tile) and evaluates `FastNoiseLite.get_noise_3d()` in parallel across all logical CPU threads.
 - **Late-Game Hot-Path & Minigun Fixes (v2.1.0)**: Skips empty chunks in `apply_tile_effects()`, caps and pools `Bullet` nodes (sleeping idle bullets off physics ticks), prevents high-fire-rate miniguns from jamming (`cooldown_time` clamp with damage fold-over + watchdog), and throttles `QuestPoint` inventory polling from 60 Hz to 3 Hz.
@@ -87,7 +89,7 @@ All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All
         <img src="docs/media/pack_07_qol_performance.jpg" alt="Pack 07: Mining QoL, Logistics & Performance" width="60%" />
       </a>
       <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL, Logistics &amp; Performance</a></h3>
-      <p><b>12 mods:</b> Hardware Multi-Thread Booster v2.1, Coal LLC Remastered GPU Visual Overhaul v1.0, Emergency Ore Deposit (F6/G), InfiniPlatform, Expanded Reach, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
+      <p><b>12 mods:</b> Hardware Multi-Thread &amp; High-RAM Booster v2.2, Coal LLC Remastered GPU Visual Overhaul v1.0, Emergency Ore Deposit (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
     </td>
   </tr>
 </table>

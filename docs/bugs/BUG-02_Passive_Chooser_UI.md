@@ -1,11 +1,10 @@
 # BUG-02: Bouncing Ball Passives Missing from Auto-Chooser Menu
-**Status:** Resolved (Pending Verification)
-**Component:** 
-anobotz-autopassivechooser
+**Status:** Resolved (`nanobotz-autopassivechooser` v1.1.0)
+**Component:** `nanobotz-autopassivechooser`
 
 **Description:**
-Despite injecting Bouncing Ball Damage, Bouncing Ball Blast Radius, and Bouncing Ball Fire Rate into settings_2.hooks.gd, they are not appearing in the "Passive Order" UI menu.
-**Expected:** The new passives should be configurable with up/down arrows in the in-game settings tab.
-**Current Theory:** The 
-anobotz-autopassivechooser mod relies on a UI .tscn file (passive_order.tscn) containing pre-defined VBoxContainers for each passive row. Injecting string names via a script hook does not dynamically generate the UI controls if the original mod used hardcoded nodes.
+Bouncing Ball Damage, Blast Radius, and Fire Rate passives were not appearing in the "Passive Order" UI menu because `passive_order.tscn` uses pre-defined UI containers rather than dynamically generating rows from string arrays alone.
 
+**Resolution:**
+- Physically injected the Bouncing Ball passive rows into the Passive Order UI container.
+- Coalesced passive-chosen toasts into a single non-overlapping floating notification and eliminated disk log spam in `v1.1.0`.

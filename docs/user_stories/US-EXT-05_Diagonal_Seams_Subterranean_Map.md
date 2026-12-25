@@ -1,5 +1,5 @@
 ﻿# US-EXT-05: Diagonal Seams 45-Degree Strata Map
-**Status:** In Progress
+**Status:** Completed (`gareth-diagonal_map_mod` v1.0.0)
 **Mod:** gareth-diagonal_map_mod
 
 **Description:**

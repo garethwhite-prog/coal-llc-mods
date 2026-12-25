@@ -1,5 +1,5 @@
 ﻿# US-EXT-01: Bouncing Ball Kinetic Stacking Ordnance
-**Status:** In Progress
+**Status:** Completed (`gareth-bouncing_ball_mod` v1.3.0)
 **Mod:** gareth-bouncing_ball_mod
 
 **Description:**

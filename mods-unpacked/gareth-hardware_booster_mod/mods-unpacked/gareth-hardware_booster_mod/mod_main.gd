@@ -43,7 +43,7 @@ func _init() -> void:
 		"res://scenes/NPCs/quest_point.gd",
 		ext_dir.path_join("scenes/NPCs/quest_point.hooks.gd")
 	)
-	ModLoaderLog.info("Hardware Booster v2.1.0: Engine hooks installed.", MOD_DIR)
+	ModLoaderLog.info("Hardware Booster v2.2.0: Engine hooks installed.", MOD_DIR)
 
 func _ready() -> void:
 	_prioritize_chunk_generator_hook()
@@ -54,7 +54,8 @@ func _ready() -> void:
 		ticker.set_script(ticker_script)
 		get_tree().root.call_deferred("add_child", ticker)
 	var thread_count: int = OS.get_processor_count()
-	ModLoaderLog.info("Hardware Booster v2.1.0 online (%d logical CPU threads)." % thread_count, MOD_DIR)
+	var mem_mb: int = int(int(OS.get_memory_info().get("physical", 0)) / (1024 * 1024))
+	ModLoaderLog.info("Hardware Booster v2.2.0 online (%d logical CPU threads, %d MB RAM — High-RAM cache active)." % [thread_count, mem_mb], MOD_DIR)
 
 func _prioritize_chunk_generator_hook() -> void:
 	var mls = get_node_or_null("/root/ModLoaderStore")

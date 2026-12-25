@@ -1,5 +1,5 @@
 ﻿# US-EXT-10: Teletubbies & Noo-Noo Thematic Reskin Suite
-**Status:** In Progress
+**Status:** Completed (`gareth-teletubbies_mod` v1.1.0)
 **Mod:** gareth-teletubbies_mod
 
 **Description:**

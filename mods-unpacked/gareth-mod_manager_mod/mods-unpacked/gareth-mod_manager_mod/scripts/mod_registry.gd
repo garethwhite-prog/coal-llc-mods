@@ -70,10 +70,23 @@ static func get_all_mods() -> Array[Dictionary]:
 static func _dict_from_manifest(mod_id: String, m, active: bool) -> Dictionary:
 	var display_name: String = _format_display_name(m)
 	var desc: String = str(m.description) if "description" in m else ""
-	var author: String = "Community"
-	if "extra" in m and m.extra:
+	var author: String = ""
+	# Godot ModLoader 7.x ModManifest Resource stores authors directly on m.authors
+	if "authors" in m and m.authors and m.authors.size() > 0:
+		author = str(m.authors[0])
+	elif "extra" in m and m.extra:
 		if ("godot" in m.extra) and ("authors" in m.extra.godot) and m.extra.godot.authors.size() > 0:
 			author = str(m.extra.godot.authors[0])
+	if author.is_empty():
+		var ns: String = str(m.namespace).to_lower() if "namespace" in m else ""
+		if ns == "gareth" or mod_id.begins_with("gareth-"):
+			author = "Gareth White"
+		elif ns == "der_floh" or mod_id.begins_with("der_floh-"):
+			author = "Der-Floh"
+		elif ns == "nanobotz" or mod_id.to_lower().begins_with("nanobotz-"):
+			author = "NanobotZ"
+		else:
+			author = "Community"
 	var version: String = str(m.version_number) if "version_number" in m else "1.0.0"
 	var cat: String = _determine_category(m)
 	var is_core: bool = (mod_id in CORE_MODS)
@@ -92,19 +105,19 @@ static func _dict_from_manifest(mod_id: String, m, active: bool) -> Dictionary:
 
 static func _determine_category(m) -> String:
 	var id: String = str(m.name).to_lower() if "name" in m else ""
-	if "map" in id or "trench" in id or "faultline" in id or "canvas" in id or "expedition" in id or "diagonal" in id:
+	if "map" in id or "trench" in id or "faultline" in id or "canvas" in id or "expedition" in id or "diagonal" in id or "seismic" in id or "layer_shift" in id:
 		return "Custom Maps & Strata"
-	if "class" in id or "profession" in id or "jedi" in id or "knight" in id or "sinclairity" in id:
+	if "class" in id or "profession" in id or "jedi" in id or "knight" in id or "sinclairity" in id or "chrono" in id or "debt" in id or "dreadnought" in id or "void_siphon" in id or "fracker" in id or "martial" in id or "bouncing" in id or "thomas" in id:
 		return "Classes & Professions"
-	if "weapon" in id or "bomb" in id or "laser" in id or "nuke" in id or "turret" in id or "mortar" in id or "grenade" in id or "arsenal" in id or "tank" in id or "strike" in id:
-		return "Weapons & Arsenal"
-	if "employee" in id or "collector" in id or "drill" in id or "vacuum" in id:
+	if "weapon_workers" in id or "employee" in id or "collector" in id or "drone" in id or "vacuum" in id or "hoover" in id:
 		return "Employees & Automation"
-	if "speed" in id or "inventory" in id or "save" in id or "leaderboard" in id or "multisave" in id or "settings" in id or "scrap" in id or "delivery" in id or "ladder" in id:
-		return "Quality of Life"
-	if "hardware" in id or "limit" in id or "performance" in id or "booster" in id or "holes" in id:
+	if "weapon" in id or "bomb" in id or "laser" in id or "nuke" in id or "turret" in id or "mortar" in id or "grenade" in id or "arsenal" in id or "tank" in id or "strike" in id or "drill" in id or "raygun" in id or "beyond_onyx" in id or "frenzy" in id:
+		return "Weapons & Arsenal"
+	if "hardware" in id or "visual_overhaul" in id or "limit" in id or "performance" in id or "booster" in id or "holes" in id:
 		return "Performance & System"
-	if "spirit" in id or "variance" in id or "upgrade" in id or "passive" in id or "order" in id or "beacon" in id:
+	if "speed" in id or "inventory" in id or "save" in id or "leaderboard" in id or "multisave" in id or "settings" in id or "scrap" in id or "delivery" in id or "ladder" in id or "reach" in id or "platform" in id or "deposit" in id or "manager" in id:
+		return "Quality of Life"
+	if "spirit" in id or "variance" in id or "upgrade" in id or "passive" in id or "order" in id or "beacon" in id or "transmutation" in id or "multiplier" in id:
 		return "Progression & Upgrades"
 	return "Community Add-Ons"
 

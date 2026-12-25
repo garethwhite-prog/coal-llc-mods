@@ -1,7 +1,7 @@
 {
     "name":  "bouncing_ball_mod",
     "namespace":  "gareth",
-    "version_number":  "1.2.0",
+    "version_number":  "1.3.0",
     "description":  "Specialist in chaotic kinetic sphere ordnance. Bouncy balls rebound off cavern walls before detonating across 15 mineral tiers.",
     "website_url":  "[https://github.com/garethwhite-prog/coal-llc-mods](https://github.com/garethwhite-prog/coal-llc-mods)",
     "dependencies":  [

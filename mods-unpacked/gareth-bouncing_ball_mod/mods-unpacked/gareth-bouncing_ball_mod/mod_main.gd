@@ -23,13 +23,25 @@ const TIER_DATA := [
 	{ "id": "15_onyx",        "name": "Onyx Bouncing Ball",          "dmg": 3.75e+24, "rad": 10.5, "price": 6.7e+25 }
 ]
 
-func _load_image_texture(path: String) -> ImageTexture:
-	if not FileAccess.file_exists(path):
-		return null
-	var img = Image.load_from_file(path)
-	if not img:
-		return null
-	return ImageTexture.create_from_image(img)
+static var _tex_cache: Dictionary = {}
+
+func _load_image_texture(path: String) -> Texture2D:
+	if _tex_cache.has(path):
+		return _tex_cache[path]
+	if ResourceLoader.exists(path):
+		var res = load(path)
+		if res is Texture2D:
+			_tex_cache[path] = res
+			return res
+	if FileAccess.file_exists(path):
+		var bytes: PackedByteArray = FileAccess.get_file_as_bytes(path)
+		if bytes.size() > 8:
+			var img := Image.new()
+			if img.load_png_from_buffer(bytes) == OK:
+				var tex := ImageTexture.create_from_image(img)
+				_tex_cache[path] = tex
+				return tex
+	return null
 
 func _ready() -> void:
 	_register_weapon_tiers()

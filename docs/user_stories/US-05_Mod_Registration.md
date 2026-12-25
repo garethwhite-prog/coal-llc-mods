@@ -1,12 +1,11 @@
 # US-05: Mod Store Registration & Passive Routing
-**Status:** In Progress
-**Mod:** gareth-mod_manager_mod
+**Status:** Completed (`gareth-mod_manager_mod` v2.2.0 + `mod_catalog.json`)
+**Mod:** `gareth-mod_manager_mod`
 
 **Description:**
-As a player, I want all newly developed mods (Quadcopters, Henry Hoover, Thomas the Tank) to appear in the Mod Manager and Mod Store so I can enable/disable them. I also want the Bouncing Ball upgrades to be configurable in the Passive Order menu.
+As a player, I want all newly developed mods (Quadcopters, Henry Hoover, Thomas the Tank, Reach Expansion, GPU Visual Overhaul) to appear cleanly in the Mod Manager and Mod Store with accurate author attribution and categories, and Bouncing Ball upgrades configurable in the Passive Order menu.
 
 **Acceptance Criteria:**
-- Append gareth-drone_workforce_mod to mod_registry.gd.
-- Append gareth-thomas_tank_engine_mod to mod_registry.gd.
-- Append gareth-reach_expansion_mod to mod_registry.gd.
-- Inject all_blast_damage, all_blast_radius, and all_fire_rate into the Passive Order array.
+- [x] Dynamically enumerate all installed mods from `ModLoaderStore.mod_data` with proper `m.authors` extraction (`BUG-05` fixed) and complete category mapping (`mod_registry.gd` v2.2.0).
+- [x] Register all suite mods (including `gareth-visual_overhaul_mod`, `gareth-drone_workforce_mod`, `gareth-thomas_tank_engine_mod`, `gareth-reach_expansion_mod`) in `mod_catalog.json`.
+- [x] Inject `ball_blast_damage`, `ball_blast_radius`, and `ball_fire_rate` into the Passive Order UI (`BUG-02` fixed).

@@ -18,9 +18,12 @@ func load_chunks(chain: ModLoaderHookChain) -> void:
 		return
 	if ENGINE.should_run_load_chunks():
 		chain.execute_next([])
+		ENGINE.schedule_predictive_pregen(tm)
 	else:
 		if not tm.chunk_load_queue.is_empty():
 			tm.load_next_unloaded_chunk()
+			if not tm.chunk_load_queue.is_empty():
+				tm.load_next_unloaded_chunk()
 		tm.change_next_chunk_state()
 
 func apply_tile_effects(chain: ModLoaderHookChain) -> void:

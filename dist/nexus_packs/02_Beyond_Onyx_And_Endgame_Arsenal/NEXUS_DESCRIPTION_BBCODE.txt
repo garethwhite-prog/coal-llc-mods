@@ -6,7 +6,7 @@ Extends all vanilla and custom Onyx weapons from Tier 15 up to Tier 25 (Obsidian
 [*] [b]gareth-beyond_onyx_mod[/b] (v1.0.0) - Extends all vanilla and custom Onyx weapons from Tier 15 up to Tier 25 (Obsidian through Omnium) with scaled damage, capped AOE/rates, and color-tinted icons.
 [*] [b]gareth-endgame_arsenal_mod[/b] (v1.0.0) - Registers Tiers 12-15 End-Game Magic Staffs and all 15 Caustic Poison Guns into the shop.
 [*] [b]gareth-deep_layer_weapons_mod[/b] (v1.0.0) - Injects extreme high-tier weapons into chests spawned deep in the earth (Stratum 50+).
-[*] [b]gareth-bouncing_ball_mod[/b] (v1.2.0) - Specialist in chaotic kinetic sphere ordnance. Bouncy balls rebound off cavern walls before detonating across 15 mineral tiers.
+[*] [b]gareth-bouncing_ball_mod[/b] (v1.3.0) - Specialist in chaotic kinetic sphere ordnance. Bouncy balls rebound off cavern walls before detonating across 15 mineral tiers (buffered PNG loader + RAM texture cache).
 [*] [b]gareth-laser_beam_mod[/b] (v1.1.0) - Continuous collimated high-energy laser beam weapon using native shader and audio assets.
 [*] [b]gareth-plasma_raygun_mod[/b] (v1.0.0) - Equips the miner with an experimental high-energy Plasma Raygun on Right-Click that pierces multiple subterranean strata in a collimated beam.
 [*] [b]gareth-water_spirit_mod[/b] (v1.0.0) - Orbital Water Spirit that circles the player and saturates surrounding rock tiles, scaling in radius and brush coverage with price.

@@ -97,6 +97,19 @@ static func generate_chunk_fast(chunk: TileMapChunk, noise: Noise) -> void:
 	var base_x: int = chunk.chunk_id.x * cs
 	var base_y: int = chunk.chunk_id.y * cs
 
+	# Fast path: consume pre-computed subterranean chunk directly from 32GB RAM cache!
+	if _high_ram_mode and chunk.chunk_id.y >= 1 and _is_standard_predictive_level(int(Gvars.level)):
+		var pregen: PackedInt32Array = try_take_pregen_tiles(chunk.chunk_id, total)
+		if pregen.size() == total:
+			var max_k: int = _tile_max_health.size()
+			for idx in range(total):
+				var t_id: int = pregen[idx]
+				chunk.tiles[idx] = t_id
+				chunk.tiles_health[idx] = _tile_max_health[t_id] if (t_id >= 0 and t_id < max_k) else 1.0
+				if t_id != TileMapChunk.Tiles.EMPTY:
+					chunk.build_tile(idx)
+			return
+
 	var lvls := PackedInt32Array()
 	lvls.resize(total)
 	var out_tiles := PackedInt32Array()
@@ -415,7 +428,292 @@ static func on_drop_loot_fast(mgr: LootDropsManager, pos: Vector2, item_res_path
 		_recent_loot_by_path[item_res_path] = bucket2
 
 const MAX_BULLET_POOL: int = 96
+const MAX_PREGEN_RAM_CHUNKS: int = 2048
+const PREGEN_TASKS_PER_SCAN: int = 6
+
 static var _bullet_recycle_idx: int = 0
+static var _high_ram_mode: bool = false
+static var _physical_ram_mb: int = 0
+static var _pinned_resources: Array = []
+static var _ram_warmed: bool = false
+
+# Predictive multi-core RAM chunk cache (keyed by Vector2i chunk_id)
+static var _pregen_mutex: Mutex = Mutex.new()
+static var _pregen_cache: Dictionary = {}
+static var _pregen_inflight: Dictionary = {}
+static var _pregen_task_ids: Array[int] = []
+static var _pregen_seed: int = -1
+static var _pregen_level: int = -999
+static var _pregen_shift_up: int = -1
+static var _pregen_chunk_size: int = 16
+static var _pregen_only_coal: bool = false
+static var _pregen_only_clay: bool = false
+static var _ram_cache_hits: int = 0
+static var _ram_cache_misses: int = 0
+
+static func init_high_ram_cache() -> void:
+	if _ram_warmed:
+		return
+	_ram_warmed = true
+	_ensure_tables()
+	var mem: Dictionary = OS.get_memory_info()
+	var phys_bytes: int = int(mem.get("physical", 0))
+	_physical_ram_mb = int(phys_bytes / (1024 * 1024))
+	_high_ram_mode = (_physical_ram_mb >= 12000 or _physical_ram_mb == 0)
+
+	# Pin core hot scenes & resources permanently in RAM so disk/zip I/O never stalls mid-shift
+	var core_paths: Array[String] = [
+		"res://resources/Inventories/PlayerInventory.tres",
+		"res://resources/Inventories/Stockpile.tres",
+		"res://resources/unlockable_items/scripts/item_unlocks.tres",
+		"res://scenes/tilemaps/tile_map_chunk.tscn",
+		"res://scenes/ItemPickup2.tscn",
+		"res://scenes/Bullet.tscn",
+		"res://scenes/Spark.tscn"
+	]
+	for p in core_paths:
+		if ResourceLoader.exists(p):
+			var r = load(p)
+			if r != null:
+				_pinned_resources.append(r)
+
+	# Pin all vanilla mineral/gem item resources into _item_res_cache
+	var loot_dir := DirAccess.open("res://resources/Items/Minerals")
+	if loot_dir:
+		loot_dir.list_dir_begin()
+		var fname: String = loot_dir.get_next()
+		while fname != "":
+			if not loot_dir.current_is_dir() and (fname.ends_with(".tres") or fname.ends_with(".res")):
+				var full_p: String = "res://resources/Items/Minerals/" + fname
+				var item_r = _get_cached_item(full_p)
+				if item_r != null:
+					_pinned_resources.append(item_r)
+			fname = loot_dir.get_next()
+		loot_dir.list_dir_end()
+
+static func _reset_pregen_if_needed(tm: TileMapManager) -> void:
+	var n_seed: int = int(tm.noise.seed) if tm.noise else 0
+	var lvl_id: int = int(Gvars.level) if Gvars else 0
+	var shift_up: int = int(Gvars.bonus_equipment_manager.shift_layers_up) if (Gvars and Gvars.bonus_equipment_manager) else 0
+	var cs: int = int(tm.chunk_size)
+	var only_coal: bool = false
+	var only_clay: bool = false
+	if Gvars and ("hard_modifier" in Gvars) and Gvars.hard_modifier:
+		var md: Dictionary = Gvars.hard_modifier._hard_modifier_effect({"only_coal": false, "only_clay": false})
+		only_coal = bool(md.get("only_coal", false))
+		only_clay = bool(md.get("only_clay", false))
+
+	if n_seed != _pregen_seed or lvl_id != _pregen_level or shift_up != _pregen_shift_up or cs != _pregen_chunk_size or only_coal != _pregen_only_coal or only_clay != _pregen_only_clay:
+		_pregen_mutex.lock()
+		_pregen_cache.clear()
+		_pregen_inflight.clear()
+		_pregen_seed = n_seed
+		_pregen_level = lvl_id
+		_pregen_shift_up = shift_up
+		_pregen_chunk_size = cs
+		_pregen_only_coal = only_coal
+		_pregen_only_clay = only_clay
+		_pregen_mutex.unlock()
+
+static func _is_standard_predictive_level(lvl_id: int) -> bool:
+	return lvl_id in [
+		Gconsts.Level.STANDARD,
+		Gconsts.Level.SPARSE,
+		Gconsts.Level.FUNNEL,
+		Gconsts.Level.TIGHT_FUNNEL,
+		Gconsts.Level.SHALLOW,
+		Gconsts.Level.STANDARD_TEST
+	]
+
+static func _compute_standard_lvl(lvl_id: int, x: int, y: int, shift_up: int, rng: RandomNumberGenerator) -> int:
+	if y < 0:
+		return -2
+	var metric: float = float(y)
+	if lvl_id == Gconsts.Level.FUNNEL:
+		metric = float(abs(x - 14))
+	elif lvl_id == Gconsts.Level.TIGHT_FUNNEL:
+		metric = float(abs(x - 14)) * 2.0
+	elif lvl_id == Gconsts.Level.SHALLOW:
+		metric = float(y) * 2.5
+
+	var w: float = cos(float(x) / 20.0 + rng.randf())
+	var lvl: int = 19
+	if metric + 5.0 * w < 10.0:
+		lvl = 0
+	elif metric + 6.0 * w < 30.0:
+		lvl = 1
+	elif metric + 6.0 * w < 35.0:
+		lvl = 2
+	elif metric + 6.0 * w < 40.0:
+		lvl = 3
+	elif metric + 6.0 * w < 65.0:
+		lvl = 4
+	elif metric + 6.0 * w < 70.0:
+		lvl = 5
+	elif metric + 6.0 * w < 80.0:
+		lvl = 6
+	elif metric + 6.0 * w < 110.0:
+		lvl = 7
+	elif metric + 6.0 * w < 115.0:
+		lvl = 8
+	elif metric + 6.0 * w < 120.0:
+		lvl = 9
+	elif metric + 6.0 * w < 135.0:
+		lvl = 10
+	elif metric + 6.0 * w < 300.0:
+		lvl = 11
+	elif metric + 6.0 * w < 450.0:
+		lvl = 12
+	elif metric + 6.0 * w < 600.0:
+		lvl = 13
+	elif metric + 6.0 * w < 750.0:
+		lvl = 14
+	elif metric + 6.0 * w < 900.0:
+		lvl = 15
+	elif metric + 6.0 * w < 1050.0:
+		lvl = 16
+	elif metric + 6.0 * w < 1200.0:
+		lvl = 17
+	elif metric + 6.0 * w < 1350.0:
+		lvl = 18
+
+	if shift_up > 0 and lvl >= 0:
+		lvl = mini(19, lvl + shift_up)
+	return lvl
+
+static func schedule_predictive_pregen(tm: TileMapManager) -> void:
+	if not _high_ram_mode or not is_instance_valid(tm) or not tm.noise:
+		return
+	_ensure_tables()
+	_reset_pregen_if_needed(tm)
+	if not _is_standard_predictive_level(_pregen_level):
+		return
+	if _pregen_cache.size() >= MAX_PREGEN_RAM_CHUNKS:
+		return
+	if not Game or not ("current_node" in Game) or not is_instance_valid(Game.current_node):
+		return
+	var player: Node = Game.current_node.get_node_or_null("Player")
+	if not (player is Node2D):
+		return
+
+	var center: Vector2i = tm.get_chunk_id_pos((player as Node2D).global_position)
+	var cs: int = _pregen_chunk_size
+	var lvl_id: int = _pregen_level
+	var shift_up: int = _pregen_shift_up
+	var only_coal: bool = _pregen_only_coal
+	var only_clay: bool = _pregen_only_clay
+	var is_sparse: bool = (lvl_id == Gconsts.Level.SPARSE)
+	var n_seed: int = _pregen_seed
+	var n_freq: float = tm.noise.frequency
+	var n_type: int = tm.noise.noise_type
+	var n_fractal: int = tm.noise.fractal_type
+
+	# Reap finished background WorkerThreadPool task handles to prevent leaks
+	for ti in range(_pregen_task_ids.size() - 1, -1, -1):
+		var tid: int = _pregen_task_ids[ti]
+		if WorkerThreadPool.is_task_completed(tid):
+			WorkerThreadPool.wait_for_task_completion(tid)
+			_pregen_task_ids.remove_at(ti)
+
+	var queued: int = 0
+	# Bias downward (+y) since players dig & blast downward quickly
+	for dy in range(0, 7):
+		for dx in range(-4, 5):
+			if queued >= PREGEN_TASKS_PER_SCAN:
+				return
+			var cid := Vector2i(center.x + dx, center.y + dy)
+			if cid.y < 1:
+				continue # Keep overground/surface chunks on main thread for grass/bedrock accuracy
+			if tm.chunks_created.has(cid):
+				continue
+			_pregen_mutex.lock()
+			var already: bool = _pregen_cache.has(cid) or _pregen_inflight.has(cid)
+			if not already:
+				_pregen_inflight[cid] = true
+			_pregen_mutex.unlock()
+			if already:
+				continue
+
+			queued += 1
+			var worker := func() -> void:
+				var local_noise := FastNoiseLite.new()
+				local_noise.seed = n_seed
+				local_noise.noise_type = n_type
+				local_noise.frequency = n_freq
+				local_noise.fractal_type = n_fractal
+
+				var rng := RandomNumberGenerator.new()
+				rng.seed = (cid.x * 73856093) ^ (cid.y * 19349663) ^ n_seed
+				var total: int = cs * cs
+				var out_tiles := PackedInt32Array()
+				out_tiles.resize(total)
+				var base_x: int = cid.x * cs
+				var base_y: int = cid.y * cs
+
+				for y in range(cs):
+					var gy: int = base_y + y
+					var gyf: float = float(gy)
+					var row_off: int = y * cs
+					for x in range(cs):
+						var gx_i: int = base_x + x
+						var lvl: int = _compute_standard_lvl(lvl_id, gx_i, gy, shift_up, rng)
+						if only_clay and lvl >= 0:
+							lvl = 1
+						lvl = clampi(lvl, 0, 19)
+						var enums: PackedInt32Array = _lvl_coal_enums[lvl] if only_coal else _lvl_tile_enums[lvl]
+						var thresh: PackedFloat32Array = _lvl_thresholds[lvl]
+						var nz: PackedFloat32Array = _lvl_noise_z[lvl]
+						var chosen: int = 0
+						var gxf: float = float(gx_i)
+						var count: int = enums.size()
+						for k in range(count):
+							if thresh[k] > local_noise.get_noise_3d(gxf, gyf, nz[k]):
+								if is_sparse:
+									if rng.randf() < 0.5:
+										chosen = enums[k]
+								else:
+									chosen = enums[k]
+						out_tiles[row_off + x] = chosen
+
+				_pregen_mutex.lock()
+				_pregen_inflight.erase(cid)
+				if n_seed == _pregen_seed and lvl_id == _pregen_level and _pregen_cache.size() < MAX_PREGEN_RAM_CHUNKS:
+					_pregen_cache[cid] = out_tiles
+				_pregen_mutex.unlock()
+
+			var tid_new: int = WorkerThreadPool.add_task(worker, false, "CoalRamPregen")
+			_pregen_task_ids.append(tid_new)
+
+static func try_take_pregen_tiles(cid: Vector2i, expected_total: int) -> PackedInt32Array:
+	_pregen_mutex.lock()
+	var found: bool = _pregen_cache.has(cid)
+	var data := PackedInt32Array()
+	if found:
+		data = _pregen_cache[cid]
+		_pregen_cache.erase(cid)
+	_pregen_mutex.unlock()
+	if found and data.size() == expected_total:
+		_ram_cache_hits += 1
+		return data
+	_ram_cache_misses += 1
+	return PackedInt32Array()
+
+static func get_telemetry_dict() -> Dictionary:
+	_pregen_mutex.lock()
+	var cached_n: int = _pregen_cache.size()
+	var inflight_n: int = _pregen_inflight.size()
+	_pregen_mutex.unlock()
+	return {
+		"high_ram": _high_ram_mode,
+		"phys_ram_mb": _physical_ram_mb,
+		"ram_used_mb": int(OS.get_static_memory_usage() / (1024 * 1024)),
+		"pinned_res": _pinned_resources.size(),
+		"pregen_cached": cached_n,
+		"pregen_inflight": inflight_n,
+		"cache_hits": _ram_cache_hits,
+		"cache_misses": _ram_cache_misses,
+		"mega_bombs": _mega_bombs.size()
+	}
 
 static func apply_tile_effects_fast(tm: TileMapManager) -> void:
 	tm._tile_flashes = []
