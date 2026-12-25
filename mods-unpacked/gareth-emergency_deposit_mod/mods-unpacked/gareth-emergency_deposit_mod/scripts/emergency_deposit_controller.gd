@@ -28,7 +28,7 @@ func _ensure_hud_hint() -> void:
 
     _status_label = Label.new()
     _status_label.name = "EmergencyDepositHint"
-    _status_label.position = Vector2(18, 120)
+    _status_label.position = Vector2(18, 158)
     _status_label.text = "[F6 / G] Emergency Deposit (25% Ore)"
     _status_label.modulate = Color(1.0, 0.72, 0.25, 0.90)
     _status_label.visible = false
@@ -40,10 +40,11 @@ func _process(delta: float) -> void:
     if _feedback_left > 0.0:
         _feedback_left = maxf(0.0, _feedback_left - delta)
 
-    _scene_check_timer -= delta
-    if _scene_check_timer <= 0.0 or not is_instance_valid(_cached_stockpile):
-        _scene_check_timer = 0.5
-        _cached_stockpile = _find_active_stockpile()
+    if not is_instance_valid(_cached_stockpile) or not _cached_stockpile.is_inside_tree():
+        _scene_check_timer -= delta
+        if _scene_check_timer <= 0.0:
+            _scene_check_timer = 1.0
+            _cached_stockpile = _find_active_stockpile()
 
     var in_mine: bool = is_instance_valid(_cached_stockpile)
     if _status_label and is_instance_valid(_status_label):

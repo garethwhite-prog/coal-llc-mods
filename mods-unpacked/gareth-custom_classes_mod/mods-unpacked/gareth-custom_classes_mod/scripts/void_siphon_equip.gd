@@ -1,4 +1,3 @@
-class_name VoidSiphonEquipEffect
 extends EquipEffect
 
 func physics_process(player, _delta):
@@ -14,4 +13,4 @@ func _trigger_implosion(player) -> void:
 		for dy in range(-3, 4):
 			var pos := center + Vector2i(dx, dy)
 			if tilemap.is_tile_collision(pos):
-				tilemap.damage_tile(pos, 80.0)
+				tilemap.damageTileCoords(pos, 80.0)

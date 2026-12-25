@@ -11,6 +11,10 @@
 * **[US-02]** Reach Expansion: Tune interaction distance to +1 tile (+24px) for stockpile, ore, and NPCs. Inject into Bonus Shop.
 
 ## 🟢 Completed (Pending Verification)
+* **[PERF-01]** Hardware Multi-Thread & Performance Engine (`gareth-hardware_booster_mod` v2.0.0): Real `WorkerThreadPool` stratum-indexed chunk generation, batched wet/poison/fire overlays, O(1) loot drop merging, `ItemPickup2` physics sleep + chunkloader removal + broken modulo fix, throttled `load_chunks`, capped `MultiMiner.search_range`, and frame-budgeted mega-bombs.
+* **[PERF-02]** Mod Suite Hot-Path & Log Spam Audit: Fixed `employee_passives_mod` (cached `LootDrops`, 4-tick throttled magnet), `vacuum_depot_mod`, `abyssal_trench_mod`, `lost_expedition_mod`, `tectonic_faultline_mod`, `seismic_hazards_mod`, `elemental_transmutation_mod` (also fixed double cash payout & bomb recursion), `prospectors_beacon_mod`, `chest_variance_mod`, `excavation_frenzy_mod`, `weapon_stacker_mod` (rate-capped with damage fold-over), `teletubbies_mod`, and `nanobotz-autopassivechooser` (coalesced single floating toast + zero log spam).
+* **[BUG-08]** Negative Inventory Stacks (`-2.5e+19`): Fixed int64 overflow in `gareth-more_inventory_stacks_mod` v1.2.0 via `IncreaseStackSizeFloat` + automatic save-load sanitizer.
+* **[BUG-09]** Emergency Deposit HUD Overlap & Custom Classes Collision: Moved Emergency Deposit label cleanly below the hotbar (`y=158`) and made `gareth-custom_classes_mod` v1.1.0 defer and preserve standalone 15-tier class mods.
 * **[US-06]** Deep Layer Bonus Weapons: Mod scaffolded and hooked to Chest.gd to drop plasma rayguns past depth 50.
 * **[US-07]** Mod Manager Search: LineEdit search bar dynamically injected via call_deferred.
 * **[BUG-04]** Mod Uninstall: Store UI now correctly changes to "Restart Required" to reflect OS file locks.

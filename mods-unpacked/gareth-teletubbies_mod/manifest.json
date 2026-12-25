@@ -1,17 +1,30 @@
 {
-  "name": "teletubbies_mod",
-  "namespace": "gareth",
-  "version_number": "1.0.5",
-  "description": "Transforms your mine into Teletubbyland: Noo-Noo vacuum cleaner, yawning Baby Sun that sets with the timer, and colorful workforce reskins.",
-  "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
-  "dependencies": ["gareth-mod_manager_mod"],
-  "extra": {
-    "godot": {
-      "authors": ["Gareth White"],
-      "display_name": "Teletubbies & Noo-Noo Overhaul",
-      "tags": ["visual", "teletubbies", "workforce", "qol"],
-      "compatible_mod_loader_version": ["7.0.1"],
-      "compatible_game_version": ["1.4.1.1"]
-    }
-  }
+    "name":  "teletubbies_mod",
+    "namespace":  "gareth",
+    "version_number":  "1.1.0",
+    "description":  "Transforms your mine into Teletubbyland: Noo-Noo vacuum cleaner, yawning Baby Sun that sets with the timer, and colorful workforce reskins.",
+    "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
+    "dependencies":  [
+                         "gareth-mod_manager_mod"
+                     ],
+    "extra":  {
+                  "godot":  {
+                                "authors":  [
+                                                "Gareth White"
+                                            ],
+                                "display_name":  "Teletubbies \u0026 Noo-Noo Overhaul",
+                                "tags":  [
+                                             "visual",
+                                             "teletubbies",
+                                             "workforce",
+                                             "qol"
+                                         ],
+                                "compatible_mod_loader_version":  [
+                                                                      "7.0.1"
+                                                                  ],
+                                "compatible_game_version":  [
+                                                                "1.4.1.1"
+                                                            ]
+                            }
+              }
 }

@@ -1,0 +1,81 @@
+=== 1. VANILLA _dump SEARCH: set_process / process_mode / CameraMain ===
+scenes\Cutscenes\animation_scene.gd:5: set_process_mode(Node.PROCESS_MODE_ALWAYS)
+scenes\Interfaces\controller\controller_cursor.gd:8: @onready var camera_main: CustomCamera2D = $"../CameraMain"
+scenes\Interfaces\in_game\choose_passive.gd:84: process_mode = Node.PROCESS_MODE_ALWAYS
+scenes\Interfaces\DialogueBox.gd:26: process_mode = Node.PROCESS_MODE_ALWAYS
+scenes\Interfaces\instructions.gd:8: process_mode = Node.PROCESS_MODE_ALWAYS
+scenes\Interfaces\profit_summary.gd:22: process_mode = Node.PROCESS_MODE_ALWAYS
+scenes\Stages\levels\mine_region_funnel.tscn:20: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="18"]
+scenes\Stages\levels\mine_region_funnel.tscn:342: [node name="CameraMain" parent="." instance=ExtResource("18")]
+scenes\Stages\levels\mine_region_shallow.tscn:20: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="18"]
+scenes\Stages\levels\mine_region_shallow.tscn:342: [node name="CameraMain" parent="." instance=ExtResource("18")]
+scenes\Stages\levels\mine_region_sky_mine_sparse.tscn:21: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="19"]
+scenes\Stages\levels\mine_region_sky_mine_sparse.tscn:341: [node name="CameraMain" parent="." instance=ExtResource("19")]
+scenes\Stages\levels\mine_region_sky_mine.tscn:21: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="19"]
+scenes\Stages\levels\mine_region_sky_mine.tscn:341: [node name="CameraMain" parent="." instance=ExtResource("19")]
+scenes\Stages\levels\mine_region_sparse.tscn:20: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="18"]
+scenes\Stages\levels\mine_region_sparse.tscn:342: [node name="CameraMain" parent="." instance=ExtResource("18")]
+scenes\Stages\levels\mine_region_test.tscn:20: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="18"]
+scenes\Stages\levels\mine_region_test.tscn:342: [node name="CameraMain" parent="." instance=ExtResource("18")]
+scenes\Stages\levels\mine_region_tight_funnel.tscn:20: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="18"]
+scenes\Stages\levels\mine_region_tight_funnel.tscn:342: [node name="CameraMain" parent="." instance=ExtResource("18")]
+scenes\Stages\levels_old\mine_region_funnel.tscn:22: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="20"]
+scenes\Stages\levels_old\mine_region_funnel.tscn:488: [node name="CameraMain" parent="." instance=ExtResource("20")]
+scenes\Stages\levels_old\mine_region_screenshots.tscn:22: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="20"]
+scenes\Stages\levels_old\mine_region_screenshots.tscn:461: [node name="CameraMain" parent="." instance=ExtResource("20")]
+scenes\Stages\levels_old\mine_region_shallow.tscn:22: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="20"]
+scenes\Stages\levels_old\mine_region_shallow.tscn:461: [node name="CameraMain" parent="." instance=ExtResource("20")]
+scenes\Stages\levels_old\mine_region_sky_mine_sparse.tscn:22: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="20"]
+scenes\Stages\levels_old\mine_region_sky_mine_sparse.tscn:461: [node name="CameraMain" parent="." instance=ExtResource("20")]
+scenes\Stages\levels_old\mine_region_sky_mine.tscn:22: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="20"]
+scenes\Stages\levels_old\mine_region_sky_mine.tscn:456: [node name="CameraMain" parent="." instance=ExtResource("20")]
+scenes\Stages\levels_old\mine_region_sparse.tscn:22: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="20"]
+scenes\Stages\levels_old\mine_region_sparse.tscn:461: [node name="CameraMain" parent="." instance=ExtResource("20")]
+scenes\Stages\levels_old\mine_region_tight_funnel.tscn:22: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="20"]
+scenes\Stages\levels_old\mine_region_tight_funnel.tscn:461: [node name="CameraMain" parent="." instance=ExtResource("20")]
+scenes\Stages\end_of_day_overlay_2.gd:21: process_mode = Node.PROCESS_MODE_ALWAYS
+scenes\Stages\management_screen.gd:28: process_mode = Node.PROCESS_MODE_ALWAYS
+scenes\Stages\MineRegion.tscn:20: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="18"]
+scenes\Stages\MineRegion.tscn:342: [node name="CameraMain" parent="." instance=ExtResource("18")]
+scenes\CameraMain.tscn:5: [node name="CameraMain" type="Camera2D"]
+scenes\TestingScene.tscn:7: [ext_resource type="PackedScene" uid="uid://dnj24bigjugvn" path="res://scenes/CameraMain.tscn" id="5"]
+scenes\TestingScene.tscn:100: [node name="CameraMain" parent="." instance=ExtResource("5")]
+scripts\StateMachine\Player2\player_2.gd:213: @onready var camera_main: CustomCamera2D = $"../CameraMain"
+scripts\StateMachine\Player2\player_2.gd:217: if camera_main:
+scripts\StateMachine\Player2\player_2.gd:221: )).clamp(Vector2( - (bounds / 2) / camera_main.zoom.x), Vector2((bounds / 2) / camera_main.zoom.x))
+scripts\Game.gd:19: const CAMERA_MAIN = preload("res://scenes/CameraMain.tscn")
+scripts\Game.gd:26: var camera_main
+scripts\Game.gd:60: process_mode = Node.PROCESS_MODE_ALWAYS
+scripts\GUI.gd:17: process_mode = Node.PROCESS_MODE_ALWAYS
+scripts\Gvars.gd:196: process_mode = Node.PROCESS_MODE_ALWAYS
+scripts\InputIndicator.gd:17: process_mode = Node.PROCESS_MODE_ALWAYS
+scripts\MainMenu.gd:28: process_mode = Node.PROCESS_MODE_ALWAYS
+scripts\music_player.gd:19: process_mode = Node.PROCESS_MODE_ALWAYS
+scripts\PauseMenu.gd:15: process_mode = Node.PROCESS_MODE_ALWAYS
+
+=== 2. ALL 70 DEPLOYED ZIPS SEARCH: set_process / process_mode / paused ===
+[der_floh-game_limits_mod.zip] mods-unpacked/der_floh-game_limits_mod/extensions/scripts/PauseMenu.hooks.gd:10: # PauseMenu._process() forces get_tree().paused = true every frame.
+[der_floh-game_limits_mod.zip] mods-unpacked/der_floh-game_limits_mod/extensions/scripts/PauseMenu.hooks.gd:17: (chain.reference_object as Node).set_process(false)
+[gareth-emergency_deposit_mod.zip] mods-unpacked/gareth-emergency_deposit_mod/scripts/emergency_deposit_controller.gd:19: process_mode = Node.PROCESS_MODE_ALWAYS
+[gareth-leaderboard_mod.zip] mods-unpacked/gareth-leaderboard_mod/scenes/leaderboard_modal.gd:7: process_mode = Node.PROCESS_MODE_ALWAYS
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/mod_main.gd:19: ModLoaderMod.install_script_hooks("res://scripts/Camera.gd", ext_dir.path_join("scripts/Camera.hooks.gd"))
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scenes/Interfaces/in_game/choose_passive.hooks.gd:107: screen.get_tree().paused = false
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:7: const CAMERA_BOUND: int = 100000000
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:21: if ("camera_max_zoom" in Gvars.settings) and float(Gvars.settings.camera_max_zoom) > MIN_ZOOM:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:22: Gvars.settings.camera_max_zoom = MIN_ZOOM
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:26: if not is_instance_valid(cam) or not (cam is Camera2D):
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:30: var c2d: Camera2D = cam as Camera2D
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:64: func _apply_safe_zoom(cam: Camera2D, amount: float) -> void:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:73: func _reset_zoom(cam: Camera2D) -> void:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:79: func _resolve_sibling_player(cam: Camera2D) -> Node2D:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:89: func _log_probe(c2d: Camera2D, tag: String) -> void:
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:94: var active_cam := vp.get_camera_2d() if vp else null
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:125: if not is_instance_valid(cam) or not (cam is Camera2D):
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:129: var c2d: Camera2D = cam as Camera2D
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:139: var active_cam: Camera2D = vp.get_camera_2d()
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/extensions/scripts/Camera.hooks.gd:144: c2d.anchor_mode = Camera2D.ANCHOR_MODE_DRAG_CENTER
+[gareth-mod_manager_mod.zip] mods-unpacked/gareth-mod_manager_mod/scenes/mod_manager_view.gd:13: process_mode = Node.PROCESS_MODE_ALWAYS
+[gareth-multisave_mod.zip] mods-unpacked/gareth-multisave_mod/scenes/pre_run_mod_selector.gd:37: process_mode = Node.PROCESS_MODE_ALWAYS
+[gareth-multisave_mod.zip] mods-unpacked/gareth-multisave_mod/scenes/run_mutator_modal.gd:20: process_mode = Node.PROCESS_MODE_ALWAYS
+[gareth-multisave_mod.zip] mods-unpacked/gareth-multisave_mod/scenes/save_slot_modal.gd:11: process_mode = Node.PROCESS_MODE_ALWAYS
+[gareth-scrap_and_delivery_mod.zip] mods-unpacked/gareth-scrap_and_delivery_mod/scripts/amazon_delivery_manager.gd:19: process_mode = Node.PROCESS_MODE_ALWAYS

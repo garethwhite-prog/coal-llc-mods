@@ -1,4 +1,3 @@
-class_name KnightSwordEquipEffect
 extends EquipEffect
 
 const SWORD_THUD := preload("res://assets/sound/sound effects/SwordThud.wav")
@@ -9,21 +8,21 @@ func start(player, _item):
 	audio_player.stream = SWORD_THUD
 	player.add_child(audio_player)
 
-func end(player):
+func end(_player):
 	if audio_player and is_instance_valid(audio_player):
 		audio_player.queue_free()
 
 func physics_process(player, _delta):
-	if Input.is_action_just_pressed("useItem") or Input.is_action_just_pressed("mine"):
+	if Input.is_action_just_pressed("useItem"):
 		_cleave_attack(player)
 
 func _cleave_attack(player) -> void:
-	audio_player.play()
+	if is_instance_valid(audio_player):
+		audio_player.play()
 	var dir := (player.pointer_global_pos - player.global_position).normalized()
 	var p_pos := player.global_position
 	var base_dmg: float = 65.0 * (1.0 + (Gvars.passives.axe_damage if Gvars and "passives" in Gvars else 0.0))
 
-	# 180-degree frontal cleave cone
 	var tilemap = player.tilemap
 	if tilemap:
 		for angle_deg in [-60, -30, 0, 30, 60]:
@@ -32,4 +31,4 @@ func _cleave_attack(player) -> void:
 				var t_pos = p_pos + test_dir * dist
 				var m_pos = tilemap.local_to_map(t_pos)
 				if tilemap.is_tile_collision(m_pos):
-					tilemap.damage_tile(m_pos, base_dmg)
+					tilemap.damageTileCoords(m_pos, base_dmg)

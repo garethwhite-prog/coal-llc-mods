@@ -1,0 +1,561 @@
+==================================================================
+VANILLA choose_passive.gd (C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scenes\Interfaces\in_game\choose_passive.gd)
+==================================================================
+   1: class_name ChoosePassive
+   2: extends Control
+   3: 
+   4: 
+   5: const ALL_PASSIVES: Dictionary[String, float] = {
+   6:     "player_pickaxe_mining_speed": 0.05, 
+   7:     "player_pickaxe_mining_damage": 0.05, 
+   8:     "bullet_damage": 0.05, 
+   9:     "magic_regen": 0.05, 
+  10:     "magic_missiles_damage": 0.05, 
+  11:     "axe_damage": 0.05, 
+  12:     "mortar_gun_damage": 0.05, 
+  13:     "mortar_gun_rate": 0.05, 
+  14:     "bomb_damage": 0.05, 
+  15:     "drill_damage": 0.05, 
+  16:     "employee_miner_damage": 0.02, 
+  17:     "employee_miner_speed": 0.05, 
+  18:     "employee_collector_speed": 0.02, 
+  19:     "employee_collector_capacity": 0.02, 
+  20:     "poison_damage": 0.05, 
+  21:     "wet_damage": 0.01, 
+  22:     "fire_damage": 0.05, 
+  23:     "gun_recoil": 0.1, 
+  24:     "player_sprint_speed": 0.05, 
+  25:     "player_climb_speed": 0.15, 
+  26:     "player_jump_velocity": 0.1, 
+  27:     "orb_radius": 0.01, 
+  28:     "orb_damage": 0.05, 
+  29:     "tank_damage": 0.05, 
+  30:     "tank_firing_rate": 0.05, 
+  31:     "airstrike_rate": 0.05, 
+  32:     "airstrike_damage": 0.05, 
+  33:     "punch_damage": 0.05, 
+  34:     "punch_speed": 0.05, 
+  35:     "kick_damage": 0.05, 
+  36:     "kick_speed": 0.05, 
+  37: }
+  38: 
+  39: 
+  40: const PASSIVE_MAP: Dictionary[String, Array] = {
+  41:     "bomb": ["bomb_damage"], 
+  42:     "mortar_gun": ["mortar_gun_damage", "mortar_gun_rate"], 
+  43:     "drill": ["drill_damage"], 
+  44:     "nuke": ["bomb_damage"], 
+  45:     "flamethrower": ["fire_damage"], 
+  46:     "water_staff": ["wet_damage", "magic_regen"], 
+  47:     "water_gun": ["wet_damage"], 
+  48:     "poison_staff": ["magic_regen", "poison_damage"], 
+  49:     "poison_gun": ["poison_damage"], 
+  50:     "earthquake": [], 
+  51:     "staff": ["magic_regen", "magic_missiles_damage"], 
+  52:     "electric_pickaxe": ["player_pickaxe_mining_speed", "player_pickaxe_mining_damage"], 
+  53:     "axe": ["axe_damage"], 
+  54:     "battleaxe": ["axe_damage"], 
+  55:     "pickaxe": ["player_pickaxe_mining_speed", "player_pickaxe_mining_damage"], 
+  56:     "pistol": ["bullet_damage"], 
+  57:     "shotgun": ["bullet_damage", "gun_recoil"], 
+  58:     "rifle": ["bullet_damage"], 
+  59:     "minigun": ["bullet_damage"], 
+  60:     "collector_whistle": ["employee_collector_speed", "employee_collector_capacity"], 
+  61:     "mining_whistle": ["employee_miner_damage", "employee_miner_speed"], 
+  62:     "item_filter": [], 
+  63:     "orb": ["orb_radius", "orb_damage"], 
+  64:     "tank": ["tank_damage", "tank_firing_rate"], 
+  65:     "jet": ["airstrike_damage", "airstrike_rate"], 
+  66:     "boxing_glove": ["punch_damage", "punch_speed"], 
+  67:     "roundhouse_kick": ["kick_damage", "kick_speed"], 
+  68:     "ladder": ["player_climb_speed"]
+  69: }
+  70: 
+  71: 
+  72: @export var multiplier: float
+  73: var choose_between: Array
+  74: var live: bool = true
+  75: var x: Array
+  76: 
+  77: @onready var button: Button = %Button
+  78: @onready var button_2: Button = %Button2
+  79: @onready var button_3: Button = %Button3
+  80: @onready var reroll: Button = %Reroll
+  81: 
+  82: 
+  83: func _ready() -> void :
+  84:     process_mode = Node.PROCESS_MODE_ALWAYS
+  85:     get_tree().paused = true
+  86:     live = true
+  87:     choose_between = []
+  88: 
+  89:     var data = {"unlocked_passives": []}
+  90:     data = Gvars.profession._profession_effect(data)
+  91:     x = data["unlocked_passives"]
+  92:     var player_inventory: Inventory = load("res://resources/Inventories/PlayerInventory.tres")
+  93: 
+  94:     var leftover_options = x.duplicate()
+  95: 
+  96:     var first_choice: String
+  97:     var choice_options: Array[String]
+  98:     for inv_item in player_inventory.items:
+  99:         var item: Item = inv_item.item
+ 100:         var item_passives: Array = PASSIVE_MAP.get(item.itemType, [])
+ 101:         for passive in item_passives:
+ 102:             if passive in leftover_options:
+ 103:                 if passive not in choice_options:
+ 104:                     choice_options.append(passive)
+ 105:     if choice_options.size() == 0:
+ 106:         first_choice = leftover_options.pick_random()
+ 107:     elif choice_options.size() == 1:
+ 108:         first_choice = [choice_options[0], leftover_options.pick_random()].pick_random()
+ 109:     elif choice_options.size() == 2:
+ 110:         first_choice = [choice_options.pick_random(), leftover_options.pick_random()].pick_random()
+ 111:     else:
+ 112:         first_choice = choice_options.pick_random()
+ 113:     leftover_options.erase(first_choice)
+ 114:     choice_options.erase(first_choice)
+ 115: 
+ 116:     var second_choice: String
+ 117:     if choice_options.size() == 0:
+ 118:         second_choice = leftover_options.pick_random()
+ 119:     elif choice_options.size() == 1:
+ 120:         second_choice = [choice_options[0], leftover_options.pick_random()].pick_random()
+ 121:     elif choice_options.size() == 2:
+ 122:         second_choice = [choice_options.pick_random(), leftover_options.pick_random()].pick_random()
+ 123:     else:
+ 124:         second_choice = choice_options.pick_random()
+ 125:     leftover_options.erase(second_choice)
+ 126:     choice_options.erase(second_choice)
+ 127: 
+ 128:     var third_choice: String
+ 129:     var third_choice_options: Array[String] = ["player_sprint_speed", "player_jump_velocity"]
+ 130:     for passive in third_choice_options.duplicate():
+ 131:         if not leftover_options.has(passive):
+ 132:             third_choice_options.erase(passive)
+ 133: 
+ 134:     if third_choice_options.size() == 0:
+ 135:         third_choice = leftover_options.pick_random()
+ 136:     elif third_choice_options.size() == 1:
+ 137:         third_choice = [third_choice_options[0], leftover_options.pick_random()].pick_random()
+ 138:     else:
+ 139:         third_choice = [third_choice_options.pick_random(), leftover_options.pick_random()].pick_random()
+ 140: 
+ 141:     choose_between = [first_choice, second_choice, third_choice]
+ 142:     choose_between.shuffle()
+ 143: 
+ 144: 
+ 145: 
+ 146: 
+ 147: 
+ 148: 
+ 149: 
+ 150: 
+ 151: 
+ 152: 
+ 153: 
+ 154: 
+ 155: 
+ 156: 
+ 157: 
+ 158: 
+ 159: 
+ 160: 
+ 161: 
+ 162: 
+ 163: 
+ 164: 
+ 165:     set_up_buttons()
+ 166: 
+ 167: 
+ 168: func _process(_delta: float) -> void :
+ 169:     if live:
+ 170:         get_tree().paused = true
+ 171: 
+ 172: 
+ 173: func shuffle_passives():
+ 174:     choose_between = x.slice(3, 6, 1)
+ 175:     set_up_buttons()
+ 176: 
+ 177: 
+ 178: func set_up_buttons():
+ 179:     var buttons = [button, button_2, button_3]
+ 180:     for i in range(0, 3):
+ 181:         buttons[i].text = "Increase " + choose_between[i].replace("_", " ").capitalize() + " +" + str(multiplier * (ALL_PASSIVES[choose_between[i]] * 100)) + "%"
+ 182: 
+ 183: 
+ 184: func _on_button_pressed() -> void :
+ 185:     if live:
+ 186:         live = false
+ 187:         Gvars.passives.apply_effect(choose_between[0], multiplier * ALL_PASSIVES[choose_between[0]])
+ 188:         get_tree().paused = false
+ 189:         queue_free()
+ 190: 
+ 191: 
+ 192: func _on_button_2_pressed() -> void :
+ 193:     if live:
+ 194:         live = false
+ 195:         Gvars.passives.apply_effect(choose_between[1], multiplier * ALL_PASSIVES[choose_between[1]])
+ 196:         get_tree().paused = false
+ 197:         queue_free()
+ 198: 
+ 199: 
+ 200: func _on_button_3_pressed() -> void :
+ 201:     if live:
+ 202:         live = false
+ 203:         Gvars.passives.apply_effect(choose_between[2], multiplier * ALL_PASSIVES[choose_between[2]])
+ 204:         get_tree().paused = false
+ 205:         queue_free()
+ 206: 
+ 207: 
+ 208: func _on_reroll_pressed() -> void :
+ 209:     if live:
+ 210:         live = false
+ 211: 
+ 212:         var cash_added: float
+ 213:         if multiplier <= 4:
+ 214:             cash_added = randf_range(2 * (5 ** multiplier), 8 * (5 ** multiplier))
+ 215:         else:
+ 216:             cash_added = randf_range(2 * (5 ** sqrt(multiplier)), 8 * (5 ** sqrt(multiplier)))
+ 217:         Gvars.CashCount += cash_added
+ 218:         get_tree().paused = false
+ 219:         queue_free()
+ 220:         var cash_item = load("res://resources/Items/cash.tres")
+
+==================================================================
+NANOBOTZ choose_passive.hooks.gd (C:\Dev\coal-llc-mods\mods-unpacked\nanobotz-autopassivechooser\mods-unpacked\nanobotz-autopassivechooser\extensions\scenes\Interfaces\in_game\choose_passive.hooks.gd)
+==================================================================
+   1: extends Object
+   2: 
+   3: var NanobotzAutoPassiveChooserMod = load("res://mods-unpacked/nanobotz-autopassivechooser/mod_main.gd")
+   4: 
+   5: 
+   6: func _process(chain: ModLoaderHookChain, delta: float) -> void:
+   7: 	chain.execute_next([delta])
+   8: 
+   9: 	var config = NanobotzAutoPassiveChooserMod.get_or_create_config()
+  10: 	var passive_order = config.data.get("passive_order", []) if (config and "data" in config and config.data is Dictionary) else []
+  11: 	var reroll_if_no_matches = config.data.reroll_if_no_matches
+  12: 
+  13: 	var find_passive_idx := func (choose_between: Array) -> int:
+  14: 		for passive in passive_order:
+  15: 			# Respect the checkbox: never auto-pick disabled passives
+  16: 			if not passive.get("enabled", false):
+  17: 				continue
+  18: 
+  19: 			for i in range(0, 3):
+  20: 				var eff: String = choose_between[i]
+  21: 				if eff == passive.effect:
+  22: 					# Safe lookup across vanilla passives and mod custom_passives
+  23: 					var cur_val: float = 0.0
+  24: 					if Gvars and ("passives" in Gvars) and Gvars.passives and (eff in Gvars.passives):
+  25: 						cur_val = float(Gvars.passives.get(eff)) * 100.0
+  26: 					elif Gvars and ("custom_passives" in Gvars) and (Gvars.custom_passives is Dictionary) and Gvars.custom_passives.has(eff):
+  27: 						cur_val = float(Gvars.custom_passives[eff]) * 100.0
+  28: 
+  29: 					var cap: float = float(passive.get("upTo", 0.0))
+  30: 					if cap <= 0.0 or cur_val < cap:
+  31: 						return i
+  32: 		return -1
+  33: 
+  34: 	var orig := chain.reference_object as ChoosePassive
+  35: 	if orig.live and len(orig.choose_between) > 0:
+  36: 		var idx: int = find_passive_idx.call(orig.choose_between)
+  37: 		var button_text: String = ""
+  38: 		match idx:
+  39: 			0:
+  40: 				orig._on_button_pressed.call()
+  41: 				button_text = orig.button.text
+  42: 			1:
+  43: 				orig._on_button_2_pressed.call()
+  44: 				button_text = orig.button_2.text
+  45: 			2:
+  46: 				orig._on_button_3_pressed.call()
+  47: 				button_text = orig.button_3.text
+  48: 			_:
+  49: 				if reroll_if_no_matches:
+  50: 					orig._on_reroll_pressed.call()
+  51: 					button_text = "Cash"
+  52: 
+  53: 		if button_text != "":
+  54: 			var effect_scene = load("res://mods-unpacked/nanobotz-autopassivechooser/scenes/effect_gain.tscn")
+  55: 			if effect_scene:
+  56: 				var effect_text: Node = effect_scene.instantiate()
+  57: 				var player: Player = Game.player
+  58: 				if player:
+  59: 					player.add_child(effect_text)
+  60: 					effect_text.set_text(button_text)
+  61: 
+  62: 			ModLoaderLog.info("Auto choosing option " + str(idx) + ": " + button_text, NanobotzAutoPassiveChooserMod.MOD_ID)
+  63: 
+  64: 
+
+==================================================================
+VANILLA player_2.gd (lines 1-245) (C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\StateMachine\Player2\player_2.gd)
+==================================================================
+   1: class_name Player
+   2: extends CharacterBody2D
+   3: 
+   4: const AOE_STRIKE_DAMAGE_RATIO: float = 0.3
+   5: const AOE_STRIKE_RADIUS: float = 2
+   6: const ELECTRIC_SHOCK_DAMAGE_MULTIPLIER: float = 0.8
+   7: const ELECTRIC_SHOCK = preload("res://scenes/equipment/electric_shock.tscn")
+   8: const TERMINAL_VELOCITY: float = 200.0
+   9: const GRAVITY: float = 350
+  10: const BASE_WALK_SPEED: float = 100.0
+  11: const BASE_SPRINT_SPEED: float = 150.0
+  12: const BASE_JUMP_IMPULSE: float = 200.0
+  13: const BASE_CLIMB_SPEED: float = 100.0
+  14: const BASE_SWING_SPEED: float = 1.0
+  15: 
+  16: 
+  17: @export var walk_speed: float = BASE_WALK_SPEED
+  18: @export var sprint_speed: float = BASE_SPRINT_SPEED
+  19: @export var acceleration: float = 1000.0
+  20: @export var jump_impulse: float = BASE_JUMP_IMPULSE
+  21: @export var climb_speed: float = BASE_CLIMB_SPEED
+  22: @export var gravity: float = GRAVITY
+  23: @export var tool_distance: float = 80
+  24: @export var coyote_time: int = 10
+  25: @export var jump_buffer: int = 5
+  26: @export var terminal_velocity: float = TERMINAL_VELOCITY
+  27: @export var swing_speed: float = BASE_SWING_SPEED
+  28: 
+  29: 
+  30: @export var inventory: Inventory
+  31: @export var item_equipped: Item
+  32: 
+  33: @export var profession: Profession
+  34: @export var bem: BonusEquipmentManager
+  35: 
+  36: var speed: float = walk_speed
+  37: var sprint: bool = false
+  38: var isTouchingLadder: bool = false
+  39: var isTouchingVehicle: bool = false
+  40: var can_use_item: bool = false
+  41: var looking_right: bool = true
+  42: var using_tool: bool = false
+  43: 
+  44: var strength_buff: float = 1.0:
+  45:     set(value):
+  46:         if value >= 0.99:
+  47:             strength_buff = value
+  48: var aoe_strikes: bool = false
+  49: var electric_shock_on: bool = false
+  50: var is_carrying_employee: bool = false
+  51: 
+  52: var one_way_platform_counter: int = 0
+  53: var one_way_platform_off: bool = true
+  54: 
+  55: 
+  56: var controller_speed: float = 4.0
+  57: 
+  58: var pointer_global_pos: Vector2
+  59: var pointer_pos: Vector2
+  60: 
+  61: var pickaxe_strength: float
+  62: 
+  63: const SPARK = preload("res://scenes/Spark.tscn")
+  64: 
+  65: @onready var state_machine: StateMachine = $StateMachine
+  66: @onready var player_animation: Node2D = $PlayerAnimation
+  67: @onready var animation_legs: AnimationPlayer = %AnimationLegs
+  68: @onready var animation_head: AnimationPlayer = %AnimationHead
+  69: @onready var animation_torso: AnimationPlayer = %AnimationTorso
+  70: @onready var animation_tool: AnimationPlayer = %AnimationTool
+  71: @onready var legs: Sprite2D = %Legs
+  72: @onready var head: Sprite2D = %Head
+  73: @onready var torso: Sprite2D = %Torso
+  74: @onready var tool: Sprite2D = %Tool
+  75: @onready var jetpack: Sprite2D = %Jetpack
+  76: @onready var jetpack_sound: AudioStreamPlayer2D = $SoundEffects / jetpack_sound
+  77: @onready var wings: Node2D = %Wings
+  78: @onready var animation_wings: AnimationPlayer = %AnimationWings
+  79: @onready var hoverboard: Sprite2D = %Hoverboard
+  80: 
+  81: 
+  82: @onready var ray_cast_tool: RayCast2D = $Tool / RayCastTool
+  83: @onready var whistle: AudioStreamPlayer2D = $SoundEffects / whistle
+  84: @onready var equipped_item_sprite: Sprite2D = %EquippedItemSprite
+  85: @onready var equipped_item_sprite_parent: Node2D = %EquippedItemSpriteParent
+  86: @onready var head_pivot_down: Node2D = %HeadPivotDown
+  87: @onready var head_pivot_up: Node2D = %HeadPivotUp
+  88: 
+  89: @onready var ray_cast_top: RayCast2D = %RayCastTop
+  90: @onready var ray_cast_left: RayCast2D = %RayCastLeft
+  91: @onready var ray_cast_right: RayCast2D = %RayCastRight
+  92: @onready var ray_cast_bottom: RayCast2D = %RayCastBottom
+  93: @onready var ray_cast_top_left: RayCast2D = %RayCastTopLeft
+  94: @onready var ray_cast_top_right: RayCast2D = %RayCastTopRight
+  95: @onready var ray_cast_bottom_left: RayCast2D = %RayCastBottomLeft
+  96: @onready var ray_cast_bottom_right: RayCast2D = %RayCastBottomRight
+  97: 
+  98: @onready var power_up: Node2D = $PowerUp
+  99: @onready var electricity_continuous: AudioStreamPlayer2D = %ElectricityContinuous
+ 100: @onready var lightning_effect: Sprite2D = %LightningEffect
+ 101: @onready var compass: Compass = %Compass
+ 102: 
+ 103: @onready var tilemap: TileMapManager = $"../TileMapManager"
+ 104: @onready var controller_pointer: Sprite2D = %ControllerPointer
+ 105: 
+ 106: @onready var gun_sparks: GPUParticles2D = %GunSparks
+ 107: 
+ 108: var vehicle: Node2D
+ 109: 
+ 110: 
+ 111: func _ready() -> void :
+ 112:     Bus.connect("PlacePlayer", on_PlacePlayer)
+ 113:     Bus.connect("itemEquipped", on_itemEquipped)
+ 114:     Bus.connect("ItemPickup", on_ItemPickup)
+ 115:     Bus.connect("spawnSceneOnPlayer", on_spawnSceneOnPlayer)
+ 116:     Bus.connect("drop_item_from_player", on_drop_item_from_player)
+ 117:     Bus.connect("collector_whistle_blown", on_collector_whistle_blown)
+ 118:     Bus.connect("fire_gun_attempt", on_fire_gun_attempt)
+ 119:     Bus.connect("spawn_bomb_on_player", on_spawn_bomb_on_player)
+ 120: 
+ 121:     inventory.initialise_slots()
+ 122: 
+ 123: 
+ 124: 
+ 125: 
+ 126:     profession = Gvars.profession
+ 127:     apply_profession_effects()
+ 128: 
+ 129:     bem = Gvars.bonus_equipment_manager
+ 130:     apply_bonus_equipment_effects()
+ 131: 
+ 132: 
+ 133: 
+ 134: @onready var label: Label = $Label
+ 135: 
+ 136: var t: int = 0
+ 137: 
+ 138: 
+ 139: func _physics_process(_delta: float) -> void :
+ 140:     if Gvars.using_joypad == true:
+ 141:         controller_pointer.visible = true
+ 142:         move_controller_pointer()
+ 143:         pointer_global_pos = controller_pointer.global_position
+ 144:         pointer_pos = controller_pointer.position
+ 145:     else:
+ 146:         controller_pointer.visible = false
+ 147:         pointer_global_pos = get_global_mouse_position()
+ 148:         pointer_pos = get_local_mouse_position()
+ 149: 
+ 150: 
+ 151:     if power_up.is_power_up_on and (power_up.current_power_up is PickupTemporaryItem):
+ 152:         power_up.current_power_up.item.itemEquipEffect.physics_process(self, _delta)
+ 153:     else:
+ 154:         item_equipped.itemEquipEffect.physics_process(self, _delta)
+ 155: 
+ 156: 
+ 157: 
+ 158:     isTouchingLadder = tilemap.is_touching_ladder_pos(global_position)
+ 159: 
+ 160:     if one_way_platform_off:
+ 161:         if one_way_platform_counter:
+ 162:             one_way_platform_counter -= 1
+ 163:         else:
+ 164:             set_collision_mask_value(8, true)
+ 165:             one_way_platform_off = true
+ 166: 
+ 167:     if Gvars.settings.auto_sprint:
+ 168:         if Input.is_action_pressed("sprint"):
+ 169:             speed = walk_speed
+ 170:             sprint = false
+ 171:         else:
+ 172:             speed = sprint_speed * (1 + Gvars.passives.adjusted_player_sprint_speed)
+ 173:             sprint = true
+ 174:     else:
+ 175:         if Input.is_action_pressed("sprint"):
+ 176:             speed = sprint_speed * (1 + Gvars.passives.adjusted_player_sprint_speed)
+ 177:             sprint = true
+ 178:         else:
+ 179:             speed = walk_speed
+ 180:             sprint = false
+ 181: 
+ 182: 
+ 183:     make_sprite_follow_mouse()
+ 184:     make_ray_cast_follow_mouse()
+ 185:     make_tile_check_ray_casts_follow_mouse()
+ 186: 
+ 187: 
+ 188:     display_mana()
+ 189: 
+ 190: 
+ 191: 
+ 192:     label.text = state_machine.state.name
+ 193: 
+ 194:     if Gvars.jetpackOn == true:
+ 195:         jetpack.visible = true
+ 196:     else:
+ 197:         jetpack.visible = false
+ 198: 
+ 199:     if Gvars.wingsOn == true:
+ 200:         wings.visible = true
+ 201:     else:
+ 202:         wings.visible = false
+ 203: 
+ 204:     if Gvars.hoverboardOn == true:
+ 205:         hoverboard.visible = true
+ 206:     else:
+ 207:         hoverboard.visible = false
+ 208: 
+ 209:     t = (t + 1) % 10000
+ 210:     if t % (30) == 0:
+ 211:         Bus.load_chunks_around_entity.emit(global_position)
+ 212: 
+ 213: @onready var camera_main: CustomCamera2D = $"../CameraMain"
+ 214: func move_controller_pointer():
+ 215:     var bounds = get_viewport_rect().size
+ 216: 
+ 217:     if camera_main:
+ 218:         controller_pointer.position = (controller_pointer.position + controller_speed * Vector2(
+ 219:             Input.get_axis("faceLeft", "faceRight"), 
+ 220:             Input.get_axis("faceUp", "faceDown")
+ 221:         )).clamp(Vector2( - (bounds / 2) / camera_main.zoom.x), Vector2((bounds / 2) / camera_main.zoom.x))
+ 222:     else:
+ 223:         controller_pointer.position = (controller_pointer.position + controller_speed * Vector2(
+ 224:             Input.get_axis("faceLeft", "faceRight"), 
+ 225:             Input.get_axis("faceUp", "faceDown")
+ 226:         )).clamp(Vector2( - (bounds / 2)), Vector2((bounds / 2)))
+ 227: 
+ 228: 
+ 229: 
+ 230: const SPARK_2 = preload("res://scenes/visual_effects/spark_2.tscn")
+ 231: 
+ 232: func on_PlacePlayer(pos):
+ 233:     self.position = pos
+ 234: 
+ 235: var mining_frames = [11]
+ 236: var ReadyToMine: bool = true
+ 237: var able_to_mine: bool = true
+ 238: var mine_where_mouse_is: bool = false
+ 239: var live_ray_cast: RayCast2D
+ 240: @onready var pickaxe_cooldown: Timer = %PickaxeCooldown
+ 241: @onready var pickaxe_strike: AudioStreamPlayer2D = $SoundEffects / pickaxe_strike
+ 242: 
+ 243: func mine_action():
+ 244:     var speed_bonus_damage: float = (max(25.0, (1 + Gvars.passives.player_pickaxe_mining_speed)) / 25.0)
+ 245:     var mine_damage: float = pickaxe_strength * strength_buff * (1 + Gvars.passives.player_pickaxe_mining_damage) * speed_bonus_damage
+
+==================================================================
+ALL REFERENCES TO camera_main / free_move / TargetNode IN _dump & REPO
+==================================================================
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scenes\Interfaces\controller\controller_cursor.gd:8: @onready var camera_main: CustomCamera2D = $"../CameraMain"
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\StateMachine\Player2\player_2.gd:213: @onready var camera_main: CustomCamera2D = $"../CameraMain"
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\StateMachine\Player2\player_2.gd:217: if camera_main:
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\StateMachine\Player2\player_2.gd:221: )).clamp(Vector2( - (bounds / 2) / camera_main.zoom.x), Vector2((bounds / 2) / camera_main.zoom.x))
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\Camera.gd:4: var free_move = false
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\Camera.gd:12: @onready var TargetNode: Node2D = get_node("../Player")
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\Camera.gd:15: var target_pos = TargetNode.get_position()
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\Camera.gd:32: if free_move == false:
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\Camera.gd:33: var target_pos = TargetNode.global_position
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\Game.gd:19: const CAMERA_MAIN = preload("res://scenes/CameraMain.tscn")
+C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\_dump\scripts\Game.gd:26: var camera_main
+C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd:82: if "TargetNode" in cam:
+C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd:83: cam.TargetNode = sibling
+C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd:85: if ("TargetNode" in cam) and is_instance_valid(cam.TargetNode) and (cam.TargetNode is Node2D) and cam.TargetNode.is_inside_tree():
+C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd:86: return cam.TargetNode as Node2D
+C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd:132: if "free_move" in c2d:
+C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd:133: c2d.free_move = false

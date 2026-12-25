@@ -1,6 +1,10 @@
-[PRECHECK WRITTEN] C:\Dev\coal-llc-mods\camera_probe_precheck.txt
-[PATCHED PROBE] C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd
-[DEPLOYED] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-mod_manager_mod.zip
-[DEPLOYED] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-mod_manager_mod.zip
-[DEPLOYED] C:\Dev\coal-llc-mods\mods\gareth-mod_manager_mod.zip
-[DEPLOYED] C:\Dev\coal-llc-mods\dist\gareth-mod_manager_mod.zip
+[INDENT CHECK PASSED] Pure tab indentation verified on mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd
+[PATCHED] C:\Dev\coal-llc-mods\mods-unpacked\gareth-mod_manager_mod\mods-unpacked\gareth-mod_manager_mod\extensions\scripts\Camera.hooks.gd
+Running Test-ModSuitePreFlight.ps1...
+Pre-Flight Check Complete | Failures: 0 | Warnings: 0
+[REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\mods\gareth-mod_manager_mod.zip
+[REPACKED ZIP] C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC\downloaded_mods\gareth-mod_manager_mod.zip
+[REPACKED ZIP] C:\Dev\coal-llc-mods\mods\gareth-mod_manager_mod.zip
+[REPACKED ZIP] C:\Dev\coal-llc-mods\dist\gareth-mod_manager_mod.zip
+
+=== CAMERA VIEWPORT FIX DEPLOYED SUCCESSFULLY ===

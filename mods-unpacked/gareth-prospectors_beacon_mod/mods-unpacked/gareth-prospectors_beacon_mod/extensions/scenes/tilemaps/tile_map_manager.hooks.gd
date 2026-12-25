@@ -1,6 +1,5 @@
 extends Object
 
-const LOG_NAME := "gareth-prospectors_beacon_mod:Hook"
 static var last_pulse: float = 0.0
 
 
@@ -17,7 +16,5 @@ func apply_tile_effects(chain: ModLoaderHookChain) -> void:
 		if players.is_empty():
 			return
 		var player_pos: Vector2 = players[0].global_position
-		ModLoaderLog.info("[Prospector Beacon] Acoustic pulse pinging near %s" % str(player_pos), LOG_NAME)
-		var ping_offset := Vector2(randf_range(-64, 64), randf_range(16, 80))
+		var ping_offset := Vector2(randf_range(-64.0, 64.0), randf_range(16.0, 80.0))
 		Bus.DamageTile.emit(player_pos + ping_offset, 25.0)
-

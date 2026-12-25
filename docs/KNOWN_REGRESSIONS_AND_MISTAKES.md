@@ -47,3 +47,14 @@ This dossier tracks identified defects, the underlying engine root-cause, and re
 ## 11. Community Meta Tagging
 - **Symptom**: Local, internally developed mods display as "- by Community" in the Mod Manager UI.
 - **Root Cause**: The xtra.godot.authors field in manifest.json needs to explicitly read ["Gareth White"] and omit community namespaces to route correctly into the "Official Suite" visual category.
+
+
+## 12. Single-Thread Frame Choke (SceneTree Scans, Sprite2D Storms & Disk Log Spam)
+- **Symptom**: Severe lag and choppy frame pacing while Task Manager shows low total CPU (~10%), low RAM, and low GPU utilization.
+- **Root Cause**: Godot 4 executes GDScript, SceneTree walks, and 2D physics on one main thread. Hot-path `find_child("LootDrops", true, false)` per employee (`employee_passives_mod`), per-tile `Sprite2D` effect nodes, vanilla `ItemPickup2.gd`'s inverted `if tick % 40:` merge loop (running 39/40 frames), `ItemPickup2` belonging to `"chunkloaders"` with `can_sleep = false`, unindexed 192-tile chunk generation, and thousands of `ModLoaderLog.info()` disk writes saturated the main thread.
+- **Safeguard**: Enforced via `gareth-hardware_booster_mod` v2.0.0 (`WorkerThreadPool` stratum-indexed chunk gen, batched `TileEffectOverlay`, O(1) loot merging, physics sleep + chunkloader removal, throttled `load_chunks`, frame-budgeted mega-bombs) and cached/silent hot-path hooks across the suite.
+
+## 13. Signed 64-Bit Integer Overflow on High-Tier Inventory Stacks
+- **Symptom**: Inventory slots show negative counts such as `-2.50649e+19`.
+- **Root Cause**: Vanilla `IncreaseStackSize` exports `@export var max_stack_to_add: int`, which overflows signed int64 above `9.22e+18` on `more_inventory_stacks_mod` tiers 14–16 (`5E+19` to `5E+22`).
+- **Safeguard**: `gareth-more_inventory_stacks_mod` v1.2.0 routes tiers 11–16 through `IncreaseStackSizeFloat` (`float`) and auto-repairs negative `maxStack`/slot counts in `Inventory.load_save`.

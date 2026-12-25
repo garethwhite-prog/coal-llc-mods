@@ -50,6 +50,7 @@ A complete, high-performance ecosystem of gameplay overhauls, custom subterranea
 | **Bonus Upgrades Search & Filter** | `gareth-mod_manager_mod` | Search bar, A-Z sorting, and "Affordable Only" checkbox on both Equipment and Bonus Upgrades shop tabs. |
 | **Multisave Career Profiles** | `gareth-multisave_mod` | 6 isolated career save slots with independent JSON mod configurations and badge persistence. |
 | **In-Game Mod & Map Store** | `gareth-mod_manager_mod` | Title-screen community repository browser with category filtering and version checking. |
+| **Hardware Multi-Thread Booster** | `gareth-hardware_booster_mod` | Real Godot 4 performance engine: stratum-indexed multi-threaded chunk generation (`WorkerThreadPool`), batched wet/poison/fire overlays, O(1) loot drop merging, physics sleep & chunkloader cleanup, throttled chunk scanning, and frame-budgeted mega-bombs. |
 
 ---
 
@@ -60,3 +61,4 @@ A complete, high-performance ecosystem of gameplay overhauls, custom subterranea
 3. **InputMap Restrictions:** Never query unmapped input action names (e.g., `"fire"`). Vanilla only registers `useItem`, `rightMouseClick`, and `toggle_use_item`. Querying unregistered strings logs errors on every physics tick.
 4. **Chunk Bounds Protection:** `TileMapManager.chunks_created` must be guarded with `.has(chunk_id)` before indexing. Querying unloaded chunk IDs throws an unhandled dictionary exception.
 5. **Ordnance & Tween Lifecycles:** Decouple falling projectiles from their parent launchers into standalone entities (`AirstrikeBomb`) to prevent `Instance is null` errors when parent nodes are freed while tween callbacks are pending.
+6. **Hot-Path Performance Contract:** Never call `find_child(..., true, false)`, `load(...)`, or `ModLoaderLog.info(...)` inside `_process`, `_physics_process`, `destroy_tile`, `damage_tile_idx`, or `lvl_from_global_pos`. Guard map-specific hooks with an immediate `if Gvars.level != <ID>` early return before any helper access, and use `float` (`IncreaseStackSizeFloat`) rather than 64-bit `int` for stack upgrades exceeding `9e+18`.

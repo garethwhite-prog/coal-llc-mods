@@ -1,6 +1,6 @@
 extends Object
 
-const LOG_NAME := "gareth-elemental_transmutation_mod:Hook"
+static var _in_transmutation_blast: bool = false
 
 
 func destroy_tile(chain: ModLoaderHookChain, idx: int, tile_properties: Dictionary) -> void:
@@ -13,19 +13,16 @@ func destroy_tile(chain: ModLoaderHookChain, idx: int, tile_properties: Dictiona
 	if not had_poison and not had_burn:
 		return
 
-	var origin := chunk.array_to_global_pos(idx)
-	var world_pos := Vector2(origin.x * 16, origin.y * 16)
-
 	if had_burn:
-		ModLoaderLog.info("[Transmutation] Burned tile destroyed at %s! Crystallized: +$35" % str(origin), LOG_NAME)
 		if Gvars:
-			Gvars.CashCount += 35
-			Gvars.CashCount += 35
-		Bus.BombExplode.emit(world_pos, 2.0, 30.0)
+			Gvars.CashCount += 35.0
+		if not _in_transmutation_blast:
+			_in_transmutation_blast = true
+			var origin := chunk.array_to_global_pos(idx)
+			var world_pos := Vector2(origin.x * 16.0, origin.y * 16.0)
+			Bus.BombExplode.emit(world_pos, 2.0, 30.0)
+			_in_transmutation_blast = false
 
 	if had_poison:
-		ModLoaderLog.info("[Transmutation] Corroded tile destroyed at %s! Slag payout: +$15" % str(origin), LOG_NAME)
 		if Gvars:
-			Gvars.CashCount += 15
-			Gvars.CashCount += 15
-
+			Gvars.CashCount += 15.0

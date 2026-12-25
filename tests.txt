@@ -2,24 +2,24 @@
   22: ERROR: Encountered an error (Invalid parameter) when attempting to open a directory, with the path: res://mods-unpacked/
   23: at: push_error (core/variant/variant_utility.cpp:1098)
   23: at: push_error (core/variant/variant_utility.cpp:1098)
-3478: ERROR: 69 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
-3481: ERROR: 8 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
-3482: ERROR: 4 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
-3485: ERROR: 195 resources still in use at exit (run with --verbose for details).
-3486: at: clear (core/io/resource.cpp:614)
+1267: ERROR: 67 RID allocations of type 'N10RendererRD14TextureStorage7TextureE' were leaked at exit.
+1270: ERROR: 6 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+1271: ERROR: 4 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+1274: ERROR: 190 resources still in use at exit (run with --verbose for details).
+1275: at: clear (core/io/resource.cpp:614)
 Telemetry Highlights (Last 15):
-3459: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Ball Fire Rate +15.0%
-3460: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Player Pickaxe Mining Speed +15.0%
-3461: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Player Pickaxe Mining Speed +15.0%
-3462: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Ball Blast Damage +15.0%
-3463: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Employee Miner Speed +15.0%
-3464: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Ball Fire Rate +15.0%
-3465: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Employee Collector Capacity +6.0%
-3466: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Ball Fire Rate +15.0%
-3467: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Player Pickaxe Mining Damage +15.0%
-3468: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Ball Blast Radius +15.0%
-3469: INFO nanobotz-autopassivechooser: Auto choosing option 1: Increase Employee Collector Capacity +6.0%
-3470: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Player Pickaxe Mining Speed +15.0%
-3471: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Ball Blast Damage +15.0%
-3472: INFO nanobotz-autopassivechooser: Auto choosing option 0: Increase Employee Collector Capacity +6.0%
-3475: INFO nanobotz-autopassivechooser: Auto choosing option 2: Increase Ball Blast Radius +15.0%
+1231: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1232: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1233: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1234: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1235: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1247: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1248: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1249: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1250: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1252: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1253: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1254: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1255: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1256: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash
+1257: INFO nanobotz-autopassivechooser: Auto choosing option -1: Cash

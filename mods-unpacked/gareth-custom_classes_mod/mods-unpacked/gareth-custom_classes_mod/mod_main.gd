@@ -76,7 +76,8 @@ const CLASSES_DEFINITIONS: Array[Dictionary] = [
 ]
 
 func _ready() -> void:
-	_register_all_classes()
+	# Defer so standalone 15-tier class mods register first without being overwritten
+	call_deferred("_register_all_classes")
 
 func _register_all_classes() -> void:
 	if not Gvars or not ("profession_manager" in Gvars) or not Gvars.profession_manager:
@@ -84,9 +85,12 @@ func _register_all_classes() -> void:
 
 	var pm = Gvars.profession_manager
 	var prof_script = load("res://resources/professions/scripts/profession.gd")
+	var registered_count: int = 0
 
 	for c in CLASSES_DEFINITIONS:
 		var p_id: int = c["id"]
+		if pm.all_professions.has(p_id):
+			continue
 		var prof_obj = prof_script.new()
 		prof_obj.profession_name = c["name"]
 		prof_obj.description = c["desc"]
@@ -97,5 +101,6 @@ func _register_all_classes() -> void:
 			"profession": prof_obj,
 			"is_unlocked": true
 		}
+		registered_count += 1
 
-	ModLoaderLog.info("Registered all 9 Custom Classes into ProfessionManager.", "gareth-custom_classes_mod")
+	ModLoaderLog.info("Custom Classes fallback checked (%d fallback classes added; standalone class mods preserved)." % registered_count, "gareth-custom_classes_mod")

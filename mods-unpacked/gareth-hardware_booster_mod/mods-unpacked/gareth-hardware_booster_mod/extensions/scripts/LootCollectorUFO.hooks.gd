@@ -6,14 +6,17 @@ func check_inventory_count(chain: ModLoaderHookChain) -> void:
 		chain.execute_next([])
 		return
 
+	var cur_max: float = float(ufo.maxInventoryCount)
 	if "StateLabel" in ufo and is_instance_valid(ufo.StateLabel):
-		ufo.StateLabel.text = Gconsts.add_comma_to_float_no_dp(ufo.maxInventoryCount)
+		if float(ufo.get_meta("hb_last_max_cap", -1.0)) != cur_max:
+			ufo.set_meta("hb_last_max_cap", cur_max)
+			ufo.StateLabel.text = Gconsts.add_comma_to_float_no_dp(cur_max)
 
 	var capacity_mult: float = 1.0
-	if Gvars and ("passives" in Gvars) and Gvars.passives is Dictionary:
-		capacity_mult += Gvars.passives.get("employee_collector_capacity", 0.0)
+	if Gvars and ("passives" in Gvars) and Gvars.passives:
+		capacity_mult += float(Gvars.passives.employee_collector_capacity)
 
-	var max_cap: float = float(ufo.maxInventoryCount) * capacity_mult
+	var max_cap: float = cur_max * capacity_mult
 	if float(ufo.inventory.inventoryCount) >= max_cap:
 		ufo.set_deferred("monitorable", false)
 		if "States" in ufo and ("RETURNING_TO_BASE" in ufo.States):
@@ -23,5 +26,3 @@ func check_inventory_count(chain: ModLoaderHookChain) -> void:
 				ufo.models.scale.x = -1
 			else:
 				ufo.models.scale.x = 1
-
-

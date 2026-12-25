@@ -1,5 +1,14 @@
 extends Node
 
+const MOD_DIR := "gareth-more_inventory_stacks_mod"
+
+func _init() -> void:
+	var unpacked_dir: String = ModLoaderMod.get_unpacked_dir().path_join(MOD_DIR)
+	ModLoaderMod.install_script_hooks(
+		"res://resources/Inventories/Scripts/Inventory.gd",
+		unpacked_dir.path_join("extensions/resources/Inventories/Scripts/Inventory.hooks.gd")
+	)
+
 func _ready() -> void:
 	var item_unlocks = load("res://resources/unlockable_items/scripts/item_unlocks.tres")
 	if not item_unlocks:
@@ -12,7 +21,7 @@ func _ready() -> void:
 		cleaned.append(it)
 	item_unlocks.all_bonus_items = cleaned
 
-	var target_idx = -1
+	var target_idx: int = -1
 	for i in range(item_unlocks.all_bonus_items.size()):
 		if item_unlocks.all_bonus_items[i] and item_unlocks.all_bonus_items[i].itemID == "AddInventoryStacks6":
 			target_idx = i

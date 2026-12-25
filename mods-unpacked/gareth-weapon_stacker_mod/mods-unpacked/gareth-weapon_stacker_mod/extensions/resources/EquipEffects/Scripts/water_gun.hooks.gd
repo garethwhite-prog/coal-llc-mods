@@ -25,9 +25,6 @@ func physics_process(chain: ModLoaderHookChain, player, delta) -> void:
 	var scaled_radius: int = int(max(orig_radius + int(floor(stack * 0.5)) - 1, orig_radius))
 	water_gun.radius = scaled_radius
 
-	if Input.is_action_just_pressed("useItem"):
-		ModLoaderLog.info("[WaterGun Stacker x%d] Spray Radius: %d | Pressure Dmg: %d" % [int(stack), scaled_radius, int(stack * 10)], "gareth-weapon_stacker_mod")
-
 	chain.execute_next([player, delta])
 
 	water_gun.radius = orig_radius

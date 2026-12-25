@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BonusEffect" load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://resources/BuyEffects/Scripts/increase_stack_size.gd" id="1"]
+[ext_resource type="Script" path="res://mods-unpacked/gareth-more_inventory_stacks_mod/scripts/increase_stack_size_float.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/UI/ExternalAssets/UI_Flat_IconArrow01a.png" id="2"]
 [ext_resource type="Script" path="res://resources/Items/BonusEffects/Scripts/BonusEffect.gd" id="3"]
 
