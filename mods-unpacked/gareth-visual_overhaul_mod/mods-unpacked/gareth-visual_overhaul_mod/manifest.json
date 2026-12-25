@@ -1,0 +1,36 @@
+{
+	"name": "visual_overhaul_mod",
+	"namespace": "gareth",
+	"version_number": "1.0.0",
+	"description": "Coal LLC Remastered GPU Visual Overhaul — Hardware Vulkan Forward+ HDR Bloom, ACES Filmic Tonemapping, Depth-Reactive Subterranean Lighting & Headlamp Shader, Dynamic PointLight2D, GPU Compute Atmospheric Particles, Blast Shockwaves, and High-Refresh FPS Unlock.",
+	"website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
+	"dependencies": [
+		"gareth-mod_manager_mod"
+	],
+	"extra": {
+		"godot": {
+			"authors": [
+				"Gareth White"
+			],
+			"optional_dependencies": [],
+			"compatible_game_version": [
+				"1.4.1.1"
+			],
+			"compatible_mod_loader_version": [
+				"7.0.1"
+			],
+			"incompatibilities": [],
+			"load_before": [],
+			"tags": [
+				"Graphics",
+				"Shaders",
+				"Lighting",
+				"Performance",
+				"Visuals"
+			],
+			"config_schema": {},
+			"description_rich": "",
+			"image": null
+		}
+	}
+}

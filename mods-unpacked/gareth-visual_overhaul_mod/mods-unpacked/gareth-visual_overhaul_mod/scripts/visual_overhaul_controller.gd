@@ -1,0 +1,578 @@
+extends Node
+
+const CFG := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualConfig.gd")
+
+const POST_SHADER_CODE := """
+shader_type canvas_item;
+
+uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_linear_mipmap;
+
+uniform float atmosphere_strength : hint_range(0.0, 1.0) = 0.68;
+uniform float vignette_strength : hint_range(0.0, 1.0) = 0.36;
+uniform float headlamp_strength : hint_range(0.0, 2.0) = 1.10;
+uniform float sharp_strength : hint_range(0.0, 1.0) = 0.32;
+uniform float depth_norm : hint_range(0.0, 1.0) = 0.0;
+uniform float aspect_ratio = 1.7777;
+uniform vec2 player_uv = vec2(0.5, 0.5);
+uniform vec2 aim_dir = vec2(1.0, 0.0);
+
+uniform vec4 shock0 = vec4(0.5, 0.5, 1.5, 0.0);
+uniform vec4 shock1 = vec4(0.5, 0.5, 1.5, 0.0);
+uniform vec4 shock2 = vec4(0.5, 0.5, 1.5, 0.0);
+uniform vec4 shock3 = vec4(0.5, 0.5, 1.5, 0.0);
+
+vec2 compute_shock(vec2 uv, vec4 s, out float flash_out) {
+	flash_out = 0.0;
+	if (s.w <= 0.001 || s.z >= 1.0 || s.z <= 0.0) {
+		return vec2(0.0);
+	}
+	vec2 diff = uv - s.xy;
+	vec2 corr = vec2(diff.x * aspect_ratio, diff.y);
+	float dist = length(corr);
+	float radius = s.z * (0.48 + 0.12 * s.w);
+	float width = 0.045 + 0.03 * s.z;
+	float ring = exp(-pow((dist - radius) / width, 2.0));
+	float fade = (1.0 - s.z) * (1.0 - s.z);
+	vec2 dir = dist > 0.0001 ? (diff / dist) : vec2(0.0);
+	flash_out = exp(-dist * 5.2) * fade * s.w * 0.48 + ring * fade * s.w * 0.25;
+	return dir * ring * fade * 0.016 * s.w;
+}
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+void fragment() {
+	vec2 uv = SCREEN_UV;
+
+	float f0 = 0.0;
+	float f1 = 0.0;
+	float f2 = 0.0;
+	float f3 = 0.0;
+	vec2 disp = vec2(0.0);
+	disp += compute_shock(uv, shock0, f0);
+	disp += compute_shock(uv, shock1, f1);
+	disp += compute_shock(uv, shock2, f2);
+	disp += compute_shock(uv, shock3, f3);
+	float blast_flash = clamp(f0 + f1 + f2 + f3, 0.0, 1.15);
+
+	vec2 sample_uv = clamp(uv - disp, vec2(0.001), vec2(0.999));
+
+	// Subtle chromatic edge on blast shockwaves
+	vec3 col;
+	float disp_len = length(disp);
+	if (disp_len > 0.0004) {
+		vec2 ca = disp * 0.35;
+		col.r = textureLod(screen_tex, clamp(sample_uv + ca, vec2(0.001), vec2(0.999)), 0.0).r;
+		col.g = textureLod(screen_tex, sample_uv, 0.0).g;
+		col.b = textureLod(screen_tex, clamp(sample_uv - ca, vec2(0.001), vec2(0.999)), 0.0).b;
+	} else {
+		col = textureLod(screen_tex, sample_uv, 0.0).rgb;
+	}
+
+	// HD-2D crisp micro-sharpening (makes ores and sprites pop cleanly)
+	if (sharp_strength > 0.01) {
+		vec2 px = SCREEN_PIXEL_SIZE;
+		vec3 blur = (
+			textureLod(screen_tex, clamp(sample_uv + vec2(px.x, 0.0), vec2(0.001), vec2(0.999)), 0.0).rgb +
+			textureLod(screen_tex, clamp(sample_uv - vec2(px.x, 0.0), vec2(0.001), vec2(0.999)), 0.0).rgb +
+			textureLod(screen_tex, clamp(sample_uv + vec2(0.0, px.y), vec2(0.001), vec2(0.999)), 0.0).rgb +
+			textureLod(screen_tex, clamp(sample_uv - vec2(0.0, px.y), vec2(0.001), vec2(0.999)), 0.0).rgb
+		) * 0.25;
+		vec3 detail = clamp(col - blur, vec3(-0.18), vec3(0.18));
+		col = max(col + detail * sharp_strength, vec3(0.0));
+	}
+
+	// Depth-reactive subterranean color grading & lighting
+	vec3 c_surface = vec3(1.03, 1.01, 0.96);
+	vec3 c_shallow = vec3(0.90, 0.98, 1.03);
+	vec3 c_crystal = vec3(0.84, 0.92, 1.08);
+	vec3 c_magma   = vec3(1.09, 0.89, 0.80);
+	vec3 c_abyss   = vec3(0.95, 0.86, 1.12);
+
+	vec3 depth_tint = mix(c_surface, c_shallow, smoothstep(0.0, 0.22, depth_norm));
+	depth_tint = mix(depth_tint, c_crystal, smoothstep(0.22, 0.50, depth_norm));
+	depth_tint = mix(depth_tint, c_magma, smoothstep(0.50, 0.78, depth_norm));
+	depth_tint = mix(depth_tint, c_abyss, smoothstep(0.78, 1.0, depth_norm));
+
+	// Preserve bright / colorful emissive ores, gems, lasers, explosions in deep shadows
+	float luma = dot(col, vec3(0.299, 0.587, 0.114));
+	float max_c = max(col.r, max(col.g, col.b));
+	float min_c = min(col.r, min(col.g, col.b));
+	float sat = (max_c > 0.001) ? ((max_c - min_c) / max_c) : 0.0;
+	float emissive_keep = smoothstep(0.32, 0.82, max_c * 0.68 + sat * 0.45);
+
+	// Subterranean headlamp radial halo + directional flashlight cone
+	vec2 rel = uv - player_uv;
+	vec2 rel_corr = vec2(rel.x * aspect_ratio, rel.y);
+	float p_dist = length(rel_corr);
+	float halo = exp(-p_dist * p_dist * 4.2);
+
+	vec2 aim_n = normalize(vec2(aim_dir.x * aspect_ratio, aim_dir.y) + vec2(0.0001, 0.0));
+	vec2 rel_n = (p_dist > 0.0001) ? (rel_corr / p_dist) : aim_n;
+	float cone_align = smoothstep(0.52, 0.96, dot(rel_n, aim_n));
+	float cone_falloff = exp(-p_dist * 2.15) * smoothstep(0.02, 0.12, p_dist);
+	float beam = cone_align * cone_falloff;
+
+	float underground = smoothstep(0.04, 0.26, depth_norm);
+	float darkness_amt = atmosphere_strength * underground * 0.30;
+	float light_pool = clamp((halo * 0.92 + beam * 0.72) * clamp(headlamp_strength, 0.0, 1.6), 0.0, 1.35);
+
+	// Subtle animated dust shimmer inside the miner's beam
+	float shimmer = hash21(floor(uv * 180.0 + vec2(TIME * 6.0, -TIME * 4.0))) * 0.04;
+	vec3 warm_lamp = vec3(1.06, 0.96, 0.82) * (0.08 * light_pool * underground + beam * shimmer * underground) * headlamp_strength;
+
+	// Apply atmospheric tint & deep-cave shadow falloff
+	vec3 graded = col * mix(vec3(1.0), depth_tint, atmosphere_strength * 0.75);
+	float shadow_mul = 1.0 - darkness_amt * (1.0 - clamp(light_pool, 0.0, 1.0)) * (1.0 - emissive_keep * 0.72);
+	graded = graded * shadow_mul + warm_lamp;
+
+	// Soft cinematic cavern vignette (scales slightly with depth, never obscures edges)
+	vec2 v_rel = (uv - vec2(0.5)) * vec2(aspect_ratio * 0.78, 1.0);
+	float v_dist = length(v_rel);
+	float vig = smoothstep(0.52, 1.18, v_dist) * vignette_strength * (0.45 + 0.55 * underground);
+	graded *= (1.0 - vig * 0.62 * (1.0 - emissive_keep * 0.55));
+
+	// Warm volcanic / explosion flash & glow lift
+	graded += vec3(1.0, 0.72, 0.38) * blast_flash * 0.55;
+
+	// Gentle subtle specular boost on bright gems & explosions so Forward+ HDR Glow catches them
+	float gem_pop = smoothstep(0.55, 0.95, max_c) * smoothstep(0.28, 0.75, sat) * atmosphere_strength * 0.18;
+	graded += col * gem_pop;
+
+	COLOR = vec4(max(graded, vec3(0.0)), 1.0);
+}
+"""
+
+var _post_layer: CanvasLayer = null
+var _post_rect: ColorRect = null
+var _post_mat: ShaderMaterial = null
+
+var _headlamp_light: PointLight2D = null
+var _flash_light: PointLight2D = null
+var _flash_energy: float = 0.0
+var _particles: GPUParticles2D = null
+var _particle_mat: ParticleProcessMaterial = null
+var _light_tex: GradientTexture2D = null
+var _mote_tex: GradientTexture2D = null
+
+var _tracked_mine: Node = null
+var _tracked_player: Node2D = null
+var _smooth_depth: float = 0.0
+var _smooth_aim: Vector2 = Vector2.RIGHT
+
+var _shocks: Array = []
+var _vanilla_env_saved: bool = false
+var _vanilla_env_state: Dictionary = {}
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	CFG.ensure_loaded()
+	CFG.active_controller = self
+
+	for _i in range(4):
+		_shocks.append({"uv": Vector2(0.5, 0.5), "t": 1.5, "amp": 0.0})
+
+	_build_textures()
+	_build_post_process_layer()
+	_connect_bus_signals()
+	apply_settings()
+	set_process(true)
+
+func _build_textures() -> void:
+	# Smooth radial falloff texture for hardware PointLight2D miner headlamp & blast flash
+	var grad := Gradient.new()
+	grad.offsets = PackedFloat32Array([0.0, 0.25, 0.62, 1.0])
+	grad.colors = PackedColorArray([
+		Color(1.0, 0.97, 0.88, 1.0),
+		Color(1.0, 0.90, 0.72, 0.72),
+		Color(0.95, 0.78, 0.55, 0.22),
+		Color(0.0, 0.0, 0.0, 0.0)
+	])
+	_light_tex = GradientTexture2D.new()
+	_light_tex.width = 256
+	_light_tex.height = 256
+	_light_tex.fill = GradientTexture2D.FILL_RADIAL
+	_light_tex.fill_from = Vector2(0.5, 0.5)
+	_light_tex.fill_to = Vector2(0.5, 0.0)
+	_light_tex.gradient = grad
+
+	# Soft glowing circular mote texture for GPU Compute GPUParticles2D
+	var mgrad := Gradient.new()
+	mgrad.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	mgrad.colors = PackedColorArray([
+		Color(1.0, 1.0, 1.0, 1.0),
+		Color(1.0, 1.0, 1.0, 0.45),
+		Color(1.0, 1.0, 1.0, 0.0)
+	])
+	_mote_tex = GradientTexture2D.new()
+	_mote_tex.width = 32
+	_mote_tex.height = 32
+	_mote_tex.fill = GradientTexture2D.FILL_RADIAL
+	_mote_tex.fill_from = Vector2(0.5, 0.5)
+	_mote_tex.fill_to = Vector2(0.5, 0.0)
+	_mote_tex.gradient = mgrad
+
+func _build_post_process_layer() -> void:
+	# Layer 0 (rendered after MainScene world nodes, strictly underneath GUICanvasLayer layer 1!)
+	_post_layer = CanvasLayer.new()
+	_post_layer.name = "VisualOverhaulPostLayer"
+	_post_layer.layer = 0
+	_post_layer.visible = false
+	add_child(_post_layer)
+
+	var sh := Shader.new()
+	sh.code = POST_SHADER_CODE
+
+	_post_mat = ShaderMaterial.new()
+	_post_mat.shader = sh
+
+	_post_rect = ColorRect.new()
+	_post_rect.name = "PostProcessRect"
+	_post_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_post_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_post_rect.z_index = 4000
+	_post_rect.color = Color(1.0, 1.0, 1.0, 1.0)
+	_post_rect.material = _post_mat
+	_post_layer.add_child(_post_rect)
+
+func _connect_bus_signals() -> void:
+	if Bus and Bus.has_signal("BombExplode"):
+		if not Bus.is_connected("BombExplode", _on_bomb_explode):
+			Bus.connect("BombExplode", _on_bomb_explode)
+
+func _on_bomb_explode(pos, radius) -> void:
+	if CFG.preset == CFG.PRESET_VANILLA_OFF or not CFG.shockwaves_enabled:
+		return
+	if not is_instance_valid(_tracked_mine):
+		return
+	var world_pos := Vector2.ZERO
+	if typeof(pos) == TYPE_VECTOR2:
+		world_pos = pos
+	elif typeof(pos) == TYPE_VECTOR2I:
+		world_pos = Vector2(float(pos.x) * 16.0, float(pos.y) * 16.0)
+	else:
+		return
+
+	var vp: Viewport = get_viewport()
+	if not vp:
+		return
+	var vp_size: Vector2 = vp.get_visible_rect().size
+	if vp_size.x <= 1.0 or vp_size.y <= 1.0:
+		return
+	var screen_pt: Vector2 = vp.get_canvas_transform() * world_pos
+	var uv := Vector2(screen_pt.x / vp_size.x, screen_pt.y / vp_size.y)
+	if uv.x < -0.35 or uv.x > 1.35 or uv.y < -0.35 or uv.y > 1.35:
+		return
+
+	var rad_f: float = maxf(2.0, float(radius))
+	var amp: float = clampf(0.45 + rad_f * 0.055, 0.45, 1.35)
+
+	# Pick oldest / finished shockwave slot
+	var slot_idx: int = 0
+	var max_t: float = -1.0
+	for i in range(4):
+		var st: float = float(_shocks[i]["t"])
+		if st >= 1.0:
+			slot_idx = i
+			break
+		if st > max_t:
+			max_t = st
+			slot_idx = i
+
+	_shocks[slot_idx] = {"uv": uv, "t": 0.005, "amp": amp}
+
+	# Trigger pooled hardware PointLight2D blast flash
+	if CFG.headlamp_enabled and is_instance_valid(_flash_light):
+		_flash_light.global_position = world_pos
+		_flash_light.texture_scale = clampf(1.4 + rad_f * 0.14, 1.4, 4.5)
+		_flash_energy = clampf(1.25 + rad_f * 0.06, 1.25, 2.6)
+		_flash_light.energy = _flash_energy
+		_flash_light.visible = true
+
+func apply_settings() -> void:
+	CFG.ensure_loaded()
+	_apply_fps_and_vsync()
+	_apply_world_environment()
+	_apply_shader_uniforms()
+	_apply_scene_fx_state()
+
+func _apply_fps_and_vsync() -> void:
+	Engine.max_fps = CFG.fps_cap
+	var vsync_mode: int = DisplayServer.VSYNC_ENABLED if CFG.vsync else DisplayServer.VSYNC_DISABLED
+	DisplayServer.window_set_vsync_mode(vsync_mode)
+
+func _apply_world_environment() -> void:
+	if not Game:
+		return
+	var we: Node = Game.get_node_or_null("WorldEnvironment")
+	if not (we is WorldEnvironment):
+		return
+	var env: Environment = (we as WorldEnvironment).environment
+	if not env:
+		return
+
+	if not _vanilla_env_saved:
+		_vanilla_env_saved = true
+		_vanilla_env_state = {
+			"background_mode": env.background_mode,
+			"background_canvas_max_layer": env.background_canvas_max_layer,
+			"tonemap_mode": env.tonemap_mode,
+			"tonemap_exposure": env.tonemap_exposure,
+			"tonemap_white": env.tonemap_white,
+			"glow_enabled": env.glow_enabled,
+			"glow_intensity": env.glow_intensity,
+			"glow_strength": env.glow_strength,
+			"glow_bloom": env.glow_bloom,
+			"glow_blend_mode": env.glow_blend_mode,
+			"glow_hdr_threshold": env.glow_hdr_threshold,
+			"glow_hdr_scale": env.glow_hdr_scale,
+			"adjustment_enabled": env.adjustment_enabled,
+			"adjustment_brightness": env.adjustment_brightness,
+			"adjustment_contrast": env.adjustment_contrast,
+			"adjustment_saturation": env.adjustment_saturation
+		}
+
+	if CFG.preset == CFG.PRESET_VANILLA_OFF:
+		env.background_mode = int(_vanilla_env_state["background_mode"])
+		env.background_canvas_max_layer = int(_vanilla_env_state["background_canvas_max_layer"])
+		env.tonemap_mode = int(_vanilla_env_state["tonemap_mode"])
+		env.tonemap_exposure = float(_vanilla_env_state["tonemap_exposure"])
+		env.tonemap_white = float(_vanilla_env_state["tonemap_white"])
+		env.glow_enabled = bool(_vanilla_env_state["glow_enabled"])
+		env.glow_intensity = float(_vanilla_env_state["glow_intensity"])
+		env.glow_strength = float(_vanilla_env_state["glow_strength"])
+		env.glow_bloom = float(_vanilla_env_state["glow_bloom"])
+		env.glow_blend_mode = int(_vanilla_env_state["glow_blend_mode"])
+		env.glow_hdr_threshold = float(_vanilla_env_state["glow_hdr_threshold"])
+		env.glow_hdr_scale = float(_vanilla_env_state["glow_hdr_scale"])
+		env.adjustment_enabled = bool(_vanilla_env_state["adjustment_enabled"])
+		env.adjustment_brightness = float(_vanilla_env_state["adjustment_brightness"])
+		env.adjustment_contrast = float(_vanilla_env_state["adjustment_contrast"])
+		env.adjustment_saturation = float(_vanilla_env_state["adjustment_saturation"])
+		return
+
+	# Hardware Vulkan Forward+ HDR Glow & ACES Filmic Tonemapping on Layer 0 (HUD stays crisp!)
+	env.background_mode = Environment.BG_CANVAS
+	env.background_canvas_max_layer = 0
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 1.03
+	env.tonemap_white = 4.0
+
+	var b: float = CFG.bloom_intensity
+	env.glow_enabled = b > 0.01
+	env.glow_normalized = false
+	env.glow_intensity = b
+	env.glow_strength = 0.90
+	env.glow_bloom = clampf(b * 0.26, 0.0, 0.42)
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
+	env.glow_hdr_threshold = 0.80
+	env.glow_hdr_scale = 1.55
+	env.set_glow_level(0, 0.25)
+	env.set_glow_level(1, 0.45)
+	env.set_glow_level(2, 0.82)
+	env.set_glow_level(3, 0.62)
+	env.set_glow_level(4, 0.34)
+	env.set_glow_level(5, 0.14)
+
+	env.adjustment_enabled = true
+	env.adjustment_brightness = 1.02
+	env.adjustment_contrast = CFG.contrast
+	env.adjustment_saturation = CFG.saturation
+
+func _apply_shader_uniforms() -> void:
+	if not _post_mat:
+		return
+	_post_mat.set_shader_parameter("atmosphere_strength", CFG.atmosphere_strength)
+	_post_mat.set_shader_parameter("vignette_strength", CFG.vignette_strength)
+	_post_mat.set_shader_parameter("headlamp_strength", CFG.headlamp_energy if CFG.headlamp_enabled else 0.0)
+	_post_mat.set_shader_parameter("sharp_strength", 0.30 if CFG.sharp_pixel_aa else 0.0)
+
+func _apply_scene_fx_state() -> void:
+	var off: bool = (CFG.preset == CFG.PRESET_VANILLA_OFF)
+	var in_mine: bool = is_instance_valid(_tracked_mine) and is_instance_valid(_tracked_player)
+	if is_instance_valid(_post_layer):
+		_post_layer.visible = (not off) and in_mine
+	if is_instance_valid(_headlamp_light):
+		_headlamp_light.enabled = (not off) and CFG.headlamp_enabled
+		_headlamp_light.energy = CFG.headlamp_energy * 0.42
+	if is_instance_valid(_particles):
+		var want_p: bool = (not off) and CFG.particles_enabled and in_mine
+		_particles.visible = want_p
+		_particles.emitting = want_p
+		var target_amt: int = 120 if CFG.preset == CFG.PRESET_ULTRA else (75 if CFG.preset == CFG.PRESET_HIGH else 45)
+		if _particles.amount != target_amt:
+			_particles.amount = target_amt
+
+func _attach_mine_fx(mine: Node, player: Node2D) -> void:
+	_tracked_mine = mine
+	_tracked_player = player
+	_smooth_depth = 0.0
+
+	# 1. Dynamic Hardware PointLight2D Miner Headlamp (additive warm lantern glow)
+	if not is_instance_valid(_headlamp_light) or _headlamp_light.get_parent() != player:
+		if is_instance_valid(_headlamp_light):
+			_headlamp_light.queue_free()
+		_headlamp_light = PointLight2D.new()
+		_headlamp_light.name = "VisualOverhaulHeadlamp"
+		_headlamp_light.texture = _light_tex
+		_headlamp_light.texture_scale = 1.65
+		_headlamp_light.color = Color(1.0, 0.91, 0.72, 1.0)
+		_headlamp_light.energy = CFG.headlamp_energy * 0.42
+		_headlamp_light.blend_mode = Light2D.BLEND_MODE_ADD
+		_headlamp_light.position = Vector2(0.0, -8.0)
+		player.add_child(_headlamp_light)
+
+	# 2. Pooled Hardware PointLight2D Blast Flash Light
+	if not is_instance_valid(_flash_light) or _flash_light.get_parent() != mine:
+		if is_instance_valid(_flash_light):
+			_flash_light.queue_free()
+		_flash_light = PointLight2D.new()
+		_flash_light.name = "VisualOverhaulBlastLight"
+		_flash_light.texture = _light_tex
+		_flash_light.texture_scale = 2.2
+		_flash_light.color = Color(1.0, 0.72, 0.35, 1.0)
+		_flash_light.energy = 0.0
+		_flash_light.blend_mode = Light2D.BLEND_MODE_ADD
+		_flash_light.visible = false
+		mine.add_child(_flash_light)
+
+	# 3. 100% GPU Compute Atmospheric Motes / Embers / Crystal Sparkles
+	if not is_instance_valid(_particles) or _particles.get_parent() != mine:
+		if is_instance_valid(_particles):
+			_particles.queue_free()
+		_particles = GPUParticles2D.new()
+		_particles.name = "VisualOverhaulGPUMotes"
+		_particles.z_index = 25
+		_particles.amount = 120
+		_particles.lifetime = 4.2
+		_particles.preprocess = 1.5
+		_particles.texture = _mote_tex
+		_particles.visibility_rect = Rect2(-520.0, -360.0, 1040.0, 720.0)
+
+		_particle_mat = ParticleProcessMaterial.new()
+		_particle_mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		_particle_mat.emission_box_extents = Vector3(340.0, 220.0, 1.0)
+		_particle_mat.direction = Vector3(0.0, -1.0, 0.0)
+		_particle_mat.spread = 180.0
+		_particle_mat.initial_velocity_min = 4.0
+		_particle_mat.initial_velocity_max = 18.0
+		_particle_mat.gravity = Vector3(0.0, -4.5, 0.0)
+		_particle_mat.scale_min = 0.09
+		_particle_mat.scale_max = 0.24
+		_particle_mat.color = Color(1.15, 1.08, 0.85, 0.55)
+
+		var alpha_grad := Gradient.new()
+		alpha_grad.offsets = PackedFloat32Array([0.0, 0.25, 0.75, 1.0])
+		alpha_grad.colors = PackedColorArray([
+			Color(1.0, 1.0, 1.0, 0.0),
+			Color(1.0, 1.0, 1.0, 0.75),
+			Color(1.0, 1.0, 1.0, 0.65),
+			Color(1.0, 1.0, 1.0, 0.0)
+		])
+		var color_ramp := GradientTexture1D.new()
+		color_ramp.gradient = alpha_grad
+		_particle_mat.color_ramp = color_ramp
+
+		_particles.process_material = _particle_mat
+		mine.add_child(_particles)
+
+	_apply_scene_fx_state()
+
+func _process(delta: float) -> void:
+	# Re-discover active MineRegion & Player cleanly across day transitions
+	var cur_mine: Node = null
+	if Game and ("current_node" in Game) and is_instance_valid(Game.current_node):
+		if Game.current_node is MineRegion:
+			cur_mine = Game.current_node
+
+	if cur_mine != _tracked_mine:
+		if is_instance_valid(cur_mine):
+			var p: Node = cur_mine.get_node_or_null("Player")
+			if p is Node2D:
+				_attach_mine_fx(cur_mine, p as Node2D)
+			else:
+				_tracked_mine = null
+				_tracked_player = null
+				_apply_scene_fx_state()
+		else:
+			_tracked_mine = null
+			_tracked_player = null
+			_apply_scene_fx_state()
+
+	if CFG.preset == CFG.PRESET_VANILLA_OFF:
+		return
+
+	if not is_instance_valid(_tracked_mine) or not is_instance_valid(_tracked_player):
+		return
+
+	var vp: Viewport = get_viewport()
+	if not vp:
+		return
+	var vp_size: Vector2 = vp.get_visible_rect().size
+	if vp_size.x <= 1.0 or vp_size.y <= 1.0:
+		return
+
+	# Smooth subterranean depth factor (0.0 surface -> 1.0 deep abyss)
+	var depth_px: float = maxf(0.0, _tracked_player.global_position.y + 40.0)
+	var target_depth: float = clampf(depth_px / 3400.0, 0.0, 1.0)
+	_smooth_depth = lerpf(_smooth_depth, target_depth, minf(1.0, delta * 3.5))
+
+	# Compute player screen UV + smooth headlamp aim direction
+	var player_screen: Vector2 = vp.get_canvas_transform() * (_tracked_player.global_position + Vector2(0.0, -8.0))
+	var p_uv := Vector2(
+		clampf(player_screen.x / vp_size.x, -0.2, 1.2),
+		clampf(player_screen.y / vp_size.y, -0.2, 1.2)
+	)
+	var mouse_pos: Vector2 = vp.get_mouse_position()
+	var raw_aim: Vector2 = mouse_pos - player_screen
+	if raw_aim.length_squared() > 4.0:
+		_smooth_aim = _smooth_aim.lerp(raw_aim.normalized(), minf(1.0, delta * 14.0)).normalized()
+
+	# Advance blast shockwave animations on GPU uniforms
+	for i in range(4):
+		var s: Dictionary = _shocks[i]
+		var t: float = float(s["t"])
+		if t < 1.0:
+			t += delta * 2.15
+			s["t"] = t
+			if t >= 1.0:
+				s["amp"] = 0.0
+		var uv_i: Vector2 = s["uv"]
+		_post_mat.set_shader_parameter("shock" + str(i), Vector4(uv_i.x, uv_i.y, t, float(s["amp"])))
+
+	# Decay blast flash PointLight2D
+	if _flash_energy > 0.005 and is_instance_valid(_flash_light):
+		_flash_energy = maxf(0.0, _flash_energy - delta * 6.5)
+		_flash_light.energy = _flash_energy
+		if _flash_energy <= 0.005:
+			_flash_light.visible = false
+
+	# Update dynamic GPU shader uniforms
+	_post_mat.set_shader_parameter("depth_norm", _smooth_depth)
+	_post_mat.set_shader_parameter("aspect_ratio", vp_size.x / vp_size.y)
+	_post_mat.set_shader_parameter("player_uv", p_uv)
+	_post_mat.set_shader_parameter("aim_dir", _smooth_aim)
+
+	# Keep GPU compute particles centered on player & shift hue smoothly by depth stratum
+	if is_instance_valid(_particles) and _particles.visible:
+		_particles.global_position = _tracked_player.global_position
+		if _particle_mat:
+			var mote_col: Color
+			if _smooth_depth < 0.18:
+				mote_col = Color(1.25, 1.15, 0.85, 0.50) # Sunlit surface pollen
+			elif _smooth_depth < 0.45:
+				mote_col = Color(0.65, 1.15, 1.25, 0.58) # Cool cavern crystal mist
+			elif _smooth_depth < 0.72:
+				mote_col = Color(1.45, 0.78, 0.35, 0.72) # Rising magma embers
+			else:
+				mote_col = Color(1.15, 0.65, 1.55, 0.72) # Cosmic abyss starlight
+			_particle_mat.color = _particle_mat.color.lerp(mote_col, minf(1.0, delta * 2.0))
+			_particle_mat.gravity = Vector3(0.0, -14.0 if _smooth_depth >= 0.45 else -4.5, 0.0)
+
+	# Gently brighten hardware PointLight2D headlamp underground
+	if is_instance_valid(_headlamp_light) and _headlamp_light.enabled:
+		var underground_boost: float = 0.24 + 0.38 * smoothstep(0.05, 0.35, _smooth_depth)
+		_headlamp_light.energy = CFG.headlamp_energy * underground_boost

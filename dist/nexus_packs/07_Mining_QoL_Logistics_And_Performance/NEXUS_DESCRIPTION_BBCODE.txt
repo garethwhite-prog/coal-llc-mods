@@ -1,7 +1,7 @@
 [size=4][b]Mining QoL, Logistics & Performance[/b][/size]
 Emergency ore teleportation beacon (F6/G), auto-ladders, infinite platforms, expanded reach and inventory, chest variance, elemental transmutation, prospector beacon, game speed controls, and chunk bounds protection.
 
-[size=3][b]Included Mods (11)[/b][/size]
+[size=3][b]Included Mods (12)[/b][/size]
 [list]
 [*] [b]gareth-emergency_deposit_mod[/b] (v1.1.0) - Emergency ore teleportation beacon: banks carried ore to the stockpile from anywhere in the mine, but only 25% survives transit.
 [*] [b]gareth-auto_ladder_mod[/b] (v1.0.0) - Automatically deploys ladders in the exact center column of the mine (or sky) when blocks are mined.
@@ -13,7 +13,8 @@ Emergency ore teleportation beacon (F6/G), auto-ladders, infinite platforms, exp
 [*] [b]gareth-elemental_transmutation_mod[/b] (v1.3.0) - Destroying burned or poisoned tiles transmutes them into bonus cash payouts and localized thermal bursts (recursion-safe, zero log spam).
 [*] [b]gareth-prospectors_beacon_mod[/b] (v1.3.0) - Periodic acoustic beacon pulses near the player to chip surrounding subterranean strata (zero log spam).
 [*] [b]gareth-game_speed_mod[/b] (v1.0.0) - Adjust game simulation speed (0.5x, 0.75x, 1.0x, 1.5x, 2.0x) via on-screen HUD or hotkeys ([ / ]), plus emergency day finish (F8).
-[*] [b]gareth-hardware_booster_mod[/b] (v2.0.0) - Real Godot 4 performance engine: stratum-indexed multi-threaded chunk generation (WorkerThreadPool), batched wet/poison/fire overlays, O(1) loot drop merging, ItemPickup2 physics sleep & chunkloader cleanup, throttled chunk scanning, capped miner search radius, and frame-budgeted mega-bombs.
+[*] [b]gareth-hardware_booster_mod[/b] (v2.1.0) - Real Godot 4 performance engine: stratum-indexed multi-threaded chunk generation (WorkerThreadPool), empty-chunk tile-effect skip, pooled bullet physics & minigun anti-jam watchdog, throttled quest UI polling, batched wet/poison/fire overlays, O(1) loot drop merging, ItemPickup2 physics sleep & chunkloader cleanup, capped miner search radius, and frame-budgeted mega-bombs.
+[*] [b]gareth-visual_overhaul_mod[/b] (v1.0.0) - Coal LLC Remastered GPU Visual Overhaul: Hardware Vulkan Forward+ HDR Bloom & ACES filmic tonemapping, depth-reactive subterranean lighting & miner headlamp flashlight shader, dynamic PointLight2D lantern & blast flashes, GPU Compute atmospheric motes/embers/starlight, explosion shockwave ripples, HD-2D ore sharpening, and high-refresh FPS unlock (Settings -> Graphics).
 [/list]
 
 [size=3][b]Installation (Vortex or Manual)[/b][/size]

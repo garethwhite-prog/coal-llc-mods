@@ -1,7 +1,7 @@
 {
     "name":  "hardware_booster_mod",
     "namespace":  "gareth",
-    "version_number":  "2.0.0",
+    "version_number":  "2.1.0",
     "description":  "Real Godot 4 performance engine: stratum-indexed multi-threaded chunk generation (WorkerThreadPool), batched tile effect overlays, O(1) loot merging, physics sleep \u0026 chunkloader cleanup, throttled chunk scanning, and frame-budgeted mega-bombs.",
     "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
     "dependencies":  [

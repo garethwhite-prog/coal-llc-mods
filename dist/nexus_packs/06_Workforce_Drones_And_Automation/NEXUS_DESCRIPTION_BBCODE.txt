@@ -1,13 +1,14 @@
 [size=4][b]Workforce, Drones & Automation[/b][/size]
 Expands the org chart with Executive Miners and Cosmic Collectors, adds autonomous Drone Workforce, collector priority filtering, vacuum depots, and Tabatha vacuum quests.
 
-[size=3][b]Included Mods (8)[/b][/size]
+[size=3][b]Included Mods (9)[/b][/size]
 [list]
 [*] [b]gareth-more_employees_mod[/b] (v1.1.0) - Adds Executive Miner tiers with click-through tooltips and scaled position offsets.
 [*] [b]gareth-more_collectors_mod[/b] (v1.1.0) - Adds 4 ultra-high-tier Collector drones with click-through tooltips.
+[*] [b]gareth-weapon_workers_mod[/b] (v1.4.0) - Monopoly-themed Title Deed x Pokemon Card Weapon Workers chart with Search/Affordable filters, Chain-Promotion Calculator, cached player lookup, and breakable-tile targeting.
 [*] [b]gareth-employee_passives_mod[/b] (v1.1.0) - Expanded employee passives: Employee Miner Range, Employee Miner Pickup Speed, and Collector Range.
 [*] [b]gareth-drone_workforce_mod[/b] (v1.0.0) - Replaces all walking employee miners with hovering quadcopter laser drones and transforms UFO collectors into heavy-lift cargo quadcopters.
-[*] [b]gareth-collector_priority_mod[/b] (v1.0.0) - Configure Collector UFO target acquisition priority: Closest First vs Most Valuable Gem First.
+[*] [b]gareth-collector_priority_mod[/b] (v2.0.0) - Full Collector Fleet Manager in Settings: Closest First, Most Valuable Gem, Quota (Coal First), Random / Mixed Workforce (different priorities per collector), Specific Mineral / Ore Target (15 minerals), plus optional Auto-Assist & Complete Tabatha Quests!
 [*] [b]gareth-vacuum_depot_mod[/b] (v1.1.0) - Collectors depot at the vacuum nozzle when it is closer than the surface chest.
 [*] [b]gareth-buyable_vacuums_mod[/b] (v1.0.0) - Makes Tabbitha vacuum upgrades directly purchasable in the Bonus shop in addition to quest rewards, and adds Levels 5 to 8 (up to 600 tiles).
 [*] [b]gareth-more_vacuum_quests_mod[/b] (v1.1.0) - Extends Tabatha's NPC questline past Diamond with Uranium, Moonstone, Onyx, and Abyssal vacuum upgrades.

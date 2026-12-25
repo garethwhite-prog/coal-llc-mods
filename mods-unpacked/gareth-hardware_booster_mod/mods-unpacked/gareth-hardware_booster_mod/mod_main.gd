@@ -31,7 +31,19 @@ func _init() -> void:
 		"res://scenes/AutoMiners/multi_miner.gd",
 		ext_dir.path_join("scenes/AutoMiners/multi_miner.hooks.gd")
 	)
-	ModLoaderLog.info("Hardware Booster v2.0.0: Engine hooks installed.", MOD_DIR)
+	ModLoaderMod.install_script_hooks(
+		"res://scripts/Bullet.gd",
+		ext_dir.path_join("scripts/Bullet.hooks.gd")
+	)
+	ModLoaderMod.install_script_hooks(
+		"res://scripts/StateMachine/Player2/player_2.gd",
+		ext_dir.path_join("scripts/StateMachine/Player2/player_2.hooks.gd")
+	)
+	ModLoaderMod.install_script_hooks(
+		"res://scenes/NPCs/quest_point.gd",
+		ext_dir.path_join("scenes/NPCs/quest_point.hooks.gd")
+	)
+	ModLoaderLog.info("Hardware Booster v2.1.0: Engine hooks installed.", MOD_DIR)
 
 func _ready() -> void:
 	_prioritize_chunk_generator_hook()
@@ -42,7 +54,7 @@ func _ready() -> void:
 		ticker.set_script(ticker_script)
 		get_tree().root.call_deferred("add_child", ticker)
 	var thread_count: int = OS.get_processor_count()
-	ModLoaderLog.info("Hardware Booster v2.0.0 online (%d logical CPU threads)." % thread_count, MOD_DIR)
+	ModLoaderLog.info("Hardware Booster v2.1.0 online (%d logical CPU threads)." % thread_count, MOD_DIR)
 
 func _prioritize_chunk_generator_hook() -> void:
 	var mls = get_node_or_null("/root/ModLoaderStore")

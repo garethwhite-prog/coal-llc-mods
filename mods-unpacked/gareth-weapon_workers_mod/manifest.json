@@ -1,7 +1,7 @@
 {
     "name":  "weapon_workers_mod",
     "namespace":  "gareth",
-    "version_number":  "1.3.0",
+    "version_number":  "1.4.0",
     "description":  "Monopoly Set Colour-Coded Title Deed x Pokemon Card Weapon Workers tab with UK \u0026 USA Monopoly properties, Search/Affordable filters, and 1-click Chain-Promotion Calculator.",
     "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
     "dependencies":  [

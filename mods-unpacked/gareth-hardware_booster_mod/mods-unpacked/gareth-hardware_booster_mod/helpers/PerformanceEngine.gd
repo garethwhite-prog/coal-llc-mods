@@ -413,3 +413,80 @@ static func on_drop_loot_fast(mgr: LootDropsManager, pos: Vector2, item_res_path
 		if bucket2.size() > LOOT_CACHE_PER_TYPE:
 			bucket2.pop_front()
 		_recent_loot_by_path[item_res_path] = bucket2
+
+const MAX_BULLET_POOL: int = 96
+static var _bullet_recycle_idx: int = 0
+
+static func apply_tile_effects_fast(tm: TileMapManager) -> void:
+	tm._tile_flashes = []
+	for chunk in tm.chunks.get_children():
+		if chunk is TileMapChunk:
+			if chunk.state != TileMapChunk.States.DISABLED:
+				if (not chunk.damage_tiles.is_empty()) or (not chunk.poison_tiles.is_empty()) or (not chunk.burn_tiles.is_empty()):
+					chunk.apply_tile_effects()
+	if is_instance_valid(tm.tile_flashes):
+		tm.tile_flashes.flash_tiles(tm._tile_flashes)
+
+static func shoot_bullets_pooled(player: Node2D, p_bullet_count: int, p_speed: float, p_damage: float, p_distance: float, p_bullet_spread: float) -> void:
+	var tree: SceneTree = player.get_tree()
+	if not tree:
+		return
+	var all_bullets: Array = tree.get_nodes_in_group("bullets")
+	var pool_size: int = all_bullets.size()
+	var count: int = clampi(p_bullet_count, 1, 16)
+	var base_dir: Vector2 = player.ray_cast_tool.target_position
+	if base_dir.length_squared() < 0.001:
+		base_dir = (player.pointer_global_pos - player.global_position)
+		if base_dir.length_squared() < 0.001:
+			base_dir = Vector2(24.0, 0.0)
+	var speed_adj: float = 0.0
+
+	if pool_size > 0:
+		var start_idx: int = player.bullet_idx % pool_size
+		for i in range(pool_size):
+			var idx: int = (start_idx + i) % pool_size
+			var b = all_bullets[idx]
+			if is_instance_valid(b) and (not b.is_live):
+				b.tilemap = player.tilemap
+				b.fired(
+					player.global_position,
+					base_dir + (p_bullet_spread * Vector2(randf() - 0.5, randf() - 0.5)),
+					maxf(140.0, p_speed + speed_adj),
+					p_damage,
+					p_distance
+				)
+				speed_adj -= 5.0
+				count -= 1
+				if count <= 0:
+					player.bullet_idx = (idx + 1) % pool_size
+					return
+
+	# Spawn new bullets only up to MAX_BULLET_POOL; beyond that, recycle oldest bullet
+	while count > 0:
+		if pool_size < MAX_BULLET_POOL:
+			var instance = player.BULLET.instantiate()
+			instance.tilemap = player.tilemap
+			instance.fired(
+				player.global_position,
+				base_dir + (p_bullet_spread * Vector2(randf() - 0.5, randf() - 0.5)),
+				maxf(140.0, p_speed + speed_adj),
+				p_damage,
+				p_distance
+			)
+			player.add_sibling.call_deferred(instance)
+			pool_size += 1
+		elif pool_size > 0:
+			_bullet_recycle_idx = (_bullet_recycle_idx + 1) % pool_size
+			var rb = all_bullets[_bullet_recycle_idx]
+			if is_instance_valid(rb):
+				rb.tilemap = player.tilemap
+				rb.fired(
+					player.global_position,
+					base_dir + (p_bullet_spread * Vector2(randf() - 0.5, randf() - 0.5)),
+					maxf(140.0, p_speed + speed_adj),
+					p_damage,
+					p_distance
+				)
+		speed_adj -= 5.0
+		count -= 1
+	player.bullet_idx = 0

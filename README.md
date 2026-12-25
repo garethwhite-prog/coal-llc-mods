@@ -17,14 +17,14 @@
 
 ---
 
-## ⚡ Hardware Multi-Thread & Performance Engine v2.0
+## ⚡ Hardware Multi-Thread Engine v2.1 & GPU Visual Overhaul
 
-*Coal LLC* runs GDScript, SceneTree queries, TileMap generation, and 2D physics on a single main thread. **`gareth-hardware_booster_mod` v2.0.0** (in Pack 07) eliminates the core engine and mod-stack bottlenecks without breaking vanilla saves or custom maps:
+*Coal LLC* runs GDScript, SceneTree queries, TileMap generation, and 2D physics on a single main thread while leaving dedicated GPUs nearly idle. **`gareth-hardware_booster_mod` v2.1.0** and **`gareth-visual_overhaul_mod` v1.0.0** (both in Pack 07) completely transform both performance and visual fidelity:
 
 - **Stratum-Indexed Multi-Core Chunk Generation (`WorkerThreadPool`)**: Pre-indexes `GENERATIVE_TILES` by stratum (~12× fewer iterations per tile) and evaluates `FastNoiseLite.get_noise_3d()` in parallel across all logical CPU threads.
-- **Batched Tile Effect Overlays (`TileEffectOverlay`)**: Replaces tens of thousands of per-tile Wet / Poison / Fire `Sprite2D` nodes with a single batched draw pass per chunk.
-- **O(1) Loot Merging & Physics Sleep**: Spawns stacked `ItemPickup` drops instead of 10–20 separate `RigidBody2D`s per ore block, removes dropped ore from `"chunkloaders"`, enables `can_sleep = true`, and patches vanilla `ItemPickup2.gd`'s inverted `tick % 40` merge loop.
-- **Throttled Chunk Scans & Frame-Budgeted Mega-Bombs**: Runs `load_chunks()` every 8 frames, caps `MultiMiner.search_range` at 64 tiles, caches collector `StateLabel` formatting, and spreads mega-bomb blasts (`radius > 20`) across physics frames at 1,400 tiles/tick.
+- **Late-Game Hot-Path & Minigun Fixes (v2.1.0)**: Skips empty chunks in `apply_tile_effects()`, caps and pools `Bullet` nodes (sleeping idle bullets off physics ticks), prevents high-fire-rate miniguns from jamming (`cooldown_time` clamp with damage fold-over + watchdog), and throttles `QuestPoint` inventory polling from 60 Hz to 3 Hz.
+- **Batched Overlays, O(1) Loot Merging & Mega-Bombs**: Replaces per-tile Wet/Poison/Fire sprites with single-draw chunk overlays, merges stacked loot with physics sleep, removes dropped ore from `"chunkloaders"`, and budgets mega-bombs (`radius > 20`) across ticks.
+- **Coal LLC Remastered — Vulkan GPU Visual Overhaul (`gareth-visual_overhaul_mod` v1.0.0)**: Puts dedicated Vulkan GPUs to work with Forward+ HDR Bloom & ACES filmic tonemapping (world-only, HUD stays razor-sharp), depth-reactive subterranean color grading & miner headlamp flashlight shader, hardware `PointLight2D` lantern & blast flashes, GPU Compute atmospheric motes/embers/abyss starlight, blast shockwave refraction ripples, HD-2D ore micro-sharpening, and high-refresh FPS unlock (60–240/Unlimited + VSync) via **Settings → Graphics**.
 
 ---
 
@@ -78,7 +78,7 @@ All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All
         <img src="docs/media/pack_06_workforce_drones.jpg" alt="Pack 06: Workforce, Drones & Automation" />
       </a>
       <h3><a href="https://www.nexusmods.com/coalllc/mods/33">Pack 06 — Workforce, Drones &amp; Automation</a></h3>
-      <p><b>9 mods:</b> Executive Miners, Cosmic Collectors, Monopoly-themed Weapon Workers, Quadcopter Drone Workforce, Expanded Employee Passives, Collector Priority, Vacuum Depot, Buyable Vacuums, and Extended Vacuum Quests.</p>
+      <p><b>9 mods:</b> Executive Miners, Cosmic Collectors, Monopoly-themed Weapon Workers, Quadcopter Drone Workforce, Expanded Employee Passives, Collector Priority v2.0 (Closest / Valuable / Quota / Random Mixed / Specific Mineral + Tabatha Quest Auto-Complete), Vacuum Depot, Buyable Vacuums, and Extended Vacuum Quests.</p>
     </td>
   </tr>
   <tr>
@@ -87,7 +87,7 @@ All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All
         <img src="docs/media/pack_07_qol_performance.jpg" alt="Pack 07: Mining QoL, Logistics & Performance" width="60%" />
       </a>
       <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL, Logistics &amp; Performance</a></h3>
-      <p><b>11 mods:</b> Hardware Multi-Thread Booster v2.0, Emergency Ore Deposit (F6/G), InfiniPlatform, Expanded Reach, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
+      <p><b>12 mods:</b> Hardware Multi-Thread Booster v2.1, Coal LLC Remastered GPU Visual Overhaul v1.0, Emergency Ore Deposit (F6/G), InfiniPlatform, Expanded Reach, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
     </td>
   </tr>
 </table>

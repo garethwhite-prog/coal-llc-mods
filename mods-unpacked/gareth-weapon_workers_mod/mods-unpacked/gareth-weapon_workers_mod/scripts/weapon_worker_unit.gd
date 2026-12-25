@@ -15,6 +15,7 @@ var _move_dir: float = 1.0
 var _wander_timer: float = 0.0
 var _fx_lines: Array = []
 var _wep_sprite: Sprite2D = null
+var _cached_player: Node2D = null
 
 func _ready() -> void:
     z_index = 6
@@ -147,8 +148,13 @@ func _perform_weapon_strike() -> void:
     for dx in range(-r, r + 1):
         for dy in range(-r, r + 1):
             if dx * dx + dy * dy <= r * r:
-                var tile_world := Vector2(float(center_tile.x + dx) * 16.0 + 8.0, float(center_tile.y + dy) * 16.0 + 8.0)
-                Bus.DamageTile.emit(tile_world, total_dmg)
+                var tc := Vector2i(center_tile.x + dx, center_tile.y + dy)
+                if is_instance_valid(tilemap):
+                    if tilemap.is_tile_breakable(tc):
+                        tilemap.damageTileCoords(tc, total_dmg)
+                else:
+                    var tile_world := Vector2(float(tc.x) * 16.0 + 8.0, float(tc.y) * 16.0 + 8.0)
+                    Bus.DamageTile.emit(tile_world, total_dmg)
 
     if _wep_sprite and is_instance_valid(_wep_sprite):
         _wep_sprite.rotation = _move_dir * 0.45
@@ -170,10 +176,18 @@ func _draw() -> void:
         draw_circle(fx["to"], 5.0, c)
 
 func _find_player() -> Node2D:
+    if is_instance_valid(_cached_player):
+        return _cached_player
+    if Game and ("current_node" in Game) and is_instance_valid(Game.current_node):
+        var p: Node = Game.current_node.get_node_or_null("Player")
+        if p is Node2D:
+            _cached_player = p as Node2D
+            return _cached_player
     var tree: SceneTree = get_tree()
     if not tree:
         return null
     var players: Array = tree.get_nodes_in_group("player")
     if players.size() > 0 and is_instance_valid(players[0]):
-        return players[0]
+        _cached_player = players[0]
+        return _cached_player
     return null

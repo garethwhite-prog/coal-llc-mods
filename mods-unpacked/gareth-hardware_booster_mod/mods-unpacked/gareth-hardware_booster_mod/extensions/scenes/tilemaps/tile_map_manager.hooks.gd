@@ -23,6 +23,13 @@ func load_chunks(chain: ModLoaderHookChain) -> void:
 			tm.load_next_unloaded_chunk()
 		tm.change_next_chunk_state()
 
+func apply_tile_effects(chain: ModLoaderHookChain) -> void:
+	var tm = chain.reference_object as TileMapManager
+	if not is_instance_valid(tm):
+		chain.execute_next([])
+		return
+	ENGINE.apply_tile_effects_fast(tm)
+
 func on_BombExplode(chain: ModLoaderHookChain, global_pos: Vector2, radius: float, damage: float) -> void:
 	var tm = chain.reference_object as TileMapManager
 	if not is_instance_valid(tm) or radius <= ENGINE.MEGA_BOMB_RADIUS_THRESHOLD:

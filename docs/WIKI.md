@@ -157,10 +157,10 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | :--- | :--- | :--- |
 | `gareth-more_employees_mod` | `v1.1.1` | Executive Miner tiers (Executive VP, Managing Director, Chief Mining Officer, Titan Miner). |
 | `gareth-more_collectors_mod` | `v1.1.1` | Cosmic Collector tiers (Vortex, Quantum, Abyssal, Singularity Collectors). |
-| `gareth-weapon_workers_mod` | `v1.3.0` | Monopoly-themed colour-coded Title Deed × Pokemon Card Weapon Workers chart with Search/Affordable filters and 1-click Chain Promotion Calculator. |
+| `gareth-weapon_workers_mod` | `v1.4.0` | Monopoly-themed colour-coded Title Deed × Pokemon Card Weapon Workers chart with Search/Affordable filters, 1-click Chain Promotion Calculator, cached player lookup, and breakable-tile targeting. |
 | `gareth-employee_passives_mod` | `v1.1.0` | Adds Employee Miner Range, Miner Pickup Speed, and Collector Magnet Range passives (cached `LootDrops` + throttled magnet pull). |
 | `gareth-drone_workforce_mod` | `v1.0.0` | Transforms walking miners into hovering quadcopter laser drones and UFOs into heavy-lift cargo quadcopters. |
-| `gareth-collector_priority_mod` | `v1.0.0` | Settings toggle for Collector target priority: Closest First vs. Most Valuable Gem First. |
+| `gareth-collector_priority_mod` | `v2.0.0` | Settings → **Collector** fleet manager: Closest, Most Valuable, Quota (Coal First), Random / Mixed Workforce (different priorities per collector), Specific Mineral Target (15 ores/gems), and Auto-Assist & Complete Tabatha Quests. |
 | `gareth-vacuum_depot_mod` | `v1.1.0` | Collectors deposit directly into the vacuum nozzle when it is closer than the surface stockpile (cached nozzle reference). |
 | `gareth-buyable_vacuums_mod` | `v1.0.0` | Makes Vacuum upgrades directly purchasable in the Bonus Shop up to Level 8 (600 tiles). |
 | `gareth-more_vacuum_quests_mod` | `v1.1.0` | Extends Tabatha's NPC questline through Uranium, Moonstone, Onyx, and Abyssal vacuums. |
@@ -173,7 +173,8 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 | Mod ID | Version | Description |
 | :--- | :--- | :--- |
-| `gareth-hardware_booster_mod` | `v2.0.0` | **Real Godot 4 Performance Engine** (`WorkerThreadPool` chunk gen, batched effect overlays, O(1) loot merging, physics sleep, frame-budgeted mega-bombs). |
+| `gareth-hardware_booster_mod` | `v2.1.0` | **Real Godot 4 Performance Engine** (`WorkerThreadPool` chunk gen, empty-chunk tile-effect skip, pooled bullets & minigun anti-jam watchdog, throttled quest UI polling, batched effect overlays, O(1) loot merging, physics sleep, frame-budgeted mega-bombs). |
+| `gareth-visual_overhaul_mod` | `v1.0.0` | **Coal LLC Remastered GPU Visual Overhaul**: Vulkan Forward+ HDR Bloom & ACES tonemapping (world-only, crisp HUD), depth-reactive lighting & miner headlamp flashlight cone, hardware `PointLight2D`, GPU Compute motes/embers/starlight, blast shockwaves, HD-2D sharpening, and high-refresh FPS unlock (**Settings → Graphics**). |
 | `gareth-emergency_deposit_mod` | `v1.1.0` | Emergency ore teleport beacon (`F6` / `G`): banks 25% of carried ore straight to stockpile from anywhere (clean HUD placement below hotbar). |
 | `gareth-infini_platform_mod` | `v1.0.0` | Builds a continuous horizontal bridge across open gaps up to solid walls (max 200 blocks). |
 | `gareth-reach_expansion_mod` | `v1.0.0` | Rare Bonus Shop perk expanding pickup, stockpile, and NPC interaction reach by +1 tile. |
