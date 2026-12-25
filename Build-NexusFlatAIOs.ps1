@@ -160,7 +160,7 @@ $packMeta = @{
     }
     "07_Mining_QoL_Logistics_And_Performance" = @{
         Name        = "pack_07_mining_qol_aio"
-        Version     = "2.7.2"
+        Version     = "2.7.3"
         DisplayName = "Pack 07: Mining QoL & Logistics Suite (AIO)"
         ZipFile     = "07_Mining_QoL_Logistics_And_Performance_AIO.zip"
         Description = "10-Mod Mining Quality-of-Life, Emergency Vacuum Deposit, Layer Shifts, Auto-Ladders, and Inventory Stack Suite."
@@ -168,7 +168,7 @@ $packMeta = @{
     }
     "09_Coal_LLC_2_0" = @{
         Name        = "coal_llc_2_0_aio"
-        Version     = "3.1.1"
+        Version     = "3.1.2"
         DisplayName = "Coal LLC 2.0 - Next-Gen Sequel Edition (AIO)"
         ZipFile     = "Coal_LLC_2_0_AIO.zip"
         Description = "100% Standalone Next-Gen Sequel Overhaul: Industrial Automation (Conveyors, Blast Furnaces, Seismic Thumpers, Quantum Pylons), Roguelite Boardroom Relic Drafts & Flash Contracts, Dynamic Dusk/Biomes & All-HD Remaster, 32GB High-RAM 144 FPS Engine (F3 HUD), and Twin-Stick Controller Support."

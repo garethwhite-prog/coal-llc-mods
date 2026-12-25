@@ -508,9 +508,14 @@ func _attach_mine_fx(mine: Node, player: Node2D) -> void:
 			_tracked_chunks_parent.connect("child_entered_tree", _on_chunk_added)
 		_refresh_all_chunk_materials()
 
-	# Hook-independent O(1) SceneTree listener so 128x128 HD ore pickups & FlyingItems ALWAYS scale to 16x16 world size (even on first boot before mod-hooks.zip!)
+	# Hook-independent O(1) SceneTree listener so 128x128 HD ore pickups & FlyingItems ALWAYS scale cleanly (even if Stockpile is nested inside a sub-node!)
 	if not mine.is_connected("child_entered_tree", _on_mine_child_spawned):
 		mine.connect("child_entered_tree", _on_mine_child_spawned)
+	var sp_node = mine.find_child("*Stockpile*", true, false)
+	if is_instance_valid(sp_node) and is_instance_valid(sp_node.get_parent()) and sp_node.get_parent() != mine:
+		var sp_parent: Node = sp_node.get_parent()
+		if not sp_parent.is_connected("child_entered_tree", _on_mine_child_spawned):
+			sp_parent.connect("child_entered_tree", _on_mine_child_spawned)
 	var ld_container = mine.find_child("LootDrops", true, false)
 	if is_instance_valid(ld_container):
 		if not ld_container.is_connected("child_entered_tree", _on_loot_drop_spawned):

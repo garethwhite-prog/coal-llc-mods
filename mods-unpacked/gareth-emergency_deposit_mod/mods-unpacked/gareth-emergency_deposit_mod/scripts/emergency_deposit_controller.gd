@@ -216,7 +216,18 @@ func _spawn_stockpile_fx(banked_entries: Array) -> void:
     if banked_entries.is_empty():
         return
     var tween := stockpile.create_tween()
+    var seen_ids: Dictionary = {}
+    var spawned_types: int = 0
     for entry in banked_entries:
-        stockpile.call("sendItemToInventory", entry["item"], int(entry["count"]), tween)
+        var itm = entry["item"]
+        var iid: String = str(itm.itemID) if (itm and "itemID" in itm) else str(itm)
+        if seen_ids.has(iid):
+            continue
+        seen_ids[iid] = true
+        # Pass count <= 3 so Stockpile spawns at most 1-2 subtle flying wisps per unique mineral instead of an 80-sprite stream!
+        stockpile.call("sendItemToInventory", itm, mini(int(entry["count"]), 3), tween)
+        spawned_types += 1
+        if spawned_types >= 4:
+            break
     if tween and tween.is_valid() and not tween.is_running():
         tween.kill()

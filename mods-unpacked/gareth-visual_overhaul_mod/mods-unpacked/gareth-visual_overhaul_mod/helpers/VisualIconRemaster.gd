@@ -134,8 +134,21 @@ static func normalize_world_item_node(node: Node) -> void:
 	if "sprites" in node and "pickupItem" in node:
 		normalize_pickup_sprites(node)
 		return
-	# Normalize FlyingItem.tscn (spawned as sibling of Stockpile on MineRegion when depositing ore!)
+	# Normalize FlyingItem.tscn (spawned via Stockpile.add_sibling when depositing ore: compact 9x9 translucent wisp, capped cleanly!)
 	if "itemTexture" in node and "destination_coords" in node:
+		var parent_n: Node = node.get_parent()
+		if is_instance_valid(parent_n):
+			var active_flying: int = 0
+			for sib in parent_n.get_children():
+				if is_instance_valid(sib) and ("destination_coords" in sib) and not sib.is_queued_for_deletion():
+					active_flying += 1
+			if active_flying > 8:
+				node.visible = false
+				node.queue_free()
+				return
+		if node is CanvasItem:
+			(node as CanvasItem).modulate.a = 0.38
+		var scaled_any: bool = false
 		for child in node.find_children("*", "Sprite2D", true, false):
 			var s := child as Sprite2D
 			if not is_instance_valid(s):
@@ -144,20 +157,25 @@ static func normalize_world_item_node(node: Node) -> void:
 				s.set_meta("hd_base_scale", s.scale)
 			var base_sc: Vector2 = s.get_meta("hd_base_scale")
 			var tex: Texture2D = s.texture if s.texture != null else (node.itemTexture as Texture2D)
-			if tex != null:
-				var max_dim: int = maxi(tex.get_width(), tex.get_height())
-				if max_dim > 22:
-					s.scale = base_sc * (16.0 / float(max_dim))
-					s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			var max_dim: int = maxi(tex.get_width(), tex.get_height()) if tex != null else 16
+			s.scale = base_sc * (9.5 / float(maxi(16, max_dim)))
+			s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			scaled_any = true
 		if node is Sprite2D:
 			var s0 := node as Sprite2D
 			if not s0.has_meta("hd_base_scale"):
 				s0.set_meta("hd_base_scale", s0.scale)
 			var b0: Vector2 = s0.get_meta("hd_base_scale")
 			var t0: Texture2D = s0.texture if s0.texture != null else (node.itemTexture as Texture2D)
-			if t0 != null and maxi(t0.get_width(), t0.get_height()) > 22:
-				s0.scale = b0 * (16.0 / float(maxi(t0.get_width(), t0.get_height())))
-				s0.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			var m0: int = maxi(t0.get_width(), t0.get_height()) if t0 != null else 16
+			s0.scale = b0 * (9.5 / float(maxi(16, m0)))
+			s0.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			scaled_any = true
+		if not scaled_any and (node is Node2D):
+			var n2 := node as Node2D
+			var t_fb: Texture2D = node.itemTexture as Texture2D
+			var m_fb: int = maxi(t_fb.get_width(), t_fb.get_height()) if t_fb != null else 16
+			n2.scale = Vector2.ONE * (9.5 / float(maxi(16, m_fb)))
 
 static func normalize_player_equipped_sprite(player_obj) -> void:
 	if not is_instance_valid(player_obj) or not ("equipped_item_sprite" in player_obj):
