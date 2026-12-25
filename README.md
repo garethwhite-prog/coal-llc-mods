@@ -10,6 +10,7 @@
 [![ModLoader 7.0.1](https://img.shields.io/badge/ModLoader-7.0.1-F59E0B?style=for-the-badge)](https://github.com/GodotModding/godot-mod-loader)
 [![Nexus Mods Suite](https://img.shields.io/badge/Nexus_Mods-9_Official_Packs-DA8E35?style=for-the-badge)](https://www.nexusmods.com/games/coalllc/mods)
 [![Wiki & Guide](https://img.shields.io/badge/Docs-Full_Mod_Wiki-10B981?style=for-the-badge)](docs/WIKI.md)
+[![Buy Me a Coffee](https://img.shields.io/badge/Support_Devion_Ltd-Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/devionltd)
 
 [Browse the Full Wiki](docs/WIKI.md) • [Coal LLC 2.0 (#37)](#-coal-llc-20--hd-remaster-144-fps-engine--controller-nexus-37) • [9 Official Nexus Packs](#-the-official-nexus-mod-packs) • [Install Guide](#-installation) • [Modding Contracts](#-core-engine-modding-contracts)
 

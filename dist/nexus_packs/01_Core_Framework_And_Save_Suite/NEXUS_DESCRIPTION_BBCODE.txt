@@ -28,3 +28,6 @@ AI coding assistants were used during development for GDScript scaffolding, debu
 [*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics & Performance[/b][/url]
 [/list]
+
+[size=3][b]Support Development (Devion Ltd)[/b][/size]
+If these mods boosted your FPS, upgraded your visuals, or added hours of fun to Coal LLC, please consider leaving an [b]Endorsement[/b] on Nexus Mods so more players can discover them — or support ongoing Godot modding & indie dev work at [url=https://buymeacoffee.com/devionltd][b]Buy Me a Coffee (Devion Ltd)[/b][/url]!
