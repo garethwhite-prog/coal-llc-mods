@@ -101,5 +101,9 @@ foreach ($relZip in $flatNexusPacks) {
 }
 
 Clear-HookCache
+$hookBuilder = "C:\Dev\coal-llc-mods\Build-WorkstationModHooks.ps1"
+if (Test-Path $hookBuilder) {
+    powershell -ExecutionPolicy Bypass -File $hookBuilder -SteamGameDir $steamGame
+}
 $tCount = (Get-ChildItem $modsDir -Filter "*.zip").Count
 Write-Host "`nSUCCESS! $deployed flat Nexus AIO zips + $($tCount - $deployed) third-party zips = $tCount total ModLoader archives ready in Coal LLC\mods\!"

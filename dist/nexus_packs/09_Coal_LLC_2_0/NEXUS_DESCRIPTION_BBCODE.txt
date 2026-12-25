@@ -1,8 +1,9 @@
-[size=5][b]Coal LLC 2.0 — Next-Gen Sequel Edition (v3.2.1)[/b][/size]
+[size=5][b]Coal LLC 2.0 — Next-Gen Sequel Edition (v3.2.2)[/b][/size]
 A [b]100% standalone[/b] next-generation sequel overhaul for Coal LLC bundling [b]5 flagship mods in one flat zero-nested-archive plug-and-play package[/b]: Subterranean Industrial Automation (Conveyors & Blast Furnaces), Roguelite Boardroom Relic Drafts & Live Flash Contracts, Complete HD-2D Geode Gem TileSet & All-Worlds/Icons Remaster, 32GB High-RAM 144 FPS Engine ([code]F3[/code] Telemetry), and Full Twin-Stick Controller / Steam Deck Support!
 
-[size=3][b]What's New in v3.2.1[/b][/size]
+[size=3][b]What's New in v3.2.2[/b][/size]
 [list]
+[*] [b]Built-In SafeModHookPacker Self-Healing Hook Engine[/b]: Automatically repairs corrupt [code]mod-hooks.zip[/code] caches and builds script hooks via pure-text decompilation without triggering Godot 4.4.1's [code]Gvars.gd[/code] Autoload reload crash — ensuring Main Menu buttons, custom classes, and hooks always load cleanly!
 [*] [b]16x16 Logical HDScaledTexture2D Engine Wrapper & Frame-0 World Sprite Scaling[/b]: Wraps all 128x128 HD ores, gems, and high-res mod items in a custom [code]HDScaledTexture2D[/code] resource (16x16 logical world dimensions + 128x128 trilinear-mipmapped GPU rendering) with synchronous Frame-0 hooks on [code]ItemPickup2[/code], [code]FlyingCoal[/code], [code]Pickaxe[/code], and [code]player_2[/code] — completely eliminating oversized world pickups, oversized held items, and deposit clutter while keeping every UI hotbar/shop icon razor-sharp!
 [*] [b]All 12 World Select Maps Remastered in Hand-Painted HD-2D[/b]: Includes all 7 Vanilla worlds PLUS bespoke 800x450 geological cross-sections for all 5 [url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05 Custom Maps[/b][/url] ([i]Lost Expedition[/i], [i]Tectonic Faultline[/i], [i]The Living Canvas[/i], [i]The Abyssal Trench[/i], and [i]Diagonal Seams[/i])!
 [*] [b]64x64 Sculpted Geode Gem & Layer-Border TileSet Remaster[/b]: Every mineral and gem block in the mine now displays a crisp 64x64 sculpted gem or gleaming metallic nugget nested inside a recessed geode cavity while preserving clean native rock layer borders across all 12 strata!

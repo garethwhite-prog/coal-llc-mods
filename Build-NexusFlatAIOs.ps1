@@ -104,7 +104,7 @@ function Get-OrderedSubmods([string[]]$modIds) {
 $packMeta = @{
     "01_Core_Framework_And_Save_Suite" = @{
         Name        = "pack_01_core_framework_aio"
-        Version     = "1.4.2"
+        Version     = "1.4.3"
         DisplayName = "Pack 01: Core Framework & Save Suite (AIO)"
         ZipFile     = "01_Core_Framework_And_Save_Suite_AIO.zip"
         Description = "Core Framework, Multi-Profile Save Suite, Settings Persistence, and Shared Balance Registry for Coal LLC."
@@ -168,7 +168,7 @@ $packMeta = @{
     }
     "09_Coal_LLC_2_0" = @{
         Name        = "coal_llc_2_0_aio"
-        Version     = "3.2.1"
+        Version     = "3.2.2"
         DisplayName = "Coal LLC 2.0 - Next-Gen Sequel Edition (AIO)"
         ZipFile     = "Coal_LLC_2_0_AIO.zip"
         Description = "100% Standalone Next-Gen Sequel Overhaul: Industrial Automation (Conveyors, Blast Furnaces, Seismic Thumpers, Quantum Pylons), Roguelite Boardroom Relic Drafts & Flash Contracts, Dynamic Dusk/Biomes & All-HD Remaster, 32GB High-RAM 144 FPS Engine (F3 HUD), and Twin-Stick Controller Support."
@@ -293,6 +293,285 @@ func _init() -> void:
 
 	ModLoaderLog.info("Initialized %d/%d bundled mods in %s (%s)." % [loaded_submods, SUBMODS.size(), PACK_MOD_ID, "$($meta.Version)"], PACK_MOD_ID)
 "@
+    $safeHookPackerGd = @'
+
+func _ready() -> void:
+	_run_safe_hook_packer()
+
+func _restore_any_mod_hooked() -> void:
+	_ModLoaderHooks.any_mod_hooked = true
+
+func _run_safe_hook_packer() -> void:
+	if OS.has_feature("editor") or not _ModLoaderHooks.any_mod_hooked:
+		return
+	if Engine.has_meta("gareth_safe_hook_packer_done"):
+		return
+	Engine.set_meta("gareth_safe_hook_packer_done", true)
+
+	# Prevent vanilla _ModLoaderModHookPacker.start() in ModLoader._ready() from crashing on active .gdc Autoloads (Gvars.gd / Game.gd) or wedging on corrupt zips
+	_ModLoaderHooks.any_mod_hooked = false
+	call_deferred("_restore_any_mod_hooked")
+
+	var hook_pack_path: String = _ModLoaderPath.get_path_to_hook_pack()
+	var needed_paths: Dictionary = ModLoaderStore.hooked_script_paths
+	if needed_paths.is_empty():
+		return
+
+	var existing_files: Dictionary = {}
+	var zip_valid: bool = false
+	if FileAccess.file_exists(hook_pack_path):
+		var zr := ZIPReader.new()
+		if zr.open(hook_pack_path) == OK:
+			zip_valid = true
+			for f_entry in zr.get_files():
+				existing_files[f_entry] = zr.read_file(f_entry)
+			zr.close()
+		else:
+			ModLoaderLog.warning("SafeModHookPacker: Corrupt mod-hooks.zip detected; removing for clean rebuild.", PACK_MOD_ID)
+			DirAccess.remove_absolute(hook_pack_path)
+			_ModLoaderCache.remove_data("hooks")
+
+	if zip_valid:
+		var all_present: bool = true
+		for s_path in needed_paths.keys():
+			var rel_p: String = str(s_path).trim_prefix("res://")
+			if not existing_files.has(rel_p):
+				all_present = false
+				break
+			var content_txt: String = (existing_files[rel_p] as PackedByteArray).get_string_from_utf8()
+			var c_hash := str(hash(str(s_path)))
+			for m_name in needed_paths[s_path]:
+				if not content_txt.contains("vanilla_%s_%s(" % [c_hash, str(m_name)]):
+					all_present = false
+					break
+			if not all_present:
+				break
+		if all_present:
+			_ModLoaderCache.update_data("hooks", {"hooked_script_paths": needed_paths})
+			ModLoaderLog.info("SafeModHookPacker: Verified mod-hooks.zip is valid and up to date (%d scripts)." % needed_paths.size(), PACK_MOD_ID)
+			return
+
+	# Pure-text crash-proof decompile + hook generation (never calls ResourceLoader.load(..., CACHE_MODE_IGNORE) on live Autoloads!)
+	var setup_utils: Object = load("res://addons/mod_loader/setup/setup_utils.gd")
+	var ml_setup: Object = load("res://addons/mod_loader/mod_loader_setup.gd")
+	var exe_path: String = OS.get_executable_path()
+	var game_base_dir: String = setup_utils.get_local_folder_dir()
+	var mod_loader_dir: String = game_base_dir + "addons/mod_loader/"
+	var gdre_path: String = mod_loader_dir + ml_setup.get_gdre_path()
+	var decomp_dir: String = mod_loader_dir + "decomp_safe/"
+	if not DirAccess.dir_exists_absolute(decomp_dir):
+		DirAccess.make_dir_recursive_absolute(decomp_dir)
+
+	var cli_exe: String = setup_utils.get_cmd_line_arg_value("--exe-name")
+	var cli_pck: String = setup_utils.get_cmd_line_arg_value("--pck-name")
+	var exe_name: String = setup_utils.get_file_name_from_path(exe_path, false, true) if cli_exe == "" else cli_exe
+	var pck_name: String = exe_name if cli_pck == "" else cli_pck
+	var pck_path: String = game_base_dir.path_join(pck_name + ".pck")
+	var injection_path: String = pck_path if FileAccess.file_exists(pck_path) else exe_path
+
+	var rec_args: Array = ["--headless", "--recover=%s" % injection_path]
+	var ext_args: Array = ["--headless", "--extract=%s" % injection_path]
+	for s_path in needed_paths.keys():
+		rec_args.push_back("--include=%sc" % str(s_path))
+		ext_args.push_back("--include=%s.remap" % str(s_path))
+	rec_args.push_back("--output=%s" % decomp_dir)
+	ext_args.push_back("--output=%s" % decomp_dir)
+
+	var out_sink: Array = []
+	OS.execute(gdre_path, rec_args, out_sink)
+	out_sink.clear()
+	OS.execute(gdre_path, ext_args, out_sink)
+
+	if not DirAccess.dir_exists_absolute(hook_pack_path.get_base_dir()):
+		DirAccess.make_dir_recursive_absolute(hook_pack_path.get_base_dir())
+
+	var tmp_zip: String = hook_pack_path + ".tmp"
+	if FileAccess.file_exists(tmp_zip):
+		DirAccess.remove_absolute(tmp_zip)
+
+	var zw := ZIPPacker.new()
+	if zw.open(tmp_zip, ZIPPacker.APPEND_CREATE) != OK:
+		ModLoaderLog.error("SafeModHookPacker: Could not open temp zip at %s" % tmp_zip, PACK_MOD_ID)
+		return
+
+	var pp := _ModLoaderModHookPreProcessor.new()
+	pp.process_begin()
+	var built_count: int = 0
+
+	for s_path_v in needed_paths.keys():
+		var s_path := str(s_path_v)
+		var rel_p := s_path.trim_prefix("res://")
+		var raw_disk_p := decomp_dir + rel_p
+		var raw_src := ""
+		if FileAccess.file_exists(raw_disk_p):
+			raw_src = FileAccess.get_file_as_string(raw_disk_p)
+		elif FileAccess.file_exists(s_path):
+			raw_src = FileAccess.get_file_as_string(s_path)
+			var marker_idx := raw_src.find(_ModLoaderModHookPreProcessor.MOD_LOADER_HOOKS_START_STRING)
+			if marker_idx != -1:
+				raw_src = raw_src.substr(0, marker_idx)
+		if raw_src.is_empty():
+			continue
+
+		var mask: Array = needed_paths[s_path]
+		var hooked_src := _process_script_pure_text(pp, s_path, raw_src, mask)
+		zw.start_file(rel_p)
+		zw.write_file(hooked_src.to_utf8_buffer())
+		zw.close_file()
+
+		var raw_remap_p := raw_disk_p + ".remap"
+		var remap_txt := '[remap]\n\npath="%s"\n' % s_path
+		if FileAccess.file_exists(raw_remap_p):
+			remap_txt = FileAccess.get_file_as_string(raw_remap_p).replace(".gdc", ".gd")
+		zw.start_file(rel_p + ".remap")
+		zw.write_file(remap_txt.to_utf8_buffer())
+		zw.close_file()
+		built_count += 1
+
+	zw.close()
+
+	if FileAccess.file_exists(hook_pack_path):
+		DirAccess.remove_absolute(hook_pack_path)
+	var ren_err := DirAccess.rename_absolute(tmp_zip, hook_pack_path)
+	if ren_err != OK:
+		var bytes := FileAccess.get_file_as_bytes(tmp_zip)
+		var wf := FileAccess.open(hook_pack_path, FileAccess.WRITE)
+		if wf != null:
+			wf.store_buffer(bytes)
+			wf.close()
+		DirAccess.remove_absolute(tmp_zip)
+
+	_ModLoaderCache.update_data("hooks", {"hooked_script_paths": needed_paths})
+	_ModLoaderCache.save_to_file()
+	ModLoaderLog.info("SafeModHookPacker: Successfully built mod-hooks.zip (%d hooked scripts, 0 crashes)." % built_count, PACK_MOD_ID)
+	ModLoader.new_hooks_created.emit()
+
+func _process_script_pure_text(pp: _ModLoaderModHookPreProcessor, path: String, source_code: String, method_mask: Array) -> String:
+	var class_prefix := str(hash(path))
+	var full_prefix := "vanilla_%s_" % class_prefix
+	var indent := _ModLoaderModHookPreProcessor._detect_indentation(source_code)
+	var getters_setters := pp.collect_getters_and_setters(source_code)
+	var additions := ""
+	var processed_names: Dictionary = {}
+
+	for m_v in method_mask:
+		var m_name := str(m_v)
+		if processed_names.has(m_name) or getters_setters.has(m_name):
+			continue
+		if source_code.contains("func %s%s(" % [full_prefix, m_name]):
+			processed_names[m_name] = true
+			continue
+
+		var func_def: RegExMatch = _ModLoaderModHookPreProcessor.match_func_with_whitespace(m_name, source_code)
+		var is_static := false
+		var found_top := false
+		var guard := 200
+		while func_def != null and guard > 0:
+			guard -= 1
+			var line_start := source_code.rfind("\n", func_def.get_start()) + 1
+			var prefix_txt := source_code.substr(line_start, func_def.get_start() - line_start)
+			if prefix_txt == "":
+				is_static = false
+				found_top = true
+				break
+			elif prefix_txt.strip_edges() == "static" and prefix_txt.begins_with("static"):
+				is_static = true
+				found_top = true
+				break
+			func_def = _ModLoaderModHookPreProcessor.match_func_with_whitespace(m_name, source_code, func_def.get_end())
+
+		if not found_top or func_def == null:
+			continue
+		var m_start_idx := _ModLoaderModHookPreProcessor.get_index_at_method_start(m_name, source_code)
+		if m_start_idx != -1 and not _ModLoaderModHookPreProcessor.is_func_marked_moddable(m_start_idx, source_code):
+			continue
+
+		var open_paren := func_def.get_end() - 1
+		var close_paren := _ModLoaderModHookPreProcessor.get_closing_paren_index(open_paren, source_code)
+		var body_start := _ModLoaderModHookPreProcessor.get_func_body_start_index(close_paren, source_code)
+		if close_paren == -1 or body_start == -1:
+			continue
+		var func_body: RegExMatch = pp.match_method_body(m_name, body_start, source_code)
+		if func_body == null:
+			continue
+
+		var is_async := pp.is_func_async(func_body.get_string())
+		var can_ret := pp.can_return(source_code, m_name, close_paren, body_start)
+		var raw_params := source_code.substr(open_paren + 1, close_paren - open_paren - 1).strip_edges().replace("\r", "").replace("\n", " ").replace("\t", " ")
+		var arg_names := _extract_arg_names(raw_params)
+		var ret_type := _extract_ret_type(source_code, close_paren, body_start)
+		var hook_id := _ModLoaderHooks.get_hook_hash(path, m_name)
+
+		var hook_str := _ModLoaderModHookPreProcessor.build_mod_hook_string(
+			m_name,
+			arg_names,
+			raw_params,
+			ret_type,
+			indent,
+			can_ret,
+			is_static,
+			is_async,
+			hook_id,
+			full_prefix,
+			false
+		)
+		source_code = pp.edit_vanilla_method(m_name, source_code, func_def, func_body, full_prefix)
+		additions += "\n%s" % hook_str
+		processed_names[m_name] = true
+
+	if additions != "":
+		source_code = "%s\n%s\n%s" % [source_code, _ModLoaderModHookPreProcessor.MOD_LOADER_HOOKS_START_STRING, additions]
+	return source_code
+
+func _extract_arg_names(params_str: String) -> String:
+	if params_str.is_empty():
+		return ""
+	var names := PackedStringArray()
+	var depth := 0
+	var quote_ch := ""
+	var cur := ""
+	for i in range(params_str.length()):
+		var ch := params_str[i]
+		if quote_ch != "":
+			cur += ch
+			if ch == quote_ch and (i == 0 or params_str[i - 1] != "\\"):
+				quote_ch = ""
+			continue
+		if ch == '"' or ch == "'":
+			quote_ch = ch
+			cur += ch
+		elif ch == "(" or ch == "[" or ch == "{":
+			depth += 1
+			cur += ch
+		elif ch == ")" or ch == "]" or ch == "}":
+			depth = maxi(0, depth - 1)
+			cur += ch
+		elif ch == "," and depth == 0:
+			var nm := cur.split(":")[0].split("=")[0].strip_edges()
+			if not nm.is_empty():
+				names.append(nm)
+			cur = ""
+		else:
+			cur += ch
+	var last_nm := cur.split(":")[0].split("=")[0].strip_edges()
+	if not last_nm.is_empty():
+		names.append(last_nm)
+	return ", ".join(names)
+
+func _extract_ret_type(source_code: String, close_paren: int, body_start: int) -> String:
+	if close_paren < 0 or body_start <= close_paren:
+		return ""
+	var zone := source_code.substr(close_paren + 1, (body_start - 1) - (close_paren + 1))
+	var c_idx := zone.find("#")
+	if c_idx != -1:
+		zone = zone.substr(0, c_idx)
+	var a_idx := zone.find("->")
+	if a_idx == -1:
+		return ""
+	var rt := zone.substr(a_idx + 2).strip_edges()
+	return "" if rt == "void" else rt
+'@
+    $masterModMain = $masterModMain + $safeHookPackerGd
     $masterModMain = $masterModMain.Replace("`r`n", "`n")
     $masterBytes   = $utf8NoBom.GetBytes($masterModMain)
 

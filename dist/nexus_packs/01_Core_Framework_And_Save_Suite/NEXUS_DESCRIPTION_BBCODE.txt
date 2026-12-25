@@ -1,5 +1,5 @@
-[size=4][b]Gareth's Core Framework & Save Suite (v1.4.2)[/b][/size]
-Foundational mod manager, settings tabs, multi-save profile manager, and career leaderboard for Coal LLC — packaged as a [b]single flat zero-nested-archive Godot ModLoader [code].zip[/code][/b] for 1-click Vortex and direct [code]mods/[/code] drop-in!
+[size=4][b]Gareth's Core Framework & Save Suite (v1.4.3)[/b][/size]
+Foundational mod manager, settings tabs, multi-save profile manager, and career leaderboard for Coal LLC — packaged as a [b]single flat zero-nested-archive Godot ModLoader [code].zip[/code][/b] with built-in [b]SafeModHookPacker[/b] self-healing hook generation (prevents Godot 4.4.1 [code]Gvars.gd[/code] hook-pack crashes and auto-repairs corrupt [code]mod-hooks.zip[/code] caches)!
 
 [size=3][b]Included Mods (4)[/b][/size]
 [list]
