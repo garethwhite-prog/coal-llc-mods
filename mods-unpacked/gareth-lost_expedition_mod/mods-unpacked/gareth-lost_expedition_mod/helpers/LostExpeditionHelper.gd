@@ -17,9 +17,12 @@ func ensure_level_registered() -> void:
 		custom_level.level_difficulty = GameLevel.Difficulty.HARD
 		custom_level.unlock_description = ""
 		
-		var img = Image.load_from_file("res://mods-unpacked/gareth-lost_expedition_mod/assets/lost_expedition_card.png")
-		if img:
-			custom_level.level_image = ImageTexture.create_from_image(img)
+		var card_path := "res://mods-unpacked/gareth-lost_expedition_mod/assets/lost_expedition_card.png"
+		var bytes: PackedByteArray = FileAccess.get_file_as_bytes(card_path)
+		if bytes.size() > 0:
+			var img := Image.new()
+			if img.load_png_from_buffer(bytes) == OK:
+				custom_level.level_image = ImageTexture.create_from_image(img)
 		
 		lvl_mgr.all_levels[EXPEDITION_LEVEL_ID] = {
 			"level": custom_level,

@@ -1,30 +1,28 @@
 {
-    "name":  "lost_expedition_mod",
-    "namespace":  "gareth",
-    "version_number":  "1.1.0",
-    "description":  "Custom subterranean expedition map featuring unexploded ordnance and cryo-pod survivor rescue mechanics.",
-    "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
-    "dependencies":  [
-
-                     ],
-    "extra":  {
-                  "godot":  {
-                                "display_name":  "The Knight Class",
-                                "category":  "Progression \u0026 Upgrades",
-                                "authors":  [
-                                                "Gareth White"
-                                            ],
-                                "tags":  [
-                                             "class",
-                                             "profession",
-                                             "weapon"
-                                         ],
-                                "compatible_mod_loader_version":  [
-                                                                      "7.0.1"
-                                                                  ],
-                                "compatible_game_version":  [
-                                                                "1.4.1.1"
-                                                            ]
-                            }
-              }
+  "name": "lost_expedition_mod",
+  "namespace": "gareth",
+  "version_number": "1.2.0",
+  "description": "Custom subterranean expedition map featuring unexploded ordnance, cryo-pod survivor rescue mechanics, and Nano Banana HD World Select illustration.",
+  "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
+  "dependencies": [],
+  "extra": {
+    "godot": {
+      "display_name": "Lost Expedition",
+      "category": "Maps & Environments",
+      "authors": [
+        "Gareth White"
+      ],
+      "tags": [
+        "map",
+        "expedition",
+        "cryo"
+      ],
+      "compatible_mod_loader_version": [
+        "7.0.1"
+      ],
+      "compatible_game_version": [
+        "1.4.1.1"
+      ]
+    }
+  }
 }

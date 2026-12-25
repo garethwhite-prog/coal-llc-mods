@@ -124,7 +124,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | `gareth-knight_class_mod` | `v1.1.0` | Chivalric blade specialist with 15 sword tiers cleaving wide 180° arcs. |
 | `gareth-jedi_class_mod` | `v1.2.0` | Energy saber wielder across 15 mineral tiers. |
 | `gareth-martial_legends_mod` | `v1.0.0` | Extends Martial Artist with Tyson, Van Damme, and Chuck Norris signature equipment. |
-| `gareth-chrono_industrialist_mod` | `v1.2.0` | Temporal harvester triggering Stasis Shockwaves every 10th strike (15 tiers). |
+| `gareth-chrono_industrialist_mod` | `v1.3.0` | Temporal harvester firing golden-cyan Chronometric Pulse Beams, center-anchored 12-tick Clockwork Stasis Fields every 6th strike, Temporal Echo aftershocks, and live `+1s CHRONO` shift-clock rewinds (15 tiers). |
 | `gareth-debt_executioner_mod` | `v1.2.0` | High-risk corporate enforcer starting at `-\$50M` debt with 15 rotary minigun tiers. |
 | `gareth-grav_dreadnought_mod` | `v1.2.0` | Heavy exo-suit fortress wielding 15 orbital cannon tiers. |
 | `gareth-sinclairity_class_mod` | `v1.2.0` | Spectral optics miner firing continuous prismatic beams across 15 tiers. |
@@ -137,13 +137,15 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 ![Pack 05: Custom Maps, Biomes & Hazards](media/pack_05_custom_maps.jpg)
 
+![Pack 05 Bespoke HD-2D World Select Geological Cross-Sections](media/pack05_custom_worlds_hd_showcase.jpg)
+
 | Mod ID | Version | Map ID | Description |
 | :--- | :--- | :--- | :--- |
-| `gareth-lost_expedition_mod` | `v1.1.0` | `101` | Subterranean cryo-abyss featuring buried shelters, unexploded ordnance (UXO), and Cryo-Pod survivor rescues. |
-| `gareth-tectonic_faultline_mod` | `v1.1.0` | `102` | Active seismic rift with vertical magma chasms, high-pressure magma siphons, and elemental tick acceleration. |
-| `gareth-living_canvas_mod` | `v1.0.0` | `103` | Image-to-strata mosaic quarry — import any PNG/photo directly into playable subterranean strata! |
-| `gareth-abyssal_trench_mod` | `v1.1.0` | `104` | Underwater twilight sapphire & basalt trench featuring hydrothermal black-smoker vents. |
-| `gareth-diagonal_map_mod` | `v1.0.0` | `105` | 45-degree rotated diagonal ore strata and Sky Mine variants. |
+| `gareth-lost_expedition_mod` | `v1.2.0` | `101` | Subterranean cryo-abyss featuring buried shelters, unexploded ordnance (UXO), Cryo-Pod survivor rescues, and Nano Banana HD-2D World Select cross-section. |
+| `gareth-tectonic_faultline_mod` | `v1.2.0` | `102` | Active seismic rift with vertical magma chasms, high-pressure magma siphons, elemental tick acceleration, and HD-2D World Select cross-section. |
+| `gareth-living_canvas_mod` | `v1.1.0` | `103` | Image-to-strata mosaic quarry — import any PNG/photo directly into playable subterranean strata, with rainbow mosaic HD-2D World Select cross-section! |
+| `gareth-abyssal_trench_mod` | `v1.2.0` | `104` | Underwater twilight sapphire & basalt trench featuring hydrothermal black-smoker vents and HD-2D World Select cross-section. |
+| `gareth-diagonal_map_mod` | `v1.1.0` | `105` | 45-degree rotated diagonal ore strata with standalone compatibility and HD-2D World Select cross-section. |
 | `gareth-more_layer_shifts_mod` | `v1.1.0` | — | Extends Shift Rock Layers from 6 up to 12 for deeper stratum progression. |
 | `gareth-seismic_hazards_mod` | `v1.2.0` | — | Seismic hazards framework (zero-overhead idle mode). |
 

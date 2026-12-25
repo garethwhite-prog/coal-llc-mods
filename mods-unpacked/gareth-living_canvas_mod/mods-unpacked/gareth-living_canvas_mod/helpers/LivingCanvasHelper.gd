@@ -3,6 +3,7 @@ extends RefCounted
 
 const CANVAS_LEVEL_ID: int = 103
 const PREVIEW_PATH: String = "res://mods-unpacked/gareth-living_canvas_mod/assets/default_canvas.png"
+const WORLD_CARD_PATH: String = "res://mods-unpacked/gareth-living_canvas_mod/assets/living_canvas_preview.png"
 
 static func is_canvas_level() -> bool:
 	if Gvars:
@@ -28,8 +29,9 @@ static func ensure_level_registered() -> void:
 		custom_level.level_difficulty = GameLevel.Difficulty.REGULAR
 		custom_level.unlock_description = ""
 
-		if FileAccess.file_exists(PREVIEW_PATH):
-			var bytes = FileAccess.get_file_as_bytes(PREVIEW_PATH)
+		var card_to_load: String = WORLD_CARD_PATH if FileAccess.file_exists(WORLD_CARD_PATH) else PREVIEW_PATH
+		if FileAccess.file_exists(card_to_load):
+			var bytes = FileAccess.get_file_as_bytes(card_to_load)
 			if bytes.size() > 0:
 				var img = Image.new()
 				if img.load_png_from_buffer(bytes) == OK:

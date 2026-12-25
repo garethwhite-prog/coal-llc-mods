@@ -1,7 +1,7 @@
 {
     "name":  "abyssal_trench_mod",
     "namespace":  "gareth",
-    "version_number":  "1.1.0",
+    "version_number":  "1.2.0",
     "description":  "Subterranean ocean trench featuring hydrothermal black smoker geysers, twilight sapphire strata, and abyssal basalt.",
     "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
     "dependencies":  [

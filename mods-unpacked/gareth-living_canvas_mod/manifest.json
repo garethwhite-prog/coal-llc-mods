@@ -1,7 +1,7 @@
 {
   "name": "living_canvas_mod",
   "namespace": "gareth",
-  "version_number": "1.0.0",
+  "version_number": "1.1.0",
   "description": "Custom subterranean map sculpted directly from real images, photos, and Minecraft screenshots with an in-game file picker.",
   "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
   "dependencies": [],

@@ -30,7 +30,15 @@ const WORLD_MAP: Dictionary = {
 	"sparse": "worlds/world_sparse.jpg",
 	"shallow": "worlds/world_shallow.jpg",
 	"sparse sky mine": "worlds/world_sky_mine_sparse.jpg",
-	"sky mine sparse": "worlds/world_sky_mine_sparse.jpg"
+	"sky mine sparse": "worlds/world_sky_mine_sparse.jpg",
+	"lost expedition": "worlds/world_lost_expedition.jpg",
+	"the lost expedition": "worlds/world_lost_expedition.jpg",
+	"tectonic faultline": "worlds/world_tectonic_faultline.jpg",
+	"the living canvas": "worlds/world_living_canvas.jpg",
+	"living canvas": "worlds/world_living_canvas.jpg",
+	"the abyssal trench": "worlds/world_abyssal_trench.jpg",
+	"abyssal trench": "worlds/world_abyssal_trench.jpg",
+	"diagonal seams": "worlds/world_diagonal_seams.jpg"
 }
 
 const CLASS_MAP: Dictionary = {

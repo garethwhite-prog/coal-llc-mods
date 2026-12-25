@@ -1,16 +1,17 @@
 {
   "name": "diagonal_map_mod",
   "namespace": "gareth",
-  "version_number": "1.0.0",
-  "description": "45-degree rotated diagonal subterranean strata and Sky Mine variants.",
+  "version_number": "1.1.0",
+  "description": "45-degree rotated diagonal subterranean strata with Nano Banana HD World Select illustration.",
   "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
-  "dependencies": [
-    "gareth-mod_manager_mod"
-  ],
+  "dependencies": [],
   "extra": {
     "godot": {
       "display_name": "Diagonal Seams Custom Map",
       "category": "Custom Maps & Strata",
+      "optional_dependencies": [
+        "gareth-mod_manager_mod"
+      ],
       "authors": [
         "Gareth White"
       ],

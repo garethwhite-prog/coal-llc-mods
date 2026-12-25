@@ -26,9 +26,10 @@
 
 - **Industrial Automation: Conveyors, Blast Furnaces, Thumpers & Pylons (`gareth-industrial_automation_mod` v1.0.0)**: Permanently redeployable **Mag-Lev Conveyor Belts** (+65% miner speed & rapid ore transport), **Subterranean Blast Furnaces** (2.25× refined cash smelting + 100% automatic Coal Quota credit!), **Seismic Thumper Rigs** (automated 4.5-tile rock crushers scaling with Pickaxe & Day tier), and **Quantum Deposit Pylons** (deep-mine teleportation to Stockpile + 35% Purity Bonus).
 - **Roguelite Boardroom Directives & Live Flash Contracts (`gareth-roguelite_directives_mod` v1.0.0)**: 3-Card **Boardroom Corporate Relic Drafts** (12 build-defining synergies including *Molten Overclock*, *Venture Capital Compound Interest*, *Singularity Gravity Harness*, *Geological Resonance*, *Chrono-Shift Charter*, and *Executive Golden Parachute*) plus live mid-shift **HQ Flash Contracts** awarding scaled cash bounties & Passive Upgrade Scrolls!
-- **Complete Living World, RPG Tier-Rarity Arsenal & All-HD Graphics Remaster (`gareth-visual_overhaul_mod` v4.0.0)**:
+- **Complete Living World, Geode Gem TileSet, RPG Tier-Rarity Arsenal & All-HD Graphics Remaster (`gareth-visual_overhaul_mod` v4.1.0)**:
+  - **64×64 Sculpted Geode Gem & Layer-Border TileSet Remaster** across all 12 subterranean strata, normalized `16×16` HD world ore pickups, and compact `38%`-opacity translucent stockpile deposit wisps.
   - **Dynamic Day → Golden-Hour → Starlit Dusk Shift Cycle** (auto-kindling warm surface lanterns at sunset), **5 Subterranean Depth Biomes** with discovery banners, **RPG Tier-Rarity Glowing Shop Cards**, and tactile explosion micro-trauma.
-  - **All 30 Forged-Gold Weapon Class Emblems** (21 vanilla + all 9 custom classes), **7 Hand-Painted Nano Banana HD-2D World Select Previews**, **16 HD Faceted Gems & Metallic Ores**, **Real-Time GPU xBR HD-2D Icon Upscaler Shader**, Forged-Obsidian & Gold UI Theme, and Nano Banana HD Main Menu, Horizon-Locked Sky, Cottage, Depot, Research Caravan, Doghouse, Mushroom Cottage, Alpine Pines & Brass HUD Stopwatch (**Settings → Graphics**).
+  - **All 30 Forged-Gold Weapon Class Emblems** (21 vanilla + all 9 custom classes), **All 12 Hand-Painted Nano Banana HD-2D World Select Previews** (7 vanilla + all 5 Pack 05 custom maps!), **16 HD Faceted Gems & Metallic Ores**, **Real-Time GPU xBR HD-2D Icon Upscaler Shader**, Forged-Obsidian & Gold UI Theme, and Nano Banana HD Main Menu, Horizon-Locked Sky, Cottage, Depot, Research Caravan, Doghouse, Mushroom Cottage, Alpine Pines & Brass HUD Stopwatch (**Settings → Graphics**).
 - **32 GB High-RAM 144 FPS Engine & `F3` Telemetry Overlay (`gareth-hardware_booster_mod` v3.0.0)**: Verified **115–144 FPS** late-game via 32 GB High-RAM predictive chunk cache, `WorkerThreadPool` chunk gen, adaptive frame-time governor, pooled bullets & minigun anti-jam fix, batched overlays, O(1) loot merging, mega-bombs, and a toggleable **`F3` Live Engine Telemetry HUD**.
 - **Full Twin-Stick Controller & Steam Deck Support (`gareth-controller_support_mod` v1.0.0)**: Twin-Stick Radial Mining with Smart Block & Ore Aim-Assist, smooth viewport menu cursor, and Xbox/PS/Steam Deck prompts (**Settings → Controller**).
 
@@ -76,8 +77,8 @@ All 60+ mods are organized into **9 modular Nexus Mods packs** (available as Vor
       <a href="https://www.nexusmods.com/coalllc/mods/32">
         <img src="docs/media/pack_05_custom_maps.jpg" alt="Pack 05: Custom Maps, Biomes & Seismic Hazards" />
       </a>
-      <h3><a href="https://www.nexusmods.com/coalllc/mods/32">Pack 05 — Custom Maps, Biomes &amp; Hazards</a></h3>
-      <p><b>7 mods:</b> 5 bespoke maps — <i>The Lost Expedition</i> (101), <i>Tectonic Faultline</i> (102), <i>The Living Canvas</i> (103), <i>The Abyssal Trench</i> (104), and <i>Diagonal Seams</i> (105) — plus Rock Layer Shifts 6–12 and Seismic Hazards.</p>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/32">Pack 05 — Custom Maps, Biomes &amp; Hazards (v1.4.0)</a></h3>
+      <p><b>7 mods:</b> 5 bespoke maps with hand-painted Nano Banana HD-2D World Select geological cross-sections — <i>Lost Expedition</i> (101), <i>Tectonic Faultline</i> (102), <i>The Living Canvas</i> (103), <i>The Abyssal Trench</i> (104), and <i>Diagonal Seams</i> (105) — plus Rock Layer Shifts 6–12 and Seismic Hazards.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://www.nexusmods.com/coalllc/mods/33">

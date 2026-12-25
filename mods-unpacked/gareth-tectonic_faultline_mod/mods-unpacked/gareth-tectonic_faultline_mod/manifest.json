@@ -1,7 +1,7 @@
 {
     "name":  "tectonic_faultline_mod",
     "namespace":  "gareth",
-    "version_number":  "1.1.0",
+    "version_number":  "1.2.0",
     "description":  "Custom subterranean faultline map with active magma strata and high-pressure magma siphons.",
     "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
     "dependencies":  [

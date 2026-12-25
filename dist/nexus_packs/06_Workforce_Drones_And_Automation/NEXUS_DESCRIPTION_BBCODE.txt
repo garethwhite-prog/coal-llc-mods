@@ -1,12 +1,12 @@
-[size=4][b]Workforce, Drones & Automation[/b][/size]
-Expands the org chart with Executive Miners and Cosmic Collectors, adds autonomous Drone Workforce, collector priority filtering, vacuum depots, and Tabatha vacuum quests.
+[size=4][b]Workforce, Drones & Automation (v1.4.3)[/b][/size]
+Expands the org chart with Executive Miners and Cosmic Collectors, adds autonomous HD Quadcopter Drone Workforce, Overcharged Weapon Wingmen, Collector Priority Fleet Manager (including Specific Mineral & Tabatha Quest Auto-Assist), Vacuum Depots, and Extended Tabatha Quests — packaged as a [b]single flat zero-nested-archive Godot ModLoader [code].zip[/code][/b]!
 
 [size=3][b]Included Mods (9)[/b][/size]
 [list]
 [*] [b]gareth-more_employees_mod[/b] (v1.1.0) - Adds Executive Miner tiers with click-through tooltips and scaled position offsets.
 [*] [b]gareth-more_collectors_mod[/b] (v1.1.0) - Adds 4 ultra-high-tier Collector drones with click-through tooltips.
 [*] [b]gareth-weapon_workers_mod[/b] (v1.6.0) - Monopoly-themed Title Deed x Pokemon Card Weapon Workers chart with Search/Affordable filters, 1-click Chain-Promotion Calculator, max-10-per-type FPS-safe visual cap with automatic Overcharge power stacking (+15% bonus/tier, faster fire rate, +1 AOE & glowing xN badges), wingman player-escort flight, bright glowing beam/orb strikes, and dynamic late-game scaling.
-[*] [b]gareth-employee_passives_mod[/b] (v1.1.0) - Expanded employee passives: Employee Miner Range, Employee Miner Pickup Speed, and Collector Range.
+[*] [b]gareth-employee_passives_mod[/b] (v1.1.1) - Expanded employee passives: Employee Miner Range, Employee Miner Pickup Speed, and Collector Range (hook-safe inlined passive helper).
 [*] [b]gareth-drone_workforce_mod[/b] (v2.0.0) - Replaces all walking employee miners with HD 256x256 Nano Banana painted laser quadcopter drones and transforms UFO collectors into HD burnished-gold heavy-lift cargo quadcopters (RAM-cached textures, clean sprite hiding).
 [*] [b]gareth-collector_priority_mod[/b] (v2.0.0) - Full Collector Fleet Manager in Settings: Closest First, Most Valuable Gem, Quota (Coal First), Random / Mixed Workforce (different priorities per collector), Specific Mineral / Ore Target (15 minerals), plus optional Auto-Assist & Complete Tabatha Quests!
 [*] [b]gareth-vacuum_depot_mod[/b] (v1.1.0) - Collectors depot at the vacuum nozzle when it is closer than the surface chest.
@@ -14,24 +14,27 @@ Expands the org chart with Executive Miners and Cosmic Collectors, adds autonomo
 [*] [b]gareth-more_vacuum_quests_mod[/b] (v1.1.0) - Extends Tabatha's NPC questline past Diamond with Uranium, Moonstone, Onyx, and Abyssal vacuum upgrades.
 [/list]
 
-[size=3][b]Installation (Vortex or Manual)[/b][/size]
+[size=3][b]Installation (Universal Vortex + Manual Plug-and-Play)[/b][/size]
 [list=1]
-[*]Install [url=https://www.nexusmods.com/coalllc/mods/28][b]Gareths Core Framework and Save Suite[/b][/url] first (required dependency).
-[*]Install either the [b]All-In-One (AIO)[/b] Main File or pick individual mod zips under Optional Files via [b]Vortex[/b] (with Der-Floh's Coal LLC Support extension), or extract [code]mods-unpacked/[/code] into your Coal LLC game directory.
+[*] Install [url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] if you want the full Mod Store & Multi-Save profile UI.
+[*] [b]Vortex[/b]: Click [b]Mod Manager Download[/b] (uses Der-Floh's Coal LLC Support extension — deploys straight into [code]Coal LLC/mods/[/code]).
+[*] [b]Manual[/b]: Drop [code]06_Workforce_Drones_And_Automation_AIO.zip[/code] directly into [code]steamapps/common/Coal LLC/Coal LLC/mods/[/code] ([b]do not extract[/b] — Godot ModLoader loads the single flat [code].zip[/code] archive directly, with zero nested archives!).
 [/list]
 
 [size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
-AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation, and AI image generation (Nano Banana) was used for promotional pack cover artwork. All gameplay design, balancing, testing, and integration were directed and verified by the author.
+AI coding assistants were used during development for GDScript scaffolding, debugging, and PowerShell build/packaging automation, and AI image generation (Nano Banana) was used for drone sprites and promotional pack cover artwork. All gameplay design, balancing, testing, and integration were directed and verified by the author.
 
 [size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
 [list]
-[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] (Required Base)
+[*][url=https://www.nexusmods.com/coalllc/mods/37][b]Coal LLC 2.0 — Next-Gen Sequel Edition (HD Remaster, Automation, Relics & 144 FPS Engine)[/b][/url] (Standalone Flagship)
+[*][url=https://www.nexusmods.com/coalllc/mods/36][b]Universal Language Pack: 28 World Languages[/b][/url] (Standalone)
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
-[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url] (Standalone)
 [*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
-[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics & Performance[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL & Logistics Suite[/b][/url]
 [/list]
 
 [size=3][b]Support Development (Devion Ltd)[/b][/size]

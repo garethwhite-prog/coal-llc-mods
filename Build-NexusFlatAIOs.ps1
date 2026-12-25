@@ -144,7 +144,7 @@ $packMeta = @{
     }
     "05_Custom_Maps_Biomes_And_Hazards" = @{
         Name        = "pack_05_custom_maps_aio"
-        Version     = "1.3.2"
+        Version     = "1.4.0"
         DisplayName = "Pack 05: Custom Maps, Biomes & Seismic Hazards (AIO)"
         ZipFile     = "05_Custom_Maps_Biomes_And_Hazards_AIO.zip"
         Description = "Custom Mine Topologies, Biomes, Tectonic Faultlines, and Subterranean Events for Coal LLC."
@@ -168,7 +168,7 @@ $packMeta = @{
     }
     "09_Coal_LLC_2_0" = @{
         Name        = "coal_llc_2_0_aio"
-        Version     = "3.1.2"
+        Version     = "3.2.0"
         DisplayName = "Coal LLC 2.0 - Next-Gen Sequel Edition (AIO)"
         ZipFile     = "Coal_LLC_2_0_AIO.zip"
         Description = "100% Standalone Next-Gen Sequel Overhaul: Industrial Automation (Conveyors, Blast Furnaces, Seismic Thumpers, Quantum Pylons), Roguelite Boardroom Relic Drafts & Flash Contracts, Dynamic Dusk/Biomes & All-HD Remaster, 32GB High-RAM 144 FPS Engine (F3 HUD), and Twin-Stick Controller Support."

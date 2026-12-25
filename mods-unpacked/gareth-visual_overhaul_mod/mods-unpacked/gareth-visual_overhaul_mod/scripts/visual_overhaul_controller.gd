@@ -644,6 +644,8 @@ func _process(delta: float) -> void:
 			UI_THEME.enhance_ui_subtree(_tracked_scene, true)
 			if is_instance_valid(_tracked_mine) and CFG.hd_art_enabled:
 				MENU_FX._apply_surface_hd_props(_tracked_mine, true)
+			elif not is_instance_valid(_tracked_mine) and CFG.hd_art_enabled:
+				ICON_REMASTER._apply_worlds(true)
 			# Hide MainMenu subtitle pill whenever ProfessionSelect / LevelSelect / submenus cover MainMenuScreen
 			var badge = _tracked_scene.get_node_or_null("RemasteredTitleSubtitle")
 			var mms = _tracked_scene.get_node_or_null("MainMenuScreen")
