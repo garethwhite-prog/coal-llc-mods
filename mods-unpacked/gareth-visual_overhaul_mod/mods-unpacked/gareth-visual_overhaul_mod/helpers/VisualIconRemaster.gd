@@ -66,6 +66,22 @@ static func apply_all(enabled: bool) -> void:
 	_apply_ores(enabled)
 	_apply_worlds(enabled)
 	_apply_classes(enabled)
+	refresh_live_inventories(enabled)
+
+static func refresh_live_inventories(enabled: bool) -> void:
+	if not enabled or not Gvars:
+		return
+	for inv_prop in ["playerInventory", "stockpileInventory"]:
+		if inv_prop in Gvars and Gvars.get(inv_prop):
+			var inv = Gvars.get(inv_prop)
+			if "items" in inv and inv.items is Array:
+				for inv_item in inv.items:
+					if inv_item and ("item" in inv_item) and inv_item.item:
+						var rp: String = str(inv_item.item.resource_path)
+						if ORE_MAP.has(rp):
+							var hd_tex: Texture2D = ASSETS.get_texture(str(ORE_MAP[rp]))
+							if hd_tex != null:
+								inv_item.item.itemTexture = hd_tex
 
 static func _apply_ores(enabled: bool) -> void:
 	for res_path in ORE_MAP.keys():

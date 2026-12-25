@@ -131,8 +131,8 @@ static func _apply_main_menu(menu: Node, enable_hd: bool, mote_tex: Texture2D) -
 			badge = CenterContainer.new()
 			badge.name = "RemasteredTitleSubtitle"
 			badge.set_anchors_preset(Control.PRESET_TOP_WIDE)
-			badge.offset_top = 248.0
-			badge.offset_bottom = 282.0
+			badge.offset_top = 366.0
+			badge.offset_bottom = 398.0
 			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 			var pill := PanelContainer.new()
@@ -260,7 +260,13 @@ static func apply_mine_sky_panorama(mine: Node) -> void:
 			hd_layer.add_child(spr)
 
 			pb.add_child(hd_layer)
-			pb.move_child(hd_layer, 0)
+			# Place AFTER Parallax2D10/Parallax2D9 (underground stone layers) so painted sky is visible above ground on Funnel/Standard/all maps!
+			var idx_under: int = 0
+			var p9 = pb.get_node_or_null("Parallax2D9")
+			if is_instance_valid(p9):
+				idx_under = p9.get_index() + 1
+			pb.move_child(hd_layer, idx_under)
+			hd_layer.z_index = 0
 		hd_layer.visible = true
 	elif is_instance_valid(hd_layer):
 		hd_layer.visible = false

@@ -358,6 +358,10 @@ static func enhance_ui_subtree(root: Node, enabled: bool) -> void:
 
 		if n is Control:
 			var ctrl := n as Control
+			# Brighten pure-black unpurchased Org Chart silhouettes (EmployeeNode) to crisp frosted steel so they're clearly visible on Forged-Obsidian!
+			if enabled and ctrl.name == "EmployeeNode":
+				if ctrl.modulate.r < 0.06 and ctrl.modulate.g < 0.06 and ctrl.modulate.b < 0.06 and ctrl.modulate.a > 0.5:
+					ctrl.modulate = Color(0.58, 0.68, 0.84, 0.92)
 			# Fix hardcoded black/dark text overrides that would be unreadable on Forged-Obsidian panels
 			if enabled and (ctrl is Label or ctrl is RichTextLabel or ctrl is Button):
 				var prop: String = "default_color" if (ctrl is RichTextLabel) else "font_color"

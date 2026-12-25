@@ -531,6 +531,8 @@ func _process(delta: float) -> void:
 					_apply_world_environment()
 					_apply_scene_fx_state()
 				var want_ui_m: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_ui_enabled
+				var want_art_m: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_art_enabled
+				ICON_REMASTER.apply_all.call_deferred(want_art_m)
 				UI_THEME.enhance_ui_subtree.call_deferred(cur_node, want_ui_m)
 			else:
 				_tracked_mine = null
@@ -540,6 +542,8 @@ func _process(delta: float) -> void:
 				_apply_scene_fx_state()
 				MENU_FX.apply_to_scene.call_deferred(cur_node, _mote_tex)
 				var want_ui_o: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_ui_enabled
+				var want_art_o: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_art_enabled
+				ICON_REMASTER.apply_all.call_deferred(want_art_o)
 				UI_THEME.enhance_ui_subtree.call_deferred(cur_node, want_ui_o)
 		else:
 			_tracked_mine = null
