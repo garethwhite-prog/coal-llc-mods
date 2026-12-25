@@ -1,27 +1,27 @@
-[size=4][b]Mining QoL, Logistics & Performance[/b][/size]
-Emergency ore teleportation beacon (F6/G), auto-ladders, infinite platforms, expanded reach and inventory, chest variance, elemental transmutation, prospector beacon, game speed controls, and chunk bounds protection.
+[size=4][b]Mining QoL & Logistics Pack (v2.7.0 - Streamlined for Coal LLC 2.0)[/b][/size]
+A lean, focused collection of 10 essential mining quality-of-life, inventory, reach, speed, and excavation logistics mods.
 
-[size=3][b]Included Mods (13)[/b][/size]
+[b]Looking for the HD Graphics Remaster, 32GB High-RAM Performance Engine, and Controller / Steam Deck Support?[/b]
+Those 3 engine mods have graduated into their own flagship standalone release: [url=https://www.nexusmods.com/coalllc/mods/37][b]Coal LLC 2.0[/b][/url]! Splitting them out ensures [b]zero file conflicts[/b] in Vortex so you can run [url=https://www.nexusmods.com/coalllc/mods/37][b]Coal LLC 2.0[/b][/url] standalone OR pair it seamlessly with this QoL & Logistics pack.
+
+[size=3][b]Included Mods (10)[/b][/size]
 [list]
-[*] [b]gareth-emergency_deposit_mod[/b] (v1.2.0) - Emergency ore teleportation beacon: banks carried ore to the stockpile from anywhere in the mine (25% survival, HUD cleanly hidden outside mines).
+[*] [b]gareth-emergency_deposit_mod[/b] (v1.2.0) - Emergency ore teleportation beacon (F6 / G): banks carried ore to the stockpile from anywhere in the mine (25% survival, HUD cleanly hidden outside mines).
 [*] [b]gareth-auto_ladder_mod[/b] (v1.0.0) - Automatically deploys ladders in the exact center column of the mine (or sky) when blocks are mined.
 [*] [b]gareth-infini_platform_mod[/b] (v1.0.0) - Adds the InfiniPlatform: builds a continuous bridge horizontally left and right across open gaps up to walls (max 200 blocks).
 [*] [b]gareth-reach_expansion_mod[/b] (v1.1.0) - Rare Bonus Shop perk ($15,000) expanding stockpile deposit and NPC interaction reach by +1 tile (+24px) with O(1) cached player lookup.
-[*] [b]gareth-more_inventory_slots_mod[/b] (v1.1.0) - Adds Tiers 4 through 10 of inventory slot expansions with exponentially scaling capacities (+20 to +250 slots) and prices, inserted directly after Slot 3.
+[*] [b]gareth-more_inventory_slots_mod[/b] (v1.1.0) - Adds Tiers 4 through 10 of inventory slot expansions with exponentially scaling capacities (+20 to +250 slots) and prices.
 [*] [b]gareth-more_inventory_stacks_mod[/b] (v1.2.0) - Adds Tiers 7 through 16 of inventory stack upgrades using float-safe IncreaseStackSizeFloat (fixes negative int64 overflow past 9e+18 and auto-repairs existing saves).
 [*] [b]gareth-chest_variance_mod[/b] (v1.1.0) - Dynamic chest tier variance, weighted class weapon seeding, and dangerous booby-trap explosions.
 [*] [b]gareth-elemental_transmutation_mod[/b] (v1.3.0) - Destroying burned or poisoned tiles transmutes them into bonus cash payouts and localized thermal bursts (recursion-safe, zero log spam).
 [*] [b]gareth-prospectors_beacon_mod[/b] (v1.3.0) - Periodic acoustic beacon pulses near the player to chip surrounding subterranean strata (zero log spam).
 [*] [b]gareth-game_speed_mod[/b] (v1.0.0) - Adjust game simulation speed (0.5x, 0.75x, 1.0x, 1.5x, 2.0x) via on-screen HUD or hotkeys ([ / ]), plus emergency day finish (F8).
-[*] [b]gareth-hardware_booster_mod[/b] (v2.2.0) - Real Godot 4 High-RAM performance engine: 32GB High-RAM predictive background chunk cache & resource pinning, stratum-indexed multi-threaded chunk generation (WorkerThreadPool), empty-chunk tile-effect skip, pooled bullet physics & minigun anti-jam watchdog, throttled quest UI polling, batched wet/poison/fire overlays, O(1) loot drop merging, physics sleep, frame-budgeted mega-bombs, and 30s PerfTelemetry logging.
-[*] [b]gareth-visual_overhaul_mod[/b] (v2.5.0) - Coal LLC Remastered Complete HD Graphics & Vulkan GPU Overhaul: Forged-Obsidian & Burnished-Gold Global HD UI Theme (replaces all yellowish panels, buttons, tabs, tooltips, Org Chart, Shop & HUD boxes), GPU HD-2D Bevel & Rim-Light Shader on ALL equipment/bonus/employee/inventory icons, Nano Banana HD Main Menu, Forged-Iron Logo, Seamless Alpine Sky Panorama, HD Explorer Backpack, HD Miner's Cottage & Coal Depot Shed, GPU HD-2D TileMap 3D relief & crystalline ore shimmer shader, Vulkan Forward+ HDR Bloom & ACES tonemapping, volumetric headlamp cone, hardware PointLight2D, GPU Compute particles, blast shockwaves, and high-refresh FPS unlock (Settings -> Graphics).
-[*] [b]gareth-controller_support_mod[/b] (v1.0.0) - Full Twin-Stick Controller & Steam Deck Support: Fixes vanilla's broken world-vs-screen cursor warping bug, adds Twin-Stick Radial Mining with Smart Block & Ore Aim-Assist, smooth accelerated viewport virtual cursor in menus/shops/Org Chart, full Xbox/PlayStation/Steam Deck glyph prompts, and live Settings -> Controller tuning.
 [/list]
 
 [size=3][b]Installation (Vortex or Manual)[/b][/size]
 [list=1]
-[*]Install [url=https://www.nexusmods.com/coalllc/mods/28][b]Gareths Core Framework and Save Suite[/b][/url] first (required dependency).
-[*]Install either the [b]All-In-One (AIO)[/b] Main File or pick individual mod zips under Optional Files via [b]Vortex[/b] (with Der-Floh's Coal LLC Support extension), or extract [code]mods-unpacked/[/code] into your Coal LLC game directory.
+[*] Recommended companion: [url=https://www.nexusmods.com/coalllc/mods/37][b]Coal LLC 2.0[/b][/url] (HD Graphics, All HD Icons/Worlds, 144 FPS Engine & Controller Support) + [url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url].
+[*] Install the [b]All-In-One (AIO)[/b] Main File via [b]Vortex[/b] (with Der-Floh's Coal LLC Support extension), or extract [code]mods-unpacked/[/code] into your Coal LLC game directory.
 [/list]
 
 [size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
@@ -29,11 +29,13 @@ AI coding assistants were used during development for GDScript scaffolding, debu
 
 [size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
 [list]
-[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] (Required Base)
+[*][url=https://www.nexusmods.com/coalllc/mods/37][b]Coal LLC 2.0[/b][/url] (Standalone HD Graphics, All HD Icons/Worlds, 144 FPS Engine & Controller Edition)
+[*][url=https://www.nexusmods.com/coalllc/mods/36][b]Universal Language Pack: 28 World Languages[/b][/url] (Standalone)
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
 [*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
-[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL, Logistics & Performance[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL & Logistics[/b][/url]
 [/list]

@@ -1,7 +1,7 @@
 {
     "name":  "debt_executioner_mod",
     "namespace":  "gareth",
-    "version_number":  "1.2.0",
+    "version_number": "1.3.0",
     "description":  "Corporate enforcer starting at -$50M debt with 15 tiers of rotary miniguns.",
     "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
     "dependencies":  [

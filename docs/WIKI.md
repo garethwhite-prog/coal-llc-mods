@@ -157,7 +157,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | :--- | :--- | :--- |
 | `gareth-more_employees_mod` | `v1.1.1` | Executive Miner tiers (Executive VP, Managing Director, Chief Mining Officer, Titan Miner). |
 | `gareth-more_collectors_mod` | `v1.1.1` | Cosmic Collector tiers (Vortex, Quantum, Abyssal, Singularity Collectors). |
-| `gareth-weapon_workers_mod` | `v1.5.0` | Monopoly-themed Title Deed × Pokemon Card Weapon Workers chart with Chain-Promotion Calculator, immediate mine deployment, shaft auto-warp, dynamic late-game damage scaling, and buffered icons. |
+| `gareth-weapon_workers_mod` | `v1.6.0` | Monopoly-themed Title Deed × Pokemon Card Weapon Workers chart with Chain-Promotion Calculator, wingman spawn beside player, max-10-per-type Overcharge power stacking (`+15%/tier`, faster rate, glowing beams/auras), dynamic `pickaxe_strength` scaling, and buffered icons. |
 | `gareth-employee_passives_mod` | `v1.1.0` | Adds Employee Miner Range, Miner Pickup Speed, and Collector Magnet Range passives (cached `LootDrops` + throttled magnet pull). |
 | `gareth-drone_workforce_mod` | `v2.0.0` | Replaces walking miners with Nano Banana 256×256 HD laser quadcopter drones and UFOs with HD amber-gold cargo quadcopters (RAM-cached textures). |
 | `gareth-collector_priority_mod` | `v2.0.0` | Settings → **Collector** fleet manager: Closest, Most Valuable, Quota (Coal First), Random / Mixed Workforce (different priorities per collector), Specific Mineral Target (15 ores/gems), and Auto-Assist & Complete Tabatha Quests. |
@@ -167,16 +167,32 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 ---
 
-## Pack 07 — Mining QoL, Logistics & Performance (Nexus #34)
+## Coal LLC 2.0 — Standalone HD Remaster, 144 FPS Engine & Controller (Nexus #37)
 
-![Pack 07: Mining QoL, Logistics & Performance](media/pack_07_qol_performance.jpg)
+![Coal LLC 2.0](media/coal_llc_2_0.jpg)
 
 | Mod ID | Version | Description |
 | :--- | :--- | :--- |
-| `gareth-hardware_booster_mod` | `v2.2.0` | **Real Godot 4 High-RAM Performance Engine** (`WorkerThreadPool` chunk gen, **32 GB High-RAM predictive background chunk cache & resource pinning**, empty-chunk tile-effect skip, pooled bullets & minigun anti-jam watchdog, throttled quest UI polling, batched effect overlays, O(1) loot merging, physics sleep, frame-budgeted mega-bombs, and 30s `[PerfTelemetry]` logs). |
-| `gareth-visual_overhaul_mod` | `v2.5.0` | **Coal LLC Remastered Complete HD Graphics & Vulkan GPU Overhaul**: Forged-Obsidian & Gold Global HD UI Theme, GPU HD-2D Icon Shader across all equipment/bonus/employee icons, Nano Banana HD Main Menu, Forged-Iron Logo, Seamless Alpine Sky, HD Explorer Backpack, HD Miner's Cottage & Coal Depot, GPU HD-2D TileMap relief & ore shimmer, Vulkan Forward+ HDR Bloom/Lighting/Shockwaves, and FPS unlock (**Settings → Graphics**). |
+| `gareth-visual_overhaul_mod` | `v3.0.0` | **Complete Coal LLC 2.0 HD Remaster & Vulkan GPU Overhaul**: 21 HD 256×256 Weapon Class Emblems, 16 HD 128×128 Faceted Gems/Metallic Ores/Cash, 7 HD 640×360 Painted Coal LLC 2.0 World Previews, Real-Time GPU xBR HD-2D Icon Upscaler Shader across ALL remaining weapons/bonuses/employees/modded icons, Forged-Obsidian & Gold Global HD UI Theme, Nano Banana HD Main Menu, Forged-Iron Logo, Seamless Alpine Sky, HD Backpack/Cottage/Depot, GPU TileMap 3D relief & ore shimmer, Vulkan Forward+ HDR Bloom/Lighting/Shockwaves, and FPS unlock (**Settings → Graphics**). |
+| `gareth-hardware_booster_mod` | `v2.2.0` | **Real Godot 4 High-RAM Performance Engine** (`WorkerThreadPool` chunk gen, **32 GB High-RAM predictive background chunk cache & resource pinning**, empty-chunk tile-effect skip, pooled bullets & minigun anti-jam watchdog, throttled quest UI polling, batched effect overlays, O(1) loot merging, physics sleep, frame-budgeted mega-bombs, and 30s `[PerfTelemetry]` logs — verified **115–144 FPS** late-game). |
 | `gareth-controller_support_mod` | `v1.0.0` | **Full Twin-Stick Controller & Steam Deck Support**: Fixes vanilla's world-vs-screen cursor teleport bug, adds Twin-Stick Radial Mining with Smart Block & Ore Aim-Assist, smooth accelerated menu virtual cursor, Xbox/PS/Steam Deck prompts, and live **Settings → Controller** tuning. |
-| `gareth-multi_language_mod` | `v1.0.0` | **Universal Multi-Language Pack ([Nexus #36](https://www.nexusmods.com/coalllc/mods/36) — 28 Languages)**: Live switcher (**Settings → Language**), 28 built-in languages (DE, FR, ES, PT, IT, NL, PL, RU, UK, TR, CS, SV, DA, NO, FI, HU, RO, EL, JA, KO, ZH-CN, ZH-TW, VI, ID, TH, AR, HI, EN), compositional 400+ item translator, automatic Unicode OS font fallbacks, and open `user://coal_llc_translations/` JSON overrides. |
+
+---
+
+## Universal Language Pack — 28 World Languages (Nexus #36)
+
+| Mod ID | Version | Description |
+| :--- | :--- | :--- |
+| `gareth-multi_language_mod` | `v1.0.0` | **100% Standalone 28-Language Pack**: Live switcher (**Settings → Language**), 28 built-in languages (DE, FR, ES, PT, IT, NL, PL, RU, UK, TR, CS, SV, DA, NO, FI, HU, RO, EL, JA, KO, ZH-CN, ZH-TW, VI, ID, TH, AR, HI, EN), compositional 400+ item translator, automatic Unicode OS font fallbacks, and open `user://coal_llc_translations/` JSON overrides. |
+
+---
+
+## Pack 07 — Mining QoL & Logistics (Nexus #34, v2.7.0)
+
+![Pack 07: Mining QoL & Logistics](media/pack_07_qol_performance.jpg)
+
+| Mod ID | Version | Description |
+| :--- | :--- | :--- |
 | `gareth-emergency_deposit_mod` | `v1.2.0` | Emergency ore teleport beacon (`F6` / `G`): banks 25% of carried ore straight to stockpile from anywhere (HUD cleanly hidden outside mines). |
 | `gareth-infini_platform_mod` | `v1.0.0` | Builds a continuous horizontal bridge across open gaps up to solid walls (max 200 blocks). |
 | `gareth-reach_expansion_mod` | `v1.1.0` | Rare Bonus Shop perk (`$15,000`) expanding stockpile and NPC interaction reach by +1 tile (+24px) with O(1) cached player lookup. |

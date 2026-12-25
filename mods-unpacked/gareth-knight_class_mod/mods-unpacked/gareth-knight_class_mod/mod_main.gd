@@ -31,10 +31,13 @@ func _load_texture(path: String) -> Texture2D:
 				return ImageTexture.create_from_image(img)
 	return null
 
+var starter_weapon = null
+
 func _ready() -> void:
-	var reg = load("res://mods-unpacked/gareth-mod_manager_mod/scripts/mod_registry.gd")
-	if reg and not reg.is_mod_active_for_run("knight_class"):
-		return
+	if ResourceLoader.exists("res://mods-unpacked/gareth-mod_manager_mod/scripts/mod_registry.gd"):
+		var reg = load("res://mods-unpacked/gareth-mod_manager_mod/scripts/mod_registry.gd")
+		if reg and not reg.is_mod_active_for_run("knight_class"):
+			return
 
 	var item_script = load("res://resources/Items/Scripts/Item.gd")
 	var buy_script = load("res://resources/BuyEffects/Scripts/AddToInventory.gd")
@@ -69,6 +72,9 @@ func _ready() -> void:
 		item.itemEquipEffect = equip
 		item.itemBuyEffect = buy_script.new()
 		item.itemPickupEffect = pickup_script.new()
+
+		if t["id"] == "01_shoddy":
+			starter_weapon = item
 
 		if item_unlocks:
 			var already_registered := false

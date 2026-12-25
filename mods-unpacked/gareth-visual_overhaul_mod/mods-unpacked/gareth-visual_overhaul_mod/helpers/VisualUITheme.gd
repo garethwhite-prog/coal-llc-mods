@@ -17,54 +17,99 @@ const STYLEBOX_PATHS: Array[String] = [
 const ICON_HD_SHADER_CODE := """
 shader_type canvas_item;
 
-uniform float hd_strength : hint_range(0.0, 1.0) = 0.85;
+uniform float hd_strength : hint_range(0.0, 1.0) = 0.90;
 varying vec4 v_modulate;
 
 void vertex() {
 	v_modulate = COLOR;
 }
 
+bool col_eq(vec4 a, vec4 b) {
+	return (abs(a.a - b.a) < 0.25) && (length(a.rgb - b.rgb) < 0.16);
+}
+
+vec4 sample_cell(sampler2D tex, vec2 tc, vec2 tsize) {
+	if (tc.x < 0.0 || tc.y < 0.0 || tc.x >= tsize.x || tc.y >= tsize.y) {
+		return vec4(0.0);
+	}
+	return texture(tex, (tc + vec2(0.5)) / tsize);
+}
+
 void fragment() {
-	vec4 c = texture(TEXTURE, UV);
-	vec2 px = TEXTURE_PIXEL_SIZE;
-	if (c.a < 0.04) {
-		float a_up = texture(TEXTURE, UV - vec2(0.0, px.y * 1.4)).a;
-		float a_lt = texture(TEXTURE, UV - vec2(px.x * 1.4, 0.0)).a;
-		float shadow = max(a_up, a_lt) * 0.35 * hd_strength;
-		if (shadow > 0.02) {
-			COLOR = vec4(0.0, 0.0, 0.0, shadow) * v_modulate;
-		} else {
-			discard;
-		}
+	vec2 tsize = vec2(textureSize(TEXTURE, 0));
+	// High-res painted icons (> 64px) render directly with crisp linear filtering
+	if (tsize.x > 64.0 || tsize.y > 64.0) {
+		COLOR = texture(TEXTURE, UV) * v_modulate;
 	} else {
-		vec4 c_l = texture(TEXTURE, UV - vec2(px.x, 0.0));
-		vec4 c_r = texture(TEXTURE, UV + vec2(px.x, 0.0));
-		vec4 c_u = texture(TEXTURE, UV - vec2(0.0, px.y));
-		vec4 c_d = texture(TEXTURE, UV + vec2(0.0, px.y));
+		vec2 p = UV * tsize;
+		vec2 tc = floor(p);
+		vec2 f = fract(p);
 
-		vec3 avg = (c_l.rgb * c_l.a + c_r.rgb * c_r.a + c_u.rgb * c_u.a + c_d.rgb * c_d.a + c.rgb * c.a * 4.0)
-			/ max(0.001, c_l.a + c_r.a + c_u.a + c_d.a + c.a * 4.0);
-		vec3 col = mix(c.rgb, avg, 0.24 * hd_strength);
+		vec4 c = sample_cell(TEXTURE, tc, tsize);
+		vec4 u = sample_cell(TEXTURE, tc + vec2(0.0, -1.0), tsize);
+		vec4 d = sample_cell(TEXTURE, tc + vec2(0.0,  1.0), tsize);
+		vec4 l = sample_cell(TEXTURE, tc + vec2(-1.0, 0.0), tsize);
+		vec4 r = sample_cell(TEXTURE, tc + vec2( 1.0, 0.0), tsize);
 
-		float l_l = dot(c_l.rgb, vec3(0.299, 0.587, 0.114)) * c_l.a;
-		float l_r = dot(c_r.rgb, vec3(0.299, 0.587, 0.114)) * c_r.a;
-		float l_u = dot(c_u.rgb, vec3(0.299, 0.587, 0.114)) * c_u.a;
-		float l_d = dot(c_d.rgb, vec3(0.299, 0.587, 0.114)) * c_d.a;
-		float bevel = clamp((l_r - l_l) * -0.45 + (l_d - l_u) * -0.45, -0.25, 0.35);
-
-		float edge_alpha = min(min(c_l.a, c_r.a), min(c_u.a, c_d.a));
-		float is_edge = smoothstep(0.65, 0.05, edge_alpha);
-		float luma = dot(col, vec3(0.299, 0.587, 0.114));
-
-		if (luma < 0.09) {
-			col = mix(col, vec3(0.18, 0.22, 0.30), 0.72 * hd_strength);
-			col += vec3(0.62, 0.72, 0.92) * is_edge * 0.45 * hd_strength;
-		} else {
-			col = col * (1.0 + bevel * 0.55 * hd_strength);
-			col += vec3(1.0, 0.92, 0.72) * is_edge * 0.14 * hd_strength;
+		// Sub-pixel xBR / Scale2x diagonal corner smoothing removes chunky square stair-stepping
+		vec4 out_c = c;
+		bool u_eq_d = col_eq(u, d);
+		bool l_eq_r = col_eq(l, r);
+		if (!u_eq_d && !l_eq_r) {
+			if (col_eq(u, l) && !col_eq(c, u)) {
+				float diag = smoothstep(0.62, 0.34, f.x + f.y);
+				out_c = mix(out_c, (u + l) * 0.5, diag * hd_strength);
+			}
+			if (col_eq(u, r) && !col_eq(c, u)) {
+				float diag = smoothstep(0.62, 0.34, (1.0 - f.x) + f.y);
+				out_c = mix(out_c, (u + r) * 0.5, diag * hd_strength);
+			}
+			if (col_eq(d, l) && !col_eq(c, d)) {
+				float diag = smoothstep(0.62, 0.34, f.x + (1.0 - f.y));
+				out_c = mix(out_c, (d + l) * 0.5, diag * hd_strength);
+			}
+			if (col_eq(d, r) && !col_eq(c, d)) {
+				float diag = smoothstep(0.62, 0.34, (1.0 - f.x) + (1.0 - f.y));
+				out_c = mix(out_c, (d + r) * 0.5, diag * hd_strength);
+			}
 		}
 
-		COLOR = vec4(clamp(col, vec3(0.0), vec3(1.25)), c.a) * v_modulate;
+		if (out_c.a < 0.08) {
+			// Soft ambient drop shadow behind icon silhouette
+			vec4 s_u = sample_cell(TEXTURE, tc + vec2(0.0, -1.0), tsize);
+			vec4 s_l = sample_cell(TEXTURE, tc + vec2(-1.0, 0.0), tsize);
+			float sh = max(s_u.a, s_l.a) * 0.34 * hd_strength;
+			if (sh > 0.02) {
+				COLOR = vec4(0.0, 0.0, 0.0, sh) * v_modulate;
+			} else {
+				discard;
+			}
+		} else {
+			// Smooth 3D painted bevel lighting + metallic/crystal rim gleam
+			float l_l = dot(l.rgb, vec3(0.299, 0.587, 0.114)) * l.a;
+			float l_r = dot(r.rgb, vec3(0.299, 0.587, 0.114)) * r.a;
+			float l_u = dot(u.rgb, vec3(0.299, 0.587, 0.114)) * u.a;
+			float l_d = dot(d.rgb, vec3(0.299, 0.587, 0.114)) * d.a;
+			float bevel = clamp((l_r - l_l) * -0.45 + (l_d - l_u) * -0.45, -0.22, 0.34);
+
+			float edge_alpha = min(min(l.a, r.a), min(u.a, d.a));
+			float is_edge = smoothstep(0.65, 0.05, edge_alpha);
+			float luma = dot(out_c.rgb, vec3(0.299, 0.587, 0.114));
+
+			vec3 col = out_c.rgb;
+			if (luma < 0.09) {
+				// Upgrade pure-black silhouettes (Org Chart icons, iron frames) to burnished steel with silver rim
+				col = mix(col, vec3(0.20, 0.25, 0.34), 0.78 * hd_strength);
+				col += vec3(0.66, 0.76, 0.94) * is_edge * 0.48 * hd_strength;
+			} else {
+				col = col * (1.0 + bevel * 0.52 * hd_strength);
+				// Subtle top-left painted specular curve inside each texel
+				float gloss = smoothstep(0.95, 0.10, length(f - vec2(0.28, 0.24))) * 0.10 * hd_strength;
+				col += vec3(1.0, 0.95, 0.84) * (is_edge * 0.14 + gloss);
+			}
+
+			COLOR = vec4(clamp(col, vec3(0.0), vec3(1.28)), out_c.a) * v_modulate;
+		}
 	}
 }
 """
@@ -347,7 +392,14 @@ static func enhance_ui_subtree(root: Node, enabled: bool) -> void:
 						elif not enabled and tr.has_meta("hd_orig_tex"):
 							tr.texture = tr.get_meta("hd_orig_tex")
 							tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-					elif tr.texture.get_width() <= 160 and tr.texture.get_height() <= 160:
+					elif tr.texture.get_width() > 64 or tr.texture.get_height() > 64:
+						if enabled:
+							tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+							if tr.material == icon_mat:
+								tr.material = null
+						elif tr.material == icon_mat:
+							tr.material = null
+					elif tr.texture.get_width() <= 64 and tr.texture.get_height() <= 64:
 						if enabled:
 							if tr.material == null:
 								tr.material = icon_mat
@@ -370,7 +422,14 @@ static func enhance_ui_subtree(root: Node, enabled: bool) -> void:
 						elif not enabled and tb.has_meta("hd_orig_tex"):
 							tb.texture_normal = tb.get_meta("hd_orig_tex")
 							tb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-					elif tb.texture_normal.get_width() <= 128 and tb.texture_normal.get_height() <= 128:
+					elif tb.texture_normal.get_width() > 64 or tb.texture_normal.get_height() > 64:
+						if enabled:
+							tb.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+							if tb.material == icon_mat:
+								tb.material = null
+						elif tb.material == icon_mat:
+							tb.material = null
+					elif tb.texture_normal.get_width() <= 64 and tb.texture_normal.get_height() <= 64:
 						if enabled:
 							if tb.material == null:
 								tb.material = icon_mat

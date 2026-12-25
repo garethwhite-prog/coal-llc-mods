@@ -6,10 +6,14 @@ func _profession_effect(data: Dictionary) -> Dictionary:
 		for stat in ["sword_damage", "sword_speed", "sword_range"]:
 			if not Gvars.passives.has_meta(stat):
 				Gvars.passives.set_meta(stat, 0.0)
-			Gvars.passives.set(stat, Gvars.passives.get_meta(stat))
 
 	if data.has("inventory_starters"):
-		var sword_res = load("res://mods-unpacked/gareth-knight_class_mod/items/KnightSword_01_shoddy.tres")
+		var sword_res = null
+		var mod_node = Engine.get_main_loop().root.get_node_or_null("ModLoader/gareth-knight_class_mod")
+		if mod_node and ("starter_weapon" in mod_node) and mod_node.starter_weapon:
+			sword_res = mod_node.starter_weapon
+		elif ResourceLoader.exists("res://mods-unpacked/gareth-knight_class_mod/items/KnightSword_01_shoddy.tres"):
+			sword_res = load("res://mods-unpacked/gareth-knight_class_mod/items/KnightSword_01_shoddy.tres")
 		if sword_res:
 			data["inventory_starters"] = [{
 				"item": sword_res,

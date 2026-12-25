@@ -148,7 +148,7 @@ static func _apply_main_menu(menu: Node, enable_hd: bool, mote_tex: Texture2D) -
 			pill.add_theme_stylebox_override("panel", sb)
 
 			var lbl := Label.new()
-			lbl.text = "REMASTERED HD EDITION  •  ENHANCED BY GARETH WHITE"
+			lbl.text = "COAL LLC 2.0  •  HD REMASTER & NEXT-GEN ENGINE"
 			lbl.add_theme_font_size_override("font_size", 13)
 			lbl.add_theme_color_override("font_color", Color(0.98, 0.86, 0.52, 1.0))
 			pill.add_child(lbl)

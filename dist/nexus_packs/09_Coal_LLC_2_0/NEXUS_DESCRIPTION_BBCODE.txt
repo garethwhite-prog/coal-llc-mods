@@ -1,0 +1,46 @@
+[size=5][b]Coal LLC 2.0 - HD Remaster, 144 FPS Engine & Controller Edition[/b][/size]
+A [b]100% standalone[/b] next-generation engine, complete HD graphics & icon remaster, 32GB High-RAM performance booster, and full twin-stick controller / Steam Deck overhaul for Coal LLC — with [b]zero required dependencies[/b] and [b]zero conflicts[/b] with any other Coal LLC mod pack.
+
+[size=3][b]What's Included (3 Flagship Mods)[/b][/size]
+[list]
+[*] [b]gareth-visual_overhaul_mod[/b] (v3.0.0) - [b]Complete Coal LLC 2.0 HD Remaster & Vulkan GPU Overhaul[/b]:
+  [list]
+  [*] [b]ALL Icons & Art Remastered[/b]: Brand-new 256x256 Forged-Gold Weapon Class / Profession Emblems (all 21 vanilla classes), 128x128 Faceted Crystalline Gems & Metallic Ores (all 15 minerals + Cash), and 640x360 Painted Coal LLC 2.0 World Preview Banners (all 7 worlds) matching the remastered alpine surface & glowing subterranean strata.
+  [*] [b]Real-Time GPU xBR HD-2D Icon Upscaler Shader[/b]: Automatically applies sub-pixel diagonal edge smoothing, 3D metallic/crystal bevel lighting, rim gleam, and ambient drop shadows to EVERY remaining equipment, bonus, employee, trophy, and modded icon across the entire game!
+  [*] [b]Forged-Obsidian & Burnished-Gold Global HD UI Theme[/b]: Replaces all flat yellowish panels, buttons, tabs, Org Chart, Equipment Shop, Bonus Shop, and HUD boxes cleanly.
+  [*] [b]Painted HD Worlds & Surface Art[/b]: Nano Banana HD Main Menu, transparent Forged-Iron Coal LLC Logo, Seamless Alpine Sky Panorama, HD Explorer Backpack, HD Miner's Cottage, and HD Coal Depot Shed.
+  [*] [b]Vulkan Forward+ GPU Lighting & Effects[/b]: GPU HD-2D TileMap 3D rock relief & crystalline ore shimmer shader, HDR Bloom & ACES tonemapping, volumetric headlamp cone, hardware PointLight2D, GPU Compute dust motes, explosive blast shockwaves, and high-refresh FPS unlock (fully configurable in [b]Settings -> Graphics[/b]).
+  [/list]
+[*] [b]gareth-hardware_booster_mod[/b] (v2.2.0) - [b]High-RAM 144 FPS Performance Engine[/b]:
+  [list]
+  [*] Verified [b]115-144 FPS[/b] deep into late-game endless runs!
+  [*] [b]32GB High-RAM Predictive Chunk Cache & Resource Pinning[/b]: Automatically detects high-RAM PCs and pre-generates & caches mine chunks in RAM (86%+ cache hit rate).
+  [*] Multi-core [code]WorkerThreadPool[/code] chunk generation, empty-chunk tile-effect skip, pooled bullet physics & minigun anti-jam watchdog with damage fold-over, 3 Hz QuestPoint polling throttle, batched elemental overlays, O(1) loot drop merging, and frame-budgeted mega-bombs.
+  [/list]
+[*] [b]gareth-controller_support_mod[/b] (v1.0.0) - [b]Full Twin-Stick Controller & Steam Deck Support[/b]:
+  [list]
+  [*] Fixes vanilla's broken world-vs-screen cursor warping bug.
+  [*] Adds Twin-Stick Radial Mining with Smart Block & Ore Aim-Assist, smooth accelerated viewport virtual cursor for menus/shops/Org Chart, full Xbox / PlayStation / Steam Deck glyph prompts, and live [b]Settings -> Controller[/b] tuning.
+  [/list]
+[/list]
+
+[size=3][b]Installation (Vortex or Manual — 100% Standalone)[/b][/size]
+[list=1]
+[*] Install via [b]Vortex[/b] (using Der-Floh's Coal LLC Support extension) or extract [code]mods-unpacked/[/code] directly into your Coal LLC game directory.
+[*] [b]No other mod packs required![/b] Pairs seamlessly with [url=https://www.nexusmods.com/coalllc/mods/36][b]Universal Language Pack (28 Languages)[/b][/url] and all packs in the Gareth Coal LLC Mod Suite without a single file conflict.
+[/list]
+
+[size=3][b]AI Tooling Disclosure (Nexus Mods Policy)[/b][/size]
+AI coding assistants were used during development for GDScript/GLSL shader scaffolding, performance profiling, and build automation, and AI image generation (Nano Banana) was used for painted HD menu/sky/surface/cover artwork. All design, tuning, testing, and integration were directed and verified by the author.
+
+[size=3][b]Complete Gareth Coal LLC Mod Suite[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/coalllc/mods/36][b]Universal Language Pack: 28 World Languages[/b][/url] (Standalone)
+[*][url=https://www.nexusmods.com/coalllc/mods/28][b]Pack 01: Core Framework & Save Suite[/b][/url] (Mod Manager, Multi-Save & Leaderboards)
+[*][url=https://www.nexusmods.com/coalllc/mods/29][b]Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/30][b]Pack 03: Heavy Ordnance, Tanks & Airstrikes[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/31][b]Pack 04: Custom Classes & Professions Expansion[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/32][b]Pack 05: Custom Maps, Biomes & Seismic Hazards[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/33][b]Pack 06: Workforce, Drones & Automation[/b][/url]
+[*][url=https://www.nexusmods.com/coalllc/mods/34][b]Pack 07: Mining QoL & Logistics[/b][/url]
+[/list]

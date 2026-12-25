@@ -1,7 +1,7 @@
 {
     "name":  "custom_classes_mod",
     "namespace":  "gareth",
-    "version_number":  "1.1.0",
+    "version_number": "1.2.0",
     "description":  "Complete 9-Class Suite: Knight, Jedi, Bouncing Demolitionist, Rainbow Sinclairity, Void Siphon, Debt Executioner, Chrono-Industrialist, Gravitational Dreadnought, and Tectonic Fracker.",
     "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
     "dependencies":  [

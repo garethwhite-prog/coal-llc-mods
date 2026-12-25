@@ -1,7 +1,7 @@
 {
     "name":  "knight_class_mod",
     "namespace":  "gareth",
-    "version_number":  "1.1.0",
+    "version_number": "1.2.0",
     "description":  "Master of chivalric blade combat. Starts with a Shoddy Sword that sweeps in a 180Â° frontal arc cleaving rock and ore.",
     "website_url":  "https://github.com/garethwhite-prog/coal-llc-mods",
     "dependencies":  [

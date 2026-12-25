@@ -1,0 +1,134 @@
+class_name VisualIconRemaster
+extends RefCounted
+
+const ASSETS := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualAssets.gd")
+
+const ORE_MAP: Dictionary = {
+	"res://resources/Items/Coal.tres": "ores/ore_coal.png",
+	"res://resources/Items/cash.tres": "ores/ore_cash.png",
+	"res://resources/Items/Minerals/Copper.tres": "ores/ore_copper.png",
+	"res://resources/Items/Minerals/Iron.tres": "ores/ore_iron.png",
+	"res://resources/Items/Minerals/Silver.tres": "ores/ore_silver.png",
+	"res://resources/Items/Minerals/Gold.tres": "ores/ore_gold.png",
+	"res://resources/Items/Gems/Sapphire.tres": "ores/ore_sapphire.png",
+	"res://resources/Items/Gems/Emerald.tres": "ores/ore_emerald.png",
+	"res://resources/Items/Gems/Amethyst.tres": "ores/ore_amethyst.png",
+	"res://resources/Items/Gems/Ruby.tres": "ores/ore_ruby.png",
+	"res://resources/Items/Gems/Diamond.tres": "ores/ore_diamond.png",
+	"res://resources/Items/Gems/PinkDiamond.tres": "ores/ore_pinkdiamond.png",
+	"res://resources/Items/Gems/Spinel.tres": "ores/ore_spinel.png",
+	"res://resources/Items/Gems/Uranium.tres": "ores/ore_uranium.png",
+	"res://resources/Items/Gems/Moonstone.tres": "ores/ore_moonstone.png",
+	"res://resources/Items/Gems/Onyx.tres": "ores/ore_onyx.png"
+}
+
+const WORLD_MAP: Dictionary = {
+	"standard": "worlds/world_standard.jpg",
+	"funnel": "worlds/world_funnel.jpg",
+	"tight funnel": "worlds/world_tight_funnel.jpg",
+	"sky mine": "worlds/world_sky_mine.jpg",
+	"sparse": "worlds/world_sparse.jpg",
+	"shallow": "worlds/world_shallow.jpg",
+	"sparse sky mine": "worlds/world_sky_mine_sparse.jpg",
+	"sky mine sparse": "worlds/world_sky_mine_sparse.jpg"
+}
+
+const CLASS_MAP: Dictionary = {
+	"internship": "classes/class_internship.png",
+	"shaman": "classes/class_shaman.png",
+	"gunslinger": "classes/class_gunslinger.png",
+	"wizard": "classes/class_wizard.png",
+	"barbarian": "classes/class_barbarian.png",
+	"lone ranger": "classes/class_lone_ranger.png",
+	"demolitionist": "classes/class_demolitionist.png",
+	"waterbender": "classes/class_waterbender.png",
+	"maverick": "classes/class_maverick.png",
+	"lumberjack": "classes/class_lumberjack.png",
+	"destructor": "classes/class_destructor.png",
+	"mule": "classes/class_mule.png",
+	"generalist": "classes/class_generalist.png",
+	"assassin": "classes/class_assassin.png",
+	"firestarter": "classes/class_firestarter.png",
+	"tanker": "classes/class_tanker.png",
+	"orbist": "classes/class_orbist.png",
+	"ultimate destructor": "classes/class_ultimate_destructor.png",
+	"martial artist": "classes/class_martial_artist.png",
+	"shotgunner": "classes/class_shotgunner.png",
+	"generalist+": "classes/class_generalist_plus.png",
+	"generalist plus": "classes/class_generalist_plus.png"
+}
+
+static var _orig_ore_tex: Dictionary = {}
+static var _orig_world_tex: Dictionary = {}
+static var _orig_class_tex: Dictionary = {}
+
+static func apply_all(enabled: bool) -> void:
+	_apply_ores(enabled)
+	_apply_worlds(enabled)
+	_apply_classes(enabled)
+
+static func _apply_ores(enabled: bool) -> void:
+	for res_path in ORE_MAP.keys():
+		if not ResourceLoader.exists(res_path):
+			continue
+		var item = load(res_path)
+		if not item or not ("itemTexture" in item):
+			continue
+		if not _orig_ore_tex.has(res_path):
+			_orig_ore_tex[res_path] = item.itemTexture
+		if enabled:
+			var hd_tex: Texture2D = ASSETS.get_texture(str(ORE_MAP[res_path]))
+			if hd_tex != null:
+				item.itemTexture = hd_tex
+		else:
+			item.itemTexture = _orig_ore_tex[res_path]
+
+static func _apply_worlds(enabled: bool) -> void:
+	if not Gvars or not ("level_manager" in Gvars) or not Gvars.level_manager:
+		return
+	var lm = Gvars.level_manager
+	if not ("all_levels" in lm) or not (lm.all_levels is Dictionary):
+		return
+	for lvl_key in lm.all_levels.keys():
+		var entry = lm.all_levels[lvl_key]
+		if not (entry is Dictionary) or not entry.has("level"):
+			continue
+		var gl = entry["level"]
+		if not gl or not ("level_name" in gl) or not ("level_image" in gl):
+			continue
+		var lname: String = str(gl.level_name).strip_edges().to_lower()
+		if not WORLD_MAP.has(lname):
+			continue
+		if not _orig_world_tex.has(lvl_key):
+			_orig_world_tex[lvl_key] = gl.level_image
+		if enabled:
+			var hd_tex: Texture2D = ASSETS.get_texture(str(WORLD_MAP[lname]))
+			if hd_tex != null:
+				gl.level_image = hd_tex
+		else:
+			gl.level_image = _orig_world_tex[lvl_key]
+
+static func _apply_classes(enabled: bool) -> void:
+	if not Gvars or not ("profession_manager" in Gvars) or not Gvars.profession_manager:
+		return
+	var pm = Gvars.profession_manager
+	if not ("all_professions" in pm) or not (pm.all_professions is Dictionary):
+		return
+	for p_key in pm.all_professions.keys():
+		var entry = pm.all_professions[p_key]
+		if not (entry is Dictionary) or not entry.has("profession"):
+			continue
+		var prof = entry["profession"]
+		if not prof or not ("profession_name" in prof) or not ("image" in prof):
+			continue
+		var pname: String = str(prof.profession_name).strip_edges().to_lower()
+		if not CLASS_MAP.has(pname):
+			continue
+		if not _orig_class_tex.has(p_key):
+			_orig_class_tex[p_key] = prof.image
+		if enabled:
+			var hd_tex: Texture2D = ASSETS.get_texture(str(CLASS_MAP[pname]))
+			if hd_tex != null:
+				prof.image = hd_tex
+		else:
+			prof.image = _orig_class_tex[p_key]

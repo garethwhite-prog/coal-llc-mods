@@ -4,6 +4,7 @@ const CFG := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/Vis
 const ASSETS := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualAssets.gd")
 const MENU_FX := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualMenuOverhaul.gd")
 const UI_THEME := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualUITheme.gd")
+const ICON_REMASTER := preload("res://mods-unpacked/gareth-visual_overhaul_mod/helpers/VisualIconRemaster.gd")
 
 const POST_SHADER_CODE := """
 shader_type canvas_item;
@@ -290,7 +291,9 @@ func _on_bomb_explode(pos, radius, _damage = 0.0) -> void:
 func apply_settings() -> void:
 	CFG.ensure_loaded()
 	var want_ui: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_ui_enabled
+	var want_art: bool = (CFG.preset != CFG.PRESET_VANILLA_OFF) and CFG.hd_art_enabled
 	UI_THEME.apply_global_theme(want_ui)
+	ICON_REMASTER.apply_all(want_art)
 	_apply_fps_and_vsync()
 	_apply_world_environment()
 	_apply_shader_uniforms()
@@ -548,9 +551,14 @@ func _process(delta: float) -> void:
 	# Periodic lightweight pass (1.2s) to style dynamically spawned shop cards, tooltips & popups
 	if CFG.preset != CFG.PRESET_VANILLA_OFF and CFG.hd_ui_enabled and is_instance_valid(_tracked_scene):
 		_ui_scan_timer += delta
-		if _ui_scan_timer >= 1.2:
+		if _ui_scan_timer >= 0.45:
 			_ui_scan_timer = 0.0
 			UI_THEME.enhance_ui_subtree(_tracked_scene, true)
+			# Hide MainMenu subtitle pill whenever ProfessionSelect / LevelSelect / submenus cover MainMenuScreen
+			var badge = _tracked_scene.get_node_or_null("RemasteredTitleSubtitle")
+			var mms = _tracked_scene.get_node_or_null("MainMenuScreen")
+			if is_instance_valid(badge) and is_instance_valid(mms):
+				badge.visible = CFG.hd_art_enabled and mms.visible
 
 	if CFG.preset == CFG.PRESET_VANILLA_OFF:
 		return

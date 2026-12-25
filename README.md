@@ -8,31 +8,34 @@
 
 [![Godot 4.4.1](https://img.shields.io/badge/Godot-4.4.1-478CBF?style=for-the-badge&logo=godotengine&logoColor=white)](https://godotengine.org/)
 [![ModLoader 7.0.1](https://img.shields.io/badge/ModLoader-7.0.1-F59E0B?style=for-the-badge)](https://github.com/GodotModding/godot-mod-loader)
-[![Nexus Mods Suite](https://img.shields.io/badge/Nexus_Mods-7_Official_Packs-DA8E35?style=for-the-badge)](https://www.nexusmods.com/games/coalllc/mods)
+[![Nexus Mods Suite](https://img.shields.io/badge/Nexus_Mods-9_Official_Packs-DA8E35?style=for-the-badge)](https://www.nexusmods.com/games/coalllc/mods)
 [![Wiki & Guide](https://img.shields.io/badge/Docs-Full_Mod_Wiki-10B981?style=for-the-badge)](docs/WIKI.md)
 
-[Browse the Full Wiki](docs/WIKI.md) • [Performance Engine v2.0](#-hardware-multi-thread--performance-engine-v20) • [7 Official Nexus Packs](#-the-7-official-nexus-mod-packs) • [Install Guide](#-installation) • [Modding Contracts](#-core-engine-modding-contracts)
+[Browse the Full Wiki](docs/WIKI.md) • [Coal LLC 2.0 (#37)](#-coal-llc-20--hd-remaster-144-fps-engine--controller-nexus-37) • [9 Official Nexus Packs](#-the-official-nexus-mod-packs) • [Install Guide](#-installation) • [Modding Contracts](#-core-engine-modding-contracts)
 
 </div>
 
 ---
 
-## ⚡ Hardware Multi-Thread & High-RAM Engine v2.2 + GPU Visual Overhaul
+## 🔥 Coal LLC 2.0 — HD Remaster, 144 FPS Engine & Controller (Nexus #37)
 
-*Coal LLC* runs GDScript, SceneTree queries, TileMap generation, and 2D physics on a single main thread while leaving dedicated GPUs and system RAM nearly idle. **`gareth-hardware_booster_mod` v2.2.0** and **`gareth-visual_overhaul_mod` v1.0.0** (both in Pack 07) completely transform both performance and visual fidelity:
+[![Coal LLC 2.0](docs/media/coal_llc_2_0.jpg)](https://www.nexusmods.com/coalllc/mods/37)
 
-- **32 GB High-RAM Predictive Chunk Cache & Resource Pinning (v2.2.0)**: Auto-detects `>= 12 GB` RAM to pin core `.tres`/`.tscn`/mineral resources permanently in memory, predictively pre-generate subterranean chunks ahead of the miner on background `WorkerThreadPool` threads (with task-handle reaping), drain 2 chunks/tick, and write non-spammy 30s `[PerfTelemetry]` summaries + `[PerfSpike]` diagnostics to `godot.log`.
+**[Coal LLC 2.0 (Nexus #37)](https://www.nexusmods.com/coalllc/mods/37)** is a **100% standalone** next-generation remaster, performance engine, and twin-stick controller edition with **zero dependencies** and **zero file conflicts** with any other pack:
 
-- **Stratum-Indexed Multi-Core Chunk Generation (`WorkerThreadPool`)**: Pre-indexes `GENERATIVE_TILES` by stratum (~12× fewer iterations per tile) and evaluates `FastNoiseLite.get_noise_3d()` in parallel across all logical CPU threads.
-- **Late-Game Hot-Path & Minigun Fixes (v2.1.0)**: Skips empty chunks in `apply_tile_effects()`, caps and pools `Bullet` nodes (sleeping idle bullets off physics ticks), prevents high-fire-rate miniguns from jamming (`cooldown_time` clamp with damage fold-over + watchdog), and throttles `QuestPoint` inventory polling from 60 Hz to 3 Hz.
-- **Batched Overlays, O(1) Loot Merging & Mega-Bombs**: Replaces per-tile Wet/Poison/Fire sprites with single-draw chunk overlays, merges stacked loot with physics sleep, removes dropped ore from `"chunkloaders"`, and budgets mega-bombs (`radius > 20`) across ticks.
-- **Coal LLC Remastered — HD Graphics & Vulkan GPU Overhaul (`gareth-visual_overhaul_mod` v2.0.0)**: Transforms vanilla visuals with Nano Banana HD painted Main Menu & Forged-Iron Crystal Logo, seamless HD alpine sky panorama, real-time GPU HD-2D TileMap 3D bevel relief & crystalline ore shimmer shader, Forward+ HDR Bloom & ACES filmic tonemapping (in-mine world-only, crisp menus & HUD), depth-reactive subterranean lighting & volumetric headlamp flashlight cone, hardware `PointLight2D`, GPU Compute motes/embers/starlight, blast shockwaves, and high-refresh FPS unlock (60–240/Unlimited + VSync) via **Settings → Graphics**.
+- **Complete HD Graphics, All Icons & Worlds Remaster (`gareth-visual_overhaul_mod` v3.0.0)**:
+  - **21 HD 256×256 Weapon Class / Profession Emblems**, **16 HD 128×128 Faceted Gems, Metallic Ores & Cash**, and **7 HD 640×360 Painted Coal LLC 2.0 World Preview Banners** matching the remastered twilight alpine surface & glowing subterranean strata.
+  - **Real-Time GPU xBR HD-2D Icon Upscaler Shader**: Sub-pixel diagonal corner smoothing, 3D metallic/crystal bevel lighting, rim gleam, and drop shadows applied automatically to EVERY remaining weapon, bonus, employee, trophy, and modded icon!
+  - **Forged-Obsidian & Burnished-Gold Global HD UI Theme** replacing all flat cream/yellow panels, buttons, tabs, shops, Org Chart, and HUD boxes.
+  - **Nano Banana HD Art & Vulkan Forward+ GPU FX**: HD Main Menu, Forged-Iron Logo, Seamless Alpine Sky Panorama, HD Explorer Backpack, HD Miner's Cottage, HD Coal Depot, GPU TileMap 3D rock relief & crystalline ore shimmer, HDR Bloom & ACES tonemapping, volumetric headlamp cone, hardware `PointLight2D`, GPU Compute particles, blast shockwaves, and high-refresh FPS unlock (**Settings → Graphics**).
+- **Hardware Multi-Thread & 32 GB High-RAM Engine (`gareth-hardware_booster_mod` v2.2.0)**: Verified **115–144 FPS** late-game via 32 GB High-RAM predictive chunk caching (`86%+` hit rate) & resource pinning, multi-core `WorkerThreadPool` chunk generation, empty-chunk skip, pooled bullets & minigun anti-jam watchdog, 3 Hz QuestPoint polling, batched elemental overlays, O(1) loot merging, and frame-budgeted mega-bombs.
+- **Full Twin-Stick Controller & Steam Deck Support (`gareth-controller_support_mod` v1.0.0)**: Fixes vanilla's broken cursor warping bug, adds Twin-Stick Radial Mining with Smart Block & Ore Aim-Assist, smooth viewport menu cursor, and Xbox/PS/Steam Deck prompts (**Settings → Controller**).
 
 ---
 
-## 📦 The 7 Official Nexus Mod Packs
+## 📦 The Official Nexus Mod Packs
 
-All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All-In-One zips or individual Vortex optional files). Install **Pack 01** first as the shared framework.
+All 60+ mods are organized into **9 modular Nexus Mods packs** (available as Vortex-ready All-In-One zips with zero cross-pack file overlap). **Coal LLC 2.0 (#37)**, **Universal Language Pack (#36)**, and **Pack 04 v1.4.0 (#31)** all work 100% standalone!
 
 <table>
   <tr>
@@ -63,8 +66,8 @@ All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All
       <a href="https://www.nexusmods.com/coalllc/mods/31">
         <img src="docs/media/pack_04_custom_classes.jpg" alt="Pack 04: Custom Classes & Professions Expansion" />
       </a>
-      <h3><a href="https://www.nexusmods.com/coalllc/mods/31">Pack 04 — Custom Classes &amp; Professions</a></h3>
-      <p><b>9+ mods:</b> Knight, Jedi, Bouncing Demolitionist, Rainbow Sinclairity, Void Siphon, Debt Executioner, Chrono-Industrialist, Gravitational Dreadnought, Tectonic Fracker, and Martial Legends (with non-colliding fallback suite).</p>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/31">Pack 04 — Custom Classes &amp; Professions (v1.4.0)</a></h3>
+      <p><b>10 mods (100% Standalone!):</b> Knight, full 15-tier Jedi, Bouncing Demolitionist, Rainbow Sinclairity, Void Siphon, Debt Executioner, Chrono-Industrialist, Gravitational Dreadnought, Tectonic Fracker, and Martial Legends — now with self-contained passive &amp; save/load hooks (fixes standalone pause/movement bug) and zip-safe textures.</p>
     </td>
   </tr>
   <tr>
@@ -88,9 +91,9 @@ All 60+ mods are organized into **7 modular Nexus Mods packs** (available as All
       <a href="https://www.nexusmods.com/coalllc/mods/34">
         <img src="docs/media/pack_07_qol_performance.jpg" alt="Pack 07: Mining QoL, Logistics & Performance" width="60%" />
       </a>
-      <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL, Logistics &amp; Performance</a></h3>
-      <p><b>13 mods:</b> Hardware Multi-Thread &amp; High-RAM Booster v2.2, Coal LLC Remastered HD Graphics &amp; GPU Overhaul v2.5, Full Twin-Stick Controller &amp; Steam Deck Support v1.0, Emergency Ore Deposit v1.2 (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
-      <p><b>+ Standalone Pack 08 (<a href="https://www.nexusmods.com/coalllc/mods/36">Nexus #36</a>):</b> <b>Universal Language Pack (28 Languages)</b> — Live translation switcher, 400+ compositional item translations, automatic Unicode CJK/Cyrillic/Arabic/Hindi font fallbacks, and open community JSON overrides.</p>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL &amp; Logistics (v2.7.0)</a></h3>
+      <p><b>10 mods:</b> Streamlined pure QoL &amp; Logistics pack (zero conflict with Coal LLC 2.0): Emergency Ore Deposit v1.2 (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
+      <p><b>+ Standalone Flagships:</b> <a href="https://www.nexusmods.com/coalllc/mods/37"><b>Coal LLC 2.0 (Nexus #37)</b></a> (All HD Icons/Worlds/UI, 144 FPS High-RAM Engine &amp; Controller Support) &amp; <a href="https://www.nexusmods.com/coalllc/mods/36"><b>Universal Language Pack (Nexus #36)</b></a> (28 World Languages).</p>
     </td>
   </tr>
 </table>
