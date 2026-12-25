@@ -240,7 +240,7 @@ func _connect_bus_signals() -> void:
 		if not Bus.is_connected("BombExplode", _on_bomb_explode):
 			Bus.connect("BombExplode", _on_bomb_explode)
 
-func _on_bomb_explode(pos, radius) -> void:
+func _on_bomb_explode(pos, radius, _damage = 0.0) -> void:
 	if CFG.preset == CFG.PRESET_VANILLA_OFF or not CFG.shockwaves_enabled:
 		return
 	if not is_instance_valid(_tracked_mine):
