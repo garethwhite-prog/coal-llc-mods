@@ -148,7 +148,7 @@ static func _apply_main_menu(menu: Node, enable_hd: bool, mote_tex: Texture2D) -
 			pill.add_theme_stylebox_override("panel", sb)
 
 			var lbl := Label.new()
-			lbl.text = "COAL LLC 2.0  •  HD REMASTER & NEXT-GEN ENGINE"
+			lbl.text = "COAL LLC 2.0  •  NEXT-GEN SEQUEL EDITION"
 			lbl.add_theme_font_size_override("font_size", 13)
 			lbl.add_theme_color_override("font_color", Color(0.98, 0.86, 0.52, 1.0))
 			pill.add_child(lbl)
@@ -237,26 +237,35 @@ static func apply_mine_sky_panorama(mine: Node) -> void:
 		if not is_instance_valid(hd_layer):
 			hd_layer = Parallax2D.new()
 			hd_layer.name = "RemasteredHDSkyParallax"
-			hd_layer.scroll_scale = Vector2(0.12, 0.08)
+			# Lock vertical scroll to 1.0 (matching vanilla Bg7-sky) so painted horizon stays 100% flush with y=0 grass on all maps!
+			hd_layer.scroll_scale = Vector2(0.12, 1.0)
 			hd_layer.repeat_size = Vector2(2048.0, 0.0)
 			hd_layer.repeat_times = 6
-			hd_layer.z_index = -10
+			hd_layer.z_index = 0
 
 			# Deep sunlit zenith sky cap above the panorama so max zoom-out never shows a dark void
 			var zenith := ColorRect.new()
 			zenith.name = "ZenithSkyCap"
 			zenith.color = Color(0.24, 0.46, 0.74, 1.0)
-			zenith.position = Vector2(-1200.0, -2400.0)
-			zenith.size = Vector2(2400.0, 2100.0)
+			zenith.position = Vector2(-1200.0, -3200.0)
+			zenith.size = Vector2(2400.0, 2600.0)
 			hd_layer.add_child(zenith)
+
+			# Earth apron below horizon so repeating Bg9 blue stone never peeks between y=-30..+40
+			var apron := ColorRect.new()
+			apron.name = "HorizonApron"
+			apron.color = Color(0.13, 0.16, 0.12, 1.0)
+			apron.position = Vector2(-1200.0, -24.0)
+			apron.size = Vector2(2400.0, 110.0)
+			hd_layer.add_child(apron)
 
 			var spr := Sprite2D.new()
 			spr.name = "HDSkySprite"
 			spr.texture = sky_tex
 			spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			spr.centered = true
-			spr.position = Vector2(0.0, -90.0)
-			spr.scale = Vector2(1.0, 1.45)
+			spr.position = Vector2(0.0, -395.0)
+			spr.scale = Vector2(1.0, 1.55)
 			hd_layer.add_child(spr)
 
 			pb.add_child(hd_layer)
@@ -277,6 +286,10 @@ static func apply_mine_sky_panorama(mine: Node) -> void:
 static func _apply_surface_hd_props(mine: Node, enable_hd: bool) -> void:
 	var depot_tex: Texture2D = ASSETS.get_texture("hd_coal_depot.png") if enable_hd else null
 	var cottage_tex: Texture2D = ASSETS.get_texture("hd_miners_cottage.png") if enable_hd else null
+	var caravan_tex: Texture2D = ASSETS.get_texture("props/hd_camper_van.png") if enable_hd else null
+	var dog_tex: Texture2D = ASSETS.get_texture("props/hd_house_dog.png") if enable_hd else null
+	var mush_tex: Texture2D = ASSETS.get_texture("props/hd_house_mushroom.png") if enable_hd else null
+	var tree_tex: Texture2D = ASSETS.get_texture("props/hd_alpine_tree.png") if enable_hd else null
 
 	# Upgrade Stockpile sprite cleanly matching 80x48 world footprint
 	var sp = mine.get_node_or_null("Stockpile")
@@ -323,3 +336,75 @@ static func _apply_surface_hd_props(mine: Node, enable_hd: bool) -> void:
 					s.scale = s.get_meta("hd_orig_scale")
 					s.offset = s.get_meta("hd_orig_offset")
 					s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			elif "EmployeeHouse.png" in rpath or s.has_meta("hd_is_caravan"):
+				_swap_world_prop(s, "hd_is_caravan", caravan_tex, 88.0, -0.06, enable_hd)
+			elif "house_dog.png" in rpath or s.has_meta("hd_is_dog"):
+				_swap_world_prop(s, "hd_is_dog", dog_tex, 58.0, -0.08, enable_hd)
+			elif "house_mushroom.png" in rpath or s.has_meta("hd_is_mush"):
+				_swap_world_prop(s, "hd_is_mush", mush_tex, 78.0, -0.08, enable_hd)
+			elif ("BigTree" in rpath or "simpleTree.png" in rpath or "simpleMediumTree.png" in rpath or s.has_meta("hd_is_tree")) and not ("Dead" in rpath or "Dying" in rpath):
+				_swap_world_prop(s, "hd_is_tree", tree_tex, 64.0, -0.10, enable_hd)
+
+static func _swap_world_prop(s: Sprite2D, tag: String, hd_tex: Texture2D, target_w: float, y_off_ratio: float, enable_hd: bool) -> void:
+	if not s.has_meta(tag):
+		s.set_meta(tag, true)
+		s.set_meta("hd_orig_tex", s.texture)
+		s.set_meta("hd_orig_scale", s.scale)
+		s.set_meta("hd_orig_offset", s.offset)
+	if enable_hd and hd_tex != null:
+		s.texture = hd_tex
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		var sc: float = target_w / float(hd_tex.get_width())
+		s.scale = Vector2(sc, sc)
+		s.offset = Vector2(0.0, float(hd_tex.get_height()) * y_off_ratio)
+	elif not enable_hd and s.has_meta("hd_orig_tex"):
+		s.texture = s.get_meta("hd_orig_tex")
+		s.scale = s.get_meta("hd_orig_scale")
+		s.offset = s.get_meta("hd_orig_offset")
+		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
+static func update_sky_time_of_day(mine: Node, shift_ratio: float, light_tex: Texture2D) -> void:
+	if not is_instance_valid(mine):
+		return
+	var pb = mine.get_node_or_null("ParallaxBackground")
+	if not is_instance_valid(pb):
+		return
+	var hd_layer = pb.get_node_or_null("RemasteredHDSkyParallax")
+	if not is_instance_valid(hd_layer) or not hd_layer.visible:
+		return
+	# shift_ratio: 1.0 (morning start) -> 0.40 (golden hour) -> 0.0 (starlit dusk)
+	var r: float = clampf(shift_ratio, 0.0, 1.0)
+	var sky_mod: Color
+	var zen_col: Color
+	if r >= 0.42:
+		var t1: float = (1.0 - r) / 0.58
+		sky_mod = Color(1.03, 1.02, 1.00).lerp(Color(1.08, 0.92, 0.78), t1)
+		zen_col = Color(0.24, 0.46, 0.74).lerp(Color(0.26, 0.34, 0.62), t1)
+	else:
+		var t2: float = (0.42 - r) / 0.42
+		sky_mod = Color(1.08, 0.92, 0.78).lerp(Color(0.56, 0.60, 0.86), t2)
+		zen_col = Color(0.26, 0.34, 0.62).lerp(Color(0.08, 0.11, 0.24), t2)
+
+	var spr = hd_layer.get_node_or_null("HDSkySprite")
+	if is_instance_valid(spr) and spr is Sprite2D:
+		(spr as Sprite2D).modulate = sky_mod
+	var zen = hd_layer.get_node_or_null("ZenithSkyCap")
+	if is_instance_valid(zen) and zen is ColorRect:
+		(zen as ColorRect).color = zen_col
+
+	# Auto-kindle warm golden evening lanterns on surface Stockpile as dusk approaches!
+	if light_tex != null:
+		var sp = mine.get_node_or_null("Stockpile")
+		if is_instance_valid(sp) and sp is Node2D:
+			var lantern = sp.get_node_or_null("DuskLanternLight")
+			if not is_instance_valid(lantern):
+				lantern = PointLight2D.new()
+				lantern.name = "DuskLanternLight"
+				lantern.texture = light_tex
+				lantern.texture_scale = 1.6
+				lantern.color = Color(1.0, 0.82, 0.46)
+				lantern.blend_mode = Light2D.BLEND_MODE_ADD
+				sp.add_child(lantern)
+			var dusk_amt: float = clampf((0.55 - r) / 0.45, 0.0, 1.0)
+			(lantern as PointLight2D).energy = dusk_amt * 0.55
+			(lantern as PointLight2D).enabled = dusk_amt > 0.04

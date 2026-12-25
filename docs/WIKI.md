@@ -167,14 +167,16 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 ---
 
-## Coal LLC 2.0 — Standalone HD Remaster, 144 FPS Engine & Controller (Nexus #37)
+## Coal LLC 2.0 — Next-Gen Sequel Edition (Nexus #37, v3.0.0)
 
 ![Coal LLC 2.0](media/coal_llc_2_0.jpg)
 
 | Mod ID | Version | Description |
 | :--- | :--- | :--- |
-| `gareth-visual_overhaul_mod` | `v3.0.0` | **Complete Coal LLC 2.0 HD Remaster & Vulkan GPU Overhaul**: 21 HD 256×256 Weapon Class Emblems, 16 HD 128×128 Faceted Gems/Metallic Ores/Cash, 7 HD 640×360 Painted Coal LLC 2.0 World Previews, Real-Time GPU xBR HD-2D Icon Upscaler Shader across ALL remaining weapons/bonuses/employees/modded icons, Forged-Obsidian & Gold Global HD UI Theme, Nano Banana HD Main Menu, Forged-Iron Logo, Seamless Alpine Sky, HD Backpack/Cottage/Depot, GPU TileMap 3D relief & ore shimmer, Vulkan Forward+ HDR Bloom/Lighting/Shockwaves, and FPS unlock (**Settings → Graphics**). |
-| `gareth-hardware_booster_mod` | `v2.2.0` | **Real Godot 4 High-RAM Performance Engine** (`WorkerThreadPool` chunk gen, **32 GB High-RAM predictive background chunk cache & resource pinning**, empty-chunk tile-effect skip, pooled bullets & minigun anti-jam watchdog, throttled quest UI polling, batched effect overlays, O(1) loot merging, physics sleep, frame-budgeted mega-bombs, and 30s `[PerfTelemetry]` logs — verified **115–144 FPS** late-game). |
+| `gareth-industrial_automation_mod` | `v1.0.0` | **Subterranean Industrial Automation**: Permanently redeployable **Mag-Lev Conveyor Belts** (+65% sprint boost & rapid ore propulsion), **Subterranean Blast Furnaces** (2.25× refined cash smelting + 100% automatic Coal Quota credit), **Seismic Thumper Rigs** (automated 4.5-tile rock crushers), and **Quantum Deposit Pylons** (deep-mine teleportation + 35% Purity Bonus). |
+| `gareth-roguelite_directives_mod` | `v1.0.0` | **Roguelite Boardroom Directives & Flash Contracts**: 3-card **Boardroom Corporate Relic Drafts** (12 build-defining synergies including *Molten Overclock*, *Venture Capital Compound Interest*, *Singularity Gravity Harness*, *Geological Resonance*, *Chrono-Shift Charter*, and *Executive Golden Parachute*) plus live mid-shift **HQ Flash Contracts** awarding cash bounties & Passive Upgrade Scrolls. |
+| `gareth-visual_overhaul_mod` | `v4.0.0` | **Complete Living World, RPG Tier-Rarity Arsenal & All-HD Graphics Remaster**: Dynamic Day → Sunset → Starlit Dusk sky & evening surface lanterns, 5 Subterranean Depth Biomes with discovery banners, RPG Tier-Rarity glowing shop cards, all 30 Forged-Gold Weapon Class Emblems (21 vanilla + 9 custom), 7 Hand-Painted Nano Banana World Select Previews, 16 HD Faceted Gems/Ores, GPU xBR HD-2D Icon Shader, Forged-Obsidian & Gold UI Theme, Horizon-Locked Sky, HD Cottage/Depot/Caravan/Doghouse/Mushroom/Alpine Trees/Stopwatch, and Vulkan Forward+ HDR Bloom/Lighting/Shockwaves (**Settings → Graphics**). |
+| `gareth-hardware_booster_mod` | `v3.0.0` | **Real Godot 4 High-RAM 144 FPS Engine + `F3` Telemetry Overlay** (`WorkerThreadPool` chunk gen, 32 GB High-RAM predictive chunk cache & resource pinning, adaptive frame-time governor, empty-chunk skip, pooled bullets & minigun anti-jam watchdog, batched overlays, O(1) loot merging, mega-bombs, and toggleable `F3` Live Engine Telemetry HUD). |
 | `gareth-controller_support_mod` | `v1.0.0` | **Full Twin-Stick Controller & Steam Deck Support**: Fixes vanilla's world-vs-screen cursor teleport bug, adds Twin-Stick Radial Mining with Smart Block & Ore Aim-Assist, smooth accelerated menu virtual cursor, Xbox/PS/Steam Deck prompts, and live **Settings → Controller** tuning. |
 
 ---

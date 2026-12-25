@@ -55,7 +55,17 @@ const CLASS_MAP: Dictionary = {
 	"martial artist": "classes/class_martial_artist.png",
 	"shotgunner": "classes/class_shotgunner.png",
 	"generalist+": "classes/class_generalist_plus.png",
-	"generalist plus": "classes/class_generalist_plus.png"
+	"generalist plus": "classes/class_generalist_plus.png",
+	"knight": "classes/class_knight.png",
+	"jedi": "classes/class_jedi.png",
+	"bouncing demolitionist": "classes/class_bouncing_demolitionist.png",
+	"rainbow sinclairity": "classes/class_rainbow_sinclairity.png",
+	"void siphon": "classes/class_void_siphon.png",
+	"debt executioner": "classes/class_debt_executioner.png",
+	"chrono-industrialist": "classes/class_chrono_industrialist.png",
+	"chrono industrialist": "classes/class_chrono_industrialist.png",
+	"gravitational dreadnought": "classes/class_gravitational_dreadnought.png",
+	"tectonic fracker": "classes/class_tectonic_fracker.png"
 }
 
 static var _orig_ore_tex: Dictionary = {}

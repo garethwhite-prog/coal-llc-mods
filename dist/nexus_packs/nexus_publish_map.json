@@ -349,7 +349,7 @@
                               },
     "gareth-hardware_booster_mod":  {
                                         "pack":  "09_Coal_LLC_2_0",
-                                        "version":  "2.2.0",
+                                        "version":  "3.0.0",
                                         "nexus_mod_id":  37,
                                         "nexus_file_id":  0
                                     },
@@ -361,7 +361,7 @@
                                   },
     "gareth-visual_overhaul_mod":  {
                                        "pack":  "09_Coal_LLC_2_0",
-                                       "version":  "3.1.0",
+                                       "version":  "4.0.0",
                                        "nexus_mod_id":  37,
                                        "nexus_file_id":  0
                                    },
@@ -382,5 +382,17 @@
                                   "version":  "1.3.0",
                                   "nexus_mod_id":  31,
                                   "nexus_file_id":  0
-                              }
+                              },
+    "gareth-industrial_automation_mod":  {
+                                             "pack":  "09_Coal_LLC_2_0",
+                                             "version":  "1.0.0",
+                                             "nexus_mod_id":  37,
+                                             "nexus_file_id":  0
+                                         },
+    "gareth-roguelite_directives_mod":  {
+                                            "pack":  "09_Coal_LLC_2_0",
+                                            "version":  "1.0.0",
+                                            "nexus_mod_id":  37,
+                                            "nexus_file_id":  0
+                                        }
 }

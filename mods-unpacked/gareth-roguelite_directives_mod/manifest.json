@@ -1,0 +1,18 @@
+{
+  "name": "roguelite_directives_mod",
+  "namespace": "gareth",
+  "version_number": "1.0.0",
+  "description": "Next-Gen Roguelite Progression: Boardroom 3-Card Corporate Relic Drafts with build-defining synergies (smelting overclocks, gravity wells, compound interest, seismic resonance) plus live mid-shift HQ Flash Contracts!",
+  "website_url": "https://www.nexusmods.com/coalllc/mods/37",
+  "dependencies": [],
+  "extra": {
+    "godot": {
+      "display_name": "Coal LLC 2.0 - Roguelite Directives & Flash Contracts",
+      "category": "Progression & Upgrades",
+      "authors": ["Gareth White"],
+      "tags": ["roguelite", "relics", "contracts", "progression", "sequel"],
+      "compatible_mod_loader_version": ["7.0.1"],
+      "compatible_game_version": ["1.4.1.1"]
+    }
+  }
+}

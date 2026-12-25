@@ -121,6 +121,51 @@ static var _hd_frame_textures: Dictionary = {}
 static var _hd_icon_mat: ShaderMaterial = null
 static var _hd_panel_sb: StyleBoxFlat = null
 static var _hd_card_sb: StyleBoxFlat = null
+static var _rarity_sbs: Array = []
+
+static func _ensure_rarity_boxes() -> void:
+	if not _rarity_sbs.is_empty():
+		return
+	var configs: Array = [
+		[Color(0.11, 0.13, 0.19, 0.96), Color(0.64, 0.50, 0.30, 0.88), Color(0.0, 0.0, 0.0, 0.0), 0],          # 0: Common / Bronze
+		[Color(0.09, 0.15, 0.24, 0.96), Color(0.26, 0.72, 0.96, 0.92), Color(0.20, 0.65, 0.98, 0.18), 4],      # 1: Rare / Sapphire-Emerald
+		[Color(0.14, 0.11, 0.24, 0.96), Color(0.74, 0.42, 0.98, 0.94), Color(0.68, 0.34, 0.96, 0.22), 5],      # 2: Epic / Amethyst-Gold
+		[Color(0.20, 0.10, 0.16, 0.97), Color(0.98, 0.34, 0.52, 0.96), Color(0.98, 0.28, 0.46, 0.26), 6],      # 3: Legendary / Ruby-Diamond
+		[Color(0.10, 0.19, 0.14, 0.97), Color(0.38, 0.96, 0.48, 0.96), Color(0.32, 0.95, 0.44, 0.28), 7],      # 4: Mythic / Spinel-Uranium-Moonstone
+		[Color(0.18, 0.15, 0.09, 0.98), Color(1.00, 0.84, 0.36, 1.00), Color(1.00, 0.78, 0.24, 0.34), 9]       # 5: Celestial / Onyx / Beyond-Onyx / Industrial
+	]
+	for cfg in configs:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = cfg[0]
+		sb.border_color = cfg[1]
+		sb.set_border_width_all(2)
+		sb.set_corner_radius_all(7)
+		if int(cfg[3]) > 0:
+			sb.shadow_color = cfg[2]
+			sb.shadow_size = int(cfg[3])
+		sb.content_margin_left = 6.0
+		sb.content_margin_right = 6.0
+		sb.content_margin_top = 6.0
+		sb.content_margin_bottom = 6.0
+		_rarity_sbs.append(sb)
+
+static func _classify_item_rarity(item: Resource) -> int:
+	if item == null:
+		return 0
+	var nm: String = str(item.get("itemName") if "itemName" in item else "").to_lower()
+	var itype: String = str(item.get("itemType") if "itemType" in item else "").to_lower()
+	var price: float = float(item.get("itemBuyPrice") if "itemBuyPrice" in item else 0.0)
+	if itype == "industrial_rig" or "onyx" in nm or "omnium" in nm or "void" in nm or "celestial" in nm or "quantum" in nm or price >= 1.0e18:
+		return 5
+	if "uranium" in nm or "moonstone" in nm or "spinel" in nm or "nuke" in nm or "hydrogen" in nm or "neutron" in nm or "furnace" in nm or price >= 5.0e7:
+		return 4
+	if "ruby" in nm or "diamond" in nm or "thumper" in nm or price >= 2.0e5:
+		return 3
+	if "amethyst" in nm or "gold" in nm or "conveyor" in nm or price >= 1.5e4:
+		return 2
+	if "sapphire" in nm or "emerald" in nm or "silver" in nm or price >= 1200.0:
+		return 1
+	return 0
 
 static func _make_9slice_frame(fill_top: Color, fill_bot: Color, border_outer: Color, border_inner: Color) -> ImageTexture:
 	var sz: int = 64
@@ -341,8 +386,10 @@ static func enhance_ui_subtree(root: Node, enabled: bool) -> void:
 	if not is_instance_valid(root):
 		return
 	_ensure_hd_resources()
+	_ensure_rarity_boxes()
 	var icon_mat: ShaderMaterial = get_hd_icon_material()
 	var backpack_tex: Texture2D = ASSETS.get_texture("hd_backpack.png") if enabled else null
+	var watch_tex: Texture2D = ASSETS.get_texture("props/hd_stopwatch_face.png") if enabled else null
 
 	var stack: Array = [root]
 	var visited: int = 0
@@ -358,6 +405,14 @@ static func enhance_ui_subtree(root: Node, enabled: bool) -> void:
 
 		if n is Control:
 			var ctrl := n as Control
+			# Apply RPG Mineral Tier-Rarity glowing card frames to ShopItemCard panels!
+			if ctrl is PanelContainer and ("item" in ctrl) and ctrl.get("item") != null:
+				var pc := ctrl as PanelContainer
+				if enabled:
+					var tier_idx: int = _classify_item_rarity(ctrl.get("item"))
+					pc.add_theme_stylebox_override("panel", _rarity_sbs[tier_idx])
+				else:
+					pc.remove_theme_stylebox_override("panel")
 			# Brighten pure-black unpurchased Org Chart silhouettes (EmployeeNode) to crisp frosted steel so they're clearly visible on Forged-Obsidian!
 			if enabled and ctrl.name == "EmployeeNode":
 				if ctrl.modulate.r < 0.06 and ctrl.modulate.g < 0.06 and ctrl.modulate.b < 0.06 and ctrl.modulate.a > 0.5:
@@ -391,6 +446,16 @@ static func enhance_ui_subtree(root: Node, enabled: bool) -> void:
 							tr.set_meta("hd_orig_tex", tr.texture)
 						if enabled and backpack_tex != null:
 							tr.texture = backpack_tex
+							tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+							tr.material = null
+						elif not enabled and tr.has_meta("hd_orig_tex"):
+							tr.texture = tr.get_meta("hd_orig_tex")
+							tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+					elif "stopwatch_face.png" in rpath:
+						if not tr.has_meta("hd_orig_tex"):
+							tr.set_meta("hd_orig_tex", tr.texture)
+						if enabled and watch_tex != null:
+							tr.texture = watch_tex
 							tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 							tr.material = null
 						elif not enabled and tr.has_meta("hd_orig_tex"):

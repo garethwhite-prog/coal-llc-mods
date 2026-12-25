@@ -167,6 +167,21 @@ var _smooth_aim: Vector2 = Vector2.RIGHT
 var _shocks: Array = []
 var _vanilla_env_saved: bool = false
 var _vanilla_env_state: Dictionary = {}
+var _highest_biome_idx: int = 0
+var _biome_banner: PanelContainer = null
+var _biome_title_lbl: Label = null
+var _biome_sub_lbl: Label = null
+var _biome_banner_timer: float = 0.0
+var _cam_shake_amp: float = 0.0
+var _cam_shake_phase: float = 0.0
+
+const BIOME_TIERS: Array = [
+	{"min_m": 0,   "title": "SUNLIT SANDSTONE STRATA",      "sub": "Shallow Copper & Anthracite Seams",         "col": Color(0.96, 0.78, 0.44)},
+	{"min_m": 30,  "title": "SAPPHIRE CRYSTAL CAVERNS",     "sub": "High-Pressure Azure & Iron Veins",          "col": Color(0.38, 0.78, 1.00)},
+	{"min_m": 70,  "title": "BIOLUMINESCENT EMERALD GROTTO","sub": "Ancient Verdant & Amethyst Geode Pockets",   "col": Color(0.36, 0.96, 0.62)},
+	{"min_m": 125, "title": "MOLTEN RUBY & MAGMA CORE",     "sub": "Superheated Gold, Ruby & Diamond Seams",     "col": Color(1.00, 0.42, 0.48)},
+	{"min_m": 190, "title": "ONYX SINGULARITY ABYSS",       "sub": "Extreme Deep-Core Uranium, Moonstone & Onyx","col": Color(0.84, 0.56, 1.00)}
+]
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -236,6 +251,45 @@ func _build_post_process_layer() -> void:
 	_post_rect.material = _post_mat
 	_post_layer.add_child(_post_rect)
 
+	# Sleek Subterranean Depth Biome Discovery Banner (top-center HUD)
+	var center := CenterContainer.new()
+	center.name = "BiomeDiscoveryAnchor"
+	center.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	center.offset_top = 98.0
+	center.offset_bottom = 166.0
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_post_layer.add_child(center)
+
+	_biome_banner = PanelContainer.new()
+	_biome_banner.visible = false
+	_biome_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bsb := StyleBoxFlat.new()
+	bsb.bg_color = Color(0.06, 0.08, 0.13, 0.92)
+	bsb.border_color = Color(0.95, 0.78, 0.34, 0.95)
+	bsb.set_border_width_all(2)
+	bsb.set_corner_radius_all(10)
+	bsb.shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+	bsb.shadow_size = 10
+	bsb.content_margin_left = 24.0
+	bsb.content_margin_right = 24.0
+	bsb.content_margin_top = 8.0
+	bsb.content_margin_bottom = 8.0
+	_biome_banner.add_theme_stylebox_override("panel", bsb)
+
+	var vb := VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	_biome_title_lbl = Label.new()
+	_biome_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_biome_title_lbl.add_theme_font_size_override("font_size", 17)
+	_biome_sub_lbl = Label.new()
+	_biome_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_biome_sub_lbl.add_theme_font_size_override("font_size", 12)
+	_biome_sub_lbl.add_theme_color_override("font_color", Color(0.82, 0.85, 0.92, 0.92))
+	vb.add_child(_biome_title_lbl)
+	vb.add_child(_biome_sub_lbl)
+	_biome_banner.add_child(vb)
+	center.add_child(_biome_banner)
+
 func _connect_bus_signals() -> void:
 	if Bus and Bus.has_signal("BombExplode"):
 		if not Bus.is_connected("BombExplode", _on_bomb_explode):
@@ -280,6 +334,7 @@ func _on_bomb_explode(pos, radius, _damage = 0.0) -> void:
 			slot_idx = i
 
 	_shocks[slot_idx] = {"uv": uv, "t": 0.005, "amp": amp}
+	_cam_shake_amp = clampf(_cam_shake_amp + rad_f * 0.22, 0.0, 5.2)
 
 	if CFG.headlamp_enabled and is_instance_valid(_flash_light):
 		_flash_light.global_position = world_pos
@@ -521,6 +576,7 @@ func _process(delta: float) -> void:
 		_tracked_scene = cur_node
 		if is_instance_valid(cur_node):
 			if cur_node is MineRegion:
+				_highest_biome_idx = 0
 				var p: Node = cur_node.get_node_or_null("Player")
 				if p is Node2D:
 					_attach_mine_fx(cur_node, p as Node2D)
@@ -580,6 +636,47 @@ func _process(delta: float) -> void:
 	# Update HD TileMap shader headlamp world position for real-time rock bevel & gem shimmer!
 	if CFG.hd_tilemap_shader:
 		ASSETS.get_tilemap_hd_material().set_shader_parameter("headlamp_world", _tracked_player.global_position + Vector2(0.0, -8.0))
+
+	# Dynamic Day -> Golden-Hour -> Starlit Dusk shift progression on the surface sky & lanterns!
+	if Gvars and ("secondsLeft" in Gvars) and ("secondsPerRound" in Gvars) and float(Gvars.secondsPerRound) > 0.0:
+		var s_ratio: float = float(Gvars.secondsLeft) / float(Gvars.secondsPerRound)
+		MENU_FX.update_sky_time_of_day(_tracked_mine, s_ratio, _light_tex)
+
+	# Subterranean Depth Biome milestone discovery banner
+	var depth_m: int = int(maxf(0.0, _tracked_player.global_position.y) / 16.0)
+	for b_idx in range(BIOME_TIERS.size() - 1, 0, -1):
+		if depth_m >= int(BIOME_TIERS[b_idx]["min_m"]):
+			if b_idx > _highest_biome_idx:
+				_highest_biome_idx = b_idx
+				if is_instance_valid(_biome_banner):
+					var bd: Dictionary = BIOME_TIERS[b_idx]
+					_biome_title_lbl.text = "✦  " + str(bd["title"]) + "  (%dm)  ✦" % depth_m
+					_biome_title_lbl.add_theme_color_override("font_color", bd["col"])
+					_biome_sub_lbl.text = str(bd["sub"])
+					_biome_banner.modulate.a = 1.0
+					_biome_banner.visible = true
+					_biome_banner_timer = 2.8
+			break
+
+	if _biome_banner_timer > 0.0 and is_instance_valid(_biome_banner):
+		_biome_banner_timer -= delta
+		if _biome_banner_timer <= 0.0:
+			_biome_banner.visible = false
+		elif _biome_banner_timer < 0.65:
+			_biome_banner.modulate.a = _biome_banner_timer / 0.65
+
+	# Tactile explosion micro-trauma on CameraMain (decays cleanly to zero!)
+	if _cam_shake_amp > 0.02:
+		_cam_shake_amp = maxf(0.0, _cam_shake_amp - delta * 18.0)
+		_cam_shake_phase += delta * 46.0
+		var cam = _tracked_mine.get_node_or_null("CameraMain")
+		if is_instance_valid(cam) and cam is Camera2D:
+			(cam as Camera2D).offset = Vector2(cos(_cam_shake_phase), sin(_cam_shake_phase * 1.3)) * _cam_shake_amp
+	elif _cam_shake_amp > 0.0:
+		_cam_shake_amp = 0.0
+		var cam_rst = _tracked_mine.get_node_or_null("CameraMain")
+		if is_instance_valid(cam_rst) and cam_rst is Camera2D:
+			(cam_rst as Camera2D).offset = Vector2.ZERO
 
 	var depth_px: float = maxf(0.0, _tracked_player.global_position.y + 40.0)
 	var target_depth: float = clampf(depth_px / 3400.0, 0.0, 1.0)
