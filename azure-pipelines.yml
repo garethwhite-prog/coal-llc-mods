@@ -24,9 +24,9 @@ pr:
 
 variables:
   - name: RunGodotSmokeTest
-    value: 'false'
+    value: 'true'
   - name: SelfHostedPoolName
-    value: 'CoalLLC-Workstation'
+    value: 'My Workstation'
 
 stages:
   # ----------------------------------------------------------------------------
