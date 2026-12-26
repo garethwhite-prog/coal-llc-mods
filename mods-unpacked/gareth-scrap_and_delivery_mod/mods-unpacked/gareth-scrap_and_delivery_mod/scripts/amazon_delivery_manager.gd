@@ -102,45 +102,57 @@ func _build_ui() -> void:
 
 	store_window = PanelContainer.new()
 	store_window.name = "AmazonStoreWindow"
-	store_window.anchor_left = 0.5
-	store_window.anchor_right = 0.5
-	store_window.anchor_top = 0.5
-	store_window.anchor_bottom = 0.5
-	store_window.offset_left = -420.0
-	store_window.offset_right = 420.0
-	store_window.offset_top = -280.0
-	store_window.offset_bottom = 280.0
+	store_window.anchor_left = 0.08
+	store_window.anchor_right = 0.92
+	store_window.anchor_top = 0.14
+	store_window.anchor_bottom = 0.86
+	store_window.offset_left = 0.0
+	store_window.offset_right = 0.0
+	store_window.offset_top = 0.0
+	store_window.offset_bottom = 0.0
+	store_window.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	store_window.grow_vertical = Control.GROW_DIRECTION_BOTH
+	store_window.clip_contents = true
 	store_window.visible = false
 
 	var v_box = VBoxContainer.new()
-	v_box.add_theme_constant_override("separation", 8)
+	v_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v_box.add_theme_constant_override("separation", 6)
 
 	var header = HBoxContainer.new()
 	var title = Label.new()
 	title.text = "📦 AMAZON SAME-DAY EMERGENCY DELIVERY"
+	title.add_theme_font_size_override("font_size", 14)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2, 1.0))
 	header.add_child(title)
 
 	var btn_close = Button.new()
 	btn_close.text = "✖"
+	btn_close.add_theme_font_size_override("font_size", 13)
+	btn_close.custom_minimum_size = Vector2(28, 24)
 	btn_close.pressed.connect(func(): store_window.visible = false)
 	header.add_child(btn_close)
 	v_box.add_child(header)
 
 	var sub_bar = HBoxContainer.new()
+	sub_bar.add_theme_constant_override("separation", 6)
 	cash_label = Label.new()
+	cash_label.add_theme_font_size_override("font_size", 12)
 	cash_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sub_bar.add_child(cash_label)
 
 	var btn_scrap_all = Button.new()
 	btn_scrap_all.text = "♻️ Scrap All Ores (50%)"
+	btn_scrap_all.add_theme_font_size_override("font_size", 12)
 	btn_scrap_all.modulate = Color(0.4, 1.0, 0.6, 1.0)
 	btn_scrap_all.pressed.connect(_quick_scrap_from_shop)
 	sub_bar.add_child(btn_scrap_all)
 
 	var btn_scrap_gear = Button.new()
-	btn_scrap_gear.text = "♻️ Scrap Unwanted Gear (50%)"
+	btn_scrap_gear.text = "♻️ Scrap Gear (50%)"
+	btn_scrap_gear.add_theme_font_size_override("font_size", 12)
 	btn_scrap_gear.modulate = Color(0.9, 0.6, 0.3, 1.0)
 	btn_scrap_gear.tooltip_text = "Sell redundant weapons, platforms, and bombs from inventory for 50% refund."
 	btn_scrap_gear.pressed.connect(_scrap_redundant_gear)
@@ -148,14 +160,17 @@ func _build_ui() -> void:
 	v_box.add_child(sub_bar)
 
 	var filter_bar = HBoxContainer.new()
+	filter_bar.add_theme_constant_override("separation", 6)
 	search_box = LineEdit.new()
 	search_box.placeholder_text = "Search platforms, ladders, slots, stacks, vacuums, weapons..."
+	search_box.add_theme_font_size_override("font_size", 12)
 	search_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	search_box.clear_button_enabled = true
 	search_box.text_changed.connect(func(_t): _render_catalog())
 	filter_bar.add_child(search_box)
 
 	sort_dropdown = OptionButton.new()
+	sort_dropdown.add_theme_font_size_override("font_size", 12)
 	sort_dropdown.add_item("Sort: Default", 0)
 	sort_dropdown.add_item("Price: Low to High", 1)
 	sort_dropdown.add_item("Price: High to Low", 2)
@@ -164,20 +179,22 @@ func _build_ui() -> void:
 	filter_bar.add_child(sort_dropdown)
 
 	chk_affordable = CheckBox.new()
-	chk_affordable.text = "Affordable Only"
+	chk_affordable.text = "Affordable"
+	chk_affordable.add_theme_font_size_override("font_size", 12)
 	chk_affordable.toggled.connect(func(_t): _render_catalog())
 	filter_bar.add_child(chk_affordable)
 	v_box.add_child(filter_bar)
 
 	var scroll = ScrollContainer.new()
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 
 	item_grid = GridContainer.new()
 	item_grid.columns = 3
 	item_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	item_grid.add_theme_constant_override("h_separation", 10)
-	item_grid.add_theme_constant_override("v_separation", 10)
+	item_grid.add_theme_constant_override("h_separation", 8)
+	item_grid.add_theme_constant_override("v_separation", 8)
 	scroll.add_child(item_grid)
 	v_box.add_child(scroll)
 
@@ -261,14 +278,16 @@ func _render_catalog() -> void:
 
 	for it in filtered:
 		var card = PanelContainer.new()
-		card.custom_minimum_size = Vector2(250, 68)
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.custom_minimum_size = Vector2(0, 56)
 
 		var hbox = HBoxContainer.new()
 		hbox.add_theme_constant_override("separation", 6)
 
 		var tex = TextureRect.new()
 		tex.texture = it.itemTexture
-		tex.custom_minimum_size = Vector2(36, 36)
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.custom_minimum_size = Vector2(32, 32)
 		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		hbox.add_child(tex)
 
@@ -277,19 +296,22 @@ func _render_catalog() -> void:
 
 		var name_lbl = Label.new()
 		name_lbl.text = it.itemName
+		name_lbl.add_theme_font_size_override("font_size", 11)
 		name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info_box.add_child(name_lbl)
 
 		var price_val: float = it.itemBuyPrice
 		var price_lbl = Label.new()
 		price_lbl.text = "$%.2f" % (price_val / 100.0)
+		price_lbl.add_theme_font_size_override("font_size", 11)
 		price_lbl.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2, 1.0))
 		info_box.add_child(price_lbl)
 		hbox.add_child(info_box)
 
 		var btn_order = Button.new()
 		btn_order.text = "Order\n(10s)"
-		btn_order.custom_minimum_size = Vector2(56, 40)
+		btn_order.add_theme_font_size_override("font_size", 11)
+		btn_order.custom_minimum_size = Vector2(54, 36)
 		var can_afford = (cur_cash >= price_val or price_val <= 0.0)
 		btn_order.disabled = not can_afford
 		btn_order.pressed.connect(func(): _place_order(it))
