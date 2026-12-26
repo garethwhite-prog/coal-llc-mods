@@ -1,0 +1,197 @@
+# ==============================================================================
+# Coal LLC 2.0 Modding Suite — 3-Stage Azure DevOps CI/CD Pipeline (Devion Ltd)
+# ==============================================================================
+# Stage 1 (Cloud CI): Static & Contract Linter + Vortex-Safe Flat AIO Build +
+#                     Archive/Path Integrity Tests + NUnit XML + Artifacts
+# Stage 2 (Workstation Smoke, optional): Real Godot 4.4.1 --headless boot test
+#                     (enable via pipeline variable RunGodotSmokeTest = true)
+# Stage 3 (CD Release Bundle): Generates SHA256 RELEASE_MANIFEST.json +
+#                     NEXUS_UPLOAD_CHECKLIST.md + optional GitHub Release sync
+# ==============================================================================
+
+trigger:
+  branches:
+    include:
+      - main
+  tags:
+    include:
+      - v*
+
+pr:
+  branches:
+    include:
+      - main
+
+variables:
+  - name: RunGodotSmokeTest
+    value: 'false'
+  - name: SelfHostedPoolName
+    value: 'CoalLLC-Workstation'
+
+stages:
+  # ----------------------------------------------------------------------------
+  # STAGE 1: CLOUD CI — LINT, BUILD & VORTEX-SAFE ARCHIVE VERIFICATION
+  # ----------------------------------------------------------------------------
+  - stage: CI_Validate_And_Build
+    displayName: 'Stage 1: CI Lint, Build & Archive Integrity'
+    jobs:
+      - job: BuildAndTest
+        displayName: 'Validate 69 Mods & Build 9 Vortex-Safe AIOs'
+        pool:
+          vmImage: 'windows-latest'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: PowerShell@2
+            displayName: 'Build All 9 Vortex-Safe Single-Folder Flat AIOs'
+            inputs:
+              targetType: 'filePath'
+              filePath: '$(Build.SourcesDirectory)\Build-NexusFlatAIOs.ps1'
+              pwsh: false
+
+          - task: PowerShell@2
+            displayName: 'Run Tier 1 (Static/Contract) & Tier 2 (Archive/Path) Test Suite'
+            inputs:
+              targetType: 'filePath'
+              filePath: '$(Build.SourcesDirectory)\tests\Test-ModSuite.ps1'
+              arguments: '-RepoRoot "$(Build.SourcesDirectory)" -OutputXml "$(Build.SourcesDirectory)\tests\results\modsuite-results.xml"'
+              pwsh: false
+
+          - task: PublishTestResults@2
+            displayName: 'Publish Tier 1 & 2 NUnit Test Results'
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: 'NUnit'
+              testResultsFiles: '$(Build.SourcesDirectory)\tests\results\modsuite-results.xml'
+              testRunTitle: 'Coal LLC Mod Suite — Tier 1 & 2 (Build $(Build.BuildNumber))'
+              failTaskOnFailedTests: true
+
+          - task: PowerShell@2
+            displayName: 'Stage Verified Flat AIO Packs & 1-Click Installer'
+            inputs:
+              targetType: 'inline'
+              script: |
+                $stage = "$(Build.ArtifactStagingDirectory)\packs"
+                New-Item -ItemType Directory -Path $stage -Force | Out-Null
+                Get-ChildItem "$(Build.SourcesDirectory)\dist\nexus_packs" -Recurse -Filter "*.zip" | ForEach-Object {
+                    Copy-Item $_.FullName (Join-Path $stage $_.Name) -Force
+                }
+                Copy-Item "$(Build.SourcesDirectory)\Install-CoalLLC-2.0.ps1" $stage -Force
+                Copy-Item "$(Build.SourcesDirectory)\Install-CoalLLC-2.0.bat" $stage -Force
+                Get-ChildItem $stage | Select-Object Name, Length | Format-Table -AutoSize
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Verified Mod Suite Artifacts'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)\packs'
+              artifact: 'coal-llc-mods-release'
+              publishLocation: 'pipeline'
+
+  # ----------------------------------------------------------------------------
+  # STAGE 2: REAL GODOT 4.4.1 HEADLESS BOOT SMOKE TEST (SELF-HOSTED AGENT)
+  # ----------------------------------------------------------------------------
+  - stage: Godot_Headless_Smoke_Test
+    displayName: 'Stage 2: Real Godot 4.4.1 Boot Smoke Test'
+    dependsOn: CI_Validate_And_Build
+    condition: and(succeeded(), eq(variables['RunGodotSmokeTest'], 'true'))
+    jobs:
+      - job: GodotSmoke
+        displayName: 'Headless Godot 4.4.1 + ModLoader 7.0.1 Compilation Audit'
+        pool:
+          name: '$(SelfHostedPoolName)'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: DownloadPipelineArtifact@2
+            displayName: 'Download Stage 1 Verified AIO Archives'
+            inputs:
+              artifact: 'coal-llc-mods-release'
+              path: '$(Pipeline.Workspace)\packs'
+
+          - task: PowerShell@2
+            displayName: 'Run Tier 3 Real Godot 4.4.1 Headless Boot Smoke Test'
+            inputs:
+              targetType: 'filePath'
+              filePath: '$(Build.SourcesDirectory)\tests\Test-GodotBootSmoke.ps1'
+              arguments: '-OutputXml "$(Build.SourcesDirectory)\tests\results\godot-smoke-results.xml"'
+              pwsh: false
+
+          - task: PublishTestResults@2
+            displayName: 'Publish Tier 3 Godot Smoke Test Results'
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: 'NUnit'
+              testResultsFiles: '$(Build.SourcesDirectory)\tests\results\godot-smoke-results.xml'
+              testRunTitle: 'Coal LLC Mod Suite — Tier 3 Godot 4.4.1 Smoke ($(Build.BuildNumber))'
+              failTaskOnFailedTests: true
+
+  # ----------------------------------------------------------------------------
+  # STAGE 3: CD RELEASE BUNDLE & MANIFEST GENERATION
+  # ----------------------------------------------------------------------------
+  - stage: CD_Release_Bundle
+    displayName: 'Stage 3: CD Release Manifest & Nexus Checklist'
+    dependsOn:
+      - CI_Validate_And_Build
+      - Godot_Headless_Smoke_Test
+    condition: and(in(dependencies.CI_Validate_And_Build.result, 'Succeeded'), in(dependencies.Godot_Headless_Smoke_Test.result, 'Succeeded', 'Skipped'), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), startsWith(variables['Build.SourceBranch'], 'refs/tags/v')))
+    jobs:
+      - job: PrepareRelease
+        displayName: 'Generate SHA256 Release Manifest & Nexus Upload Bundle'
+        pool:
+          vmImage: 'windows-latest'
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: DownloadPipelineArtifact@2
+            displayName: 'Download Verified Packs Artifact'
+            inputs:
+              artifact: 'coal-llc-mods-release'
+              path: '$(Build.ArtifactStagingDirectory)\release'
+
+          - task: PowerShell@2
+            displayName: 'Generate RELEASE_MANIFEST.json & NEXUS_UPLOAD_CHECKLIST.md'
+            inputs:
+              targetType: 'inline'
+              script: |
+                $relDir = "$(Build.ArtifactStagingDirectory)\release"
+                $files = Get-ChildItem $relDir -Filter "*.zip" | Sort-Object Name
+                $manifestItems = @()
+                $md = New-Object System.Text.StringBuilder
+                [void]$md.AppendLine("# Coal LLC Mod Suite — Verified Release Bundle ($(Build.BuildNumber))")
+                [void]$md.AppendLine("")
+                [void]$md.AppendLine("Commit: ``$(Build.SourceVersion)`` | Date: $(Get-Date -Format 'yyyy-MM-dd HH:mm UTC')")
+                [void]$md.AppendLine("")
+                [void]$md.AppendLine("| Archive | Size (KB) | SHA-256 |")
+                [void]$md.AppendLine("| :--- | ---: | :--- |")
+
+                foreach ($f in $files) {
+                    $hash = (Get-FileHash $f.FullName -Algorithm SHA256).Hash
+                    $kb   = [Math]::Round($f.Length / 1KB, 1)
+                    $manifestItems += [ordered]@{
+                        file   = $f.Name
+                        bytes  = $f.Length
+                        sha256 = $hash
+                    }
+                    [void]$md.AppendLine("| ``$($f.Name)`` | $kb | ``$($hash.Substring(0,16))...`` |")
+                }
+
+                $manifest = [ordered]@{
+                    build_number = "$(Build.BuildNumber)"
+                    commit       = "$(Build.SourceVersion)"
+                    generated_at = (Get-Date).ToString("o")
+                    archives     = $manifestItems
+                }
+                $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+                [System.IO.File]::WriteAllText((Join-Path $relDir "RELEASE_MANIFEST.json"), ($manifest | ConvertTo-Json -Depth 6), $utf8NoBom)
+                [System.IO.File]::WriteAllText((Join-Path $relDir "NEXUS_UPLOAD_CHECKLIST.md"), $md.ToString(), $utf8NoBom)
+                Write-Host "Generated RELEASE_MANIFEST.json and NEXUS_UPLOAD_CHECKLIST.md for $($files.Count) verified archives."
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Ready-to-Ship Nexus & GitHub Release Bundle'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)\release'
+              artifact: 'nexus-release-bundle'
+              publishLocation: 'pipeline'

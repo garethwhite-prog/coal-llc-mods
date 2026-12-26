@@ -15,7 +15,7 @@ func _check_mod_status() -> bool:
 
 	var reg_paths = [
 		"res://mods-unpacked/gareth-mod_manager_mod/scripts/mod_registry.gd",
-		"res://mods-unpacked/gareth-mod_manager_mod/mods-unpacked/gareth-mod_manager_mod/scripts/mod_registry.gd"
+		"res://mods-unpacked/gareth-mod_manager_mod/scripts/mod_registry.gd"
 	]
 	for p in reg_paths:
 		if ResourceLoader.exists(p):
