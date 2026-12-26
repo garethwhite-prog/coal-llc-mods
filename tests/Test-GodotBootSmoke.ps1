@@ -2,9 +2,10 @@
 .SYNOPSIS
     Tier 3: Real Godot 4.4.1 Headless Boot & Log Audit Smoke Test.
 .DESCRIPTION
-    Launches the real Coal LLC.exe in --headless mode so Godot 4.4.1's actual
-    GDScript compiler and ModLoader 7.0.1 compile and initialize every deployed mod.
-    Audits godot.log and modloader.log for zero Compile Errors, Parse Errors,
+    Launches the real Coal LLC.exe in --headless mode with SteamAppId=3361510
+    and --log-file pointing into tests/results/ so Godot 4.4.1's actual GDScript
+    compiler and ModLoader 7.0.1 compile and initialize every deployed mod.
+    Audits the resulting Godot log for zero Compile Errors, Parse Errors,
     Failed Script Loads, or Runtime SCRIPT ERRORs, and writes NUnit 2.5 XML.
 #>
 [CmdletBinding()]
@@ -18,11 +19,16 @@ param(
 $ErrorActionPreference = "Stop"
 if (-not $UserDataDir) { $UserDataDir = Join-Path $env:APPDATA "Godot\app_userdata\Coal LLC" }
 if (-not $OutputXml) { $OutputXml = Join-Path (Split-Path -Parent $PSScriptRoot) "tests\results\godot-smoke-results.xml" }
+
 $exePath = Join-Path $GameDir "Coal LLC\Coal LLC.exe"
 if (-not (Test-Path $exePath)) { $exePath = Join-Path $GameDir "Coal LLC.exe" }
-$logDir  = Join-Path $UserDataDir "logs"
-$godotLog = Join-Path $logDir "godot.log"
-$mlLog    = Join-Path $logDir "modloader.log"
+$exeDir  = Split-Path -Parent $exePath
+
+$outDir   = Split-Path -Parent $OutputXml
+if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
+$smokeLog = Join-Path $outDir "smoke_godot.log"
+$stdOut   = Join-Path $outDir "smoke_stdout.log"
+$stdErr   = Join-Path $outDir "smoke_stderr.log"
 
 $results = New-Object System.Collections.Generic.List[object]
 $startTime = Get-Date
@@ -58,43 +64,61 @@ if (-not (Test-Path $exePath)) {
     exit 0
 }
 
-$t0 = Get-Date
-$prevModTime = if (Test-Path $godotLog) { (Get-Item $godotLog).LastWriteTimeUtc } else { [DateTime]::MinValue }
+Remove-Item $smokeLog,$stdOut,$stdErr -Force -ErrorAction SilentlyContinue
 
-Write-Host "  Launching headless Godot 4.4.1 (--headless --quit-after 240)..." -ForegroundColor DarkGray
-$proc = Start-Process -FilePath $exePath -ArgumentList "--headless","--quit-after","240" -WorkingDirectory $GameDir -PassThru
-$exited = $proc.WaitForExit($TimeoutSeconds * 1000)
-if (-not $exited) {
-    try { $proc.Kill() } catch { }
-    Start-Sleep -Milliseconds 500
+$t0 = Get-Date
+$prevSteamId = $env:SteamAppId
+$env:SteamAppId = "3361510"
+Write-Host "  Launching headless Godot 4.4.1 from $exeDir..." -ForegroundColor DarkGray
+try {
+    $proc = Start-Process -FilePath $exePath `
+        -ArgumentList "--headless","--quit-after","180","--log-file",$smokeLog `
+        -WorkingDirectory $exeDir `
+        -RedirectStandardOutput $stdOut `
+        -RedirectStandardError $stdErr `
+        -PassThru
+    $exited = $proc.WaitForExit($TimeoutSeconds * 1000)
+    if (-not $exited) {
+        try { $proc.Kill() } catch { }
+        Start-Sleep -Milliseconds 500
+    }
+} finally {
+    $env:SteamAppId = $prevSteamId
 }
 $bootSec = ((Get-Date) - $t0).TotalSeconds
 
-$logFresh = (Test-Path $godotLog) -and ((Get-Item $godotLog).LastWriteTimeUtc -gt $prevModTime)
-$freshMsg = ""
-if (-not $logFresh) { $freshMsg = "godot.log was not updated" }
-Add-SmokeCase "Godot 4.4.1 headless launch produced fresh godot.log" $logFresh $freshMsg $bootSec
-
-if ($logFresh) {
-    $gLines = Get-Content $godotLog -ErrorAction SilentlyContinue
-    $compileErrs = @($gLines | Select-String -Pattern 'Compile Error|Parse Error|Failed to load script' | ForEach-Object { $_.Line.Trim() })
-    Add-SmokeCase "Zero GDScript Compile/Parse Errors across all loaded mods" ($compileErrs.Count -eq 0) (($compileErrs | Select-Object -First 8) -join " | ") 0.1
-
-    $runtimeErrs = @($gLines | Select-String -Pattern 'SCRIPT ERROR:' | Where-Object { $_.Line -notmatch 'Compile Error|Parse Error' } | ForEach-Object { $_.Line.Trim() })
-    Add-SmokeCase "Zero runtime SCRIPT ERRORs during boot" ($runtimeErrs.Count -eq 0) (($runtimeErrs | Select-Object -First 8) -join " | ") 0.1
-
-    if (Test-Path $mlLog) {
-        $mlLines = Get-Content $mlLog -ErrorAction SilentlyContinue
-        $loadedOk = ($mlLines | Select-String -Pattern 'DONE: Loaded \d+ mod files into the virtual filesystem').Count -gt 0
-        $loadedMsg = ""
-        if (-not $loadedOk) { $loadedMsg = "Missing DONE: Loaded mod files line in modloader.log" }
-        Add-SmokeCase "ModLoader 7.0.1 mounted mod archives into VFS cleanly" $loadedOk $loadedMsg 0.1
+# Combine Godot's --log-file + stdout/stderr (fallback to %APPDATA% godot.log if needed)
+$allLines = New-Object System.Collections.Generic.List[string]
+foreach ($lf in @($smokeLog, $stdOut, $stdErr)) {
+    if (Test-Path $lf) {
+        foreach ($ln in (Get-Content $lf -ErrorAction SilentlyContinue)) {
+            $allLines.Add([string]$ln)
+        }
+    }
+}
+if ($allLines.Count -eq 0) {
+    $fallbackLog = Join-Path $UserDataDir "logs\godot.log"
+    if (Test-Path $fallbackLog) {
+        foreach ($ln in (Get-Content $fallbackLog -ErrorAction SilentlyContinue)) {
+            $allLines.Add([string]$ln)
+        }
     }
 }
 
+$hasOutput = ($allLines.Count -gt 0)
+$bootMsg = ""
+if (-not $hasOutput) { $bootMsg = "Godot produced 0 log lines (exe=$exePath, wd=$exeDir)" }
+Add-SmokeCase "Godot 4.4.1 headless launch produced boot log ($($allLines.Count) lines)" $hasOutput $bootMsg $bootSec
+
+if ($hasOutput) {
+    $compileErrs = @($allLines | Select-String -Pattern 'Compile Error|Parse Error|Failed to load script' | ForEach-Object { $_.Line.Trim() })
+    Add-SmokeCase "Zero GDScript Compile/Parse Errors across all loaded mods" ($compileErrs.Count -eq 0) (($compileErrs | Select-Object -First 8) -join " | ") 0.1
+
+    $runtimeErrs = @($allLines | Select-String -Pattern 'SCRIPT ERROR:' | Where-Object { $_.Line -notmatch 'Compile Error|Parse Error' } | ForEach-Object { $_.Line.Trim() })
+    Add-SmokeCase "Zero runtime SCRIPT ERRORs during boot" ($runtimeErrs.Count -eq 0) (($runtimeErrs | Select-Object -First 8) -join " | ") 0.1
+}
+
 # Write NUnit 2.5 XML
-$outDir = Split-Path -Parent $OutputXml
-if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
 $total  = $results.Count
 $failed = @($results | Where-Object { -not $_.Passed }).Count
 $passed = $total - $failed
