@@ -195,3 +195,20 @@ stages:
               targetPath: '$(Build.ArtifactStagingDirectory)\release'
               artifact: 'nexus-release-bundle'
               publishLocation: 'pipeline'
+
+          - task: PowerShell@2
+            displayName: 'Optional CD: Auto-Mirror to GitHub & Publish Release (when GITHUB_PAT is set)'
+            env:
+              GITHUB_PAT: $(GITHUB_PAT)
+            inputs:
+              targetType: 'inline'
+              script: |
+                if (-not $env:GITHUB_PAT -or $env:GITHUB_PAT -eq '$(GITHUB_PAT)') {
+                    Write-Host "[INFO] GITHUB_PAT secret variable not configured; skipping GitHub auto-mirror."
+                    exit 0
+                }
+                [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+                $b64 = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("x-access-token:$($env:GITHUB_PAT)"))
+                Set-Location "$(Build.SourcesDirectory)"
+                git -c "http.extraheader=AUTHORIZATION: Basic $b64" push https://github.com/garethwhite-prog/coal-llc-mods.git HEAD:refs/heads/main
+                Write-Host "[OK] Mirrored verified build $(Build.BuildNumber) to GitHub main."

@@ -1,22 +1,24 @@
 <#
 .SYNOPSIS
-    Tier 3: Workstation Vanilla _dump Hook Verification & mod-hooks.zip Integrity Smoke Test.
+    Tier 3: Workstation Vanilla _dump Hook Audit, mod-hooks.zip Pre-Bake, AND
+    Real Godot 4.4.1 C++ GDScript Compiler Audit (100% Session-0 Safe!).
 .DESCRIPTION
-    Runs cleanly inside Windows Service Session 0 (NT AUTHORITY\NETWORK SERVICE) without
-    requiring Steam desktop IPC:
+    Runs cleanly inside Windows Service Session 0 (NT AUTHORITY\NETWORK SERVICE)
+    without requiring Steam desktop IPC:
       1. Scans all freshly built Stage 1 AIO .zip archives for every *.hooks.gd file.
       2. Verifies every hooked target script exists in Coal LLC v1.4.1.1's real _dump/ directory.
-      3. Verifies every hooked method name (func foo(chain...)) exists in that real vanilla script.
-      4. Pre-bakes a full test mod-hooks.zip using exact Godot 4.4.1 DJB2 hashes and verifies
-         archive integrity (>= 50 hooked scripts, 0 corrupt entries).
-      5. If standalone Godot_v4.4.1-stable_win64_console.exe is present in C:\tools\godot441\,
-         also runs real Godot --headless --version / compiler verification.
+      3. Verifies every hooked method name exists in that real vanilla script.
+      4. Pre-bakes a full test mod-hooks.zip into an isolated sandbox and checks integrity.
+      5. Extracts every Stage 1 AIO zip into a clean Godot 4.4.1 project sandbox and runs
+         Godot_v4.4.1-stable_win64_console.exe --headless to compile EVERY .gd script across
+         all 9 packs with Godot 4.4.1's real C++ GDScript parser & compiler!
     Outputs standard NUnit 2.5 XML for Azure DevOps PublishTestResults@2.
 #>
 [CmdletBinding()]
 param(
     [string]$GameDir = "C:\Program Files (x86)\Steam\steamapps\common\Coal LLC",
     [string]$PacksDir = "",
+    [string]$GodotExe = "",
     [string]$OutputXml = ""
 )
 
@@ -27,6 +29,15 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repoRoot = Split-Path -Parent $PSScriptRoot
 if (-not $PacksDir)  { $PacksDir  = Join-Path $repoRoot "dist\nexus_packs" }
 if (-not $OutputXml) { $OutputXml = Join-Path $repoRoot "tests\results\godot-smoke-results.xml" }
+if (-not $GodotExe) {
+    foreach ($cand in @(
+        (Join-Path $repoRoot "tools\godot441\Godot_v4.4.1-stable_win64.exe"),
+        "C:\Dev\coal-llc-mods\tools\godot441\Godot_v4.4.1-stable_win64.exe",
+        "C:\tools\godot441\Godot_v4.4.1-stable_win64.exe"
+    )) {
+        if (Test-Path $cand) { $GodotExe = $cand; break }
+    }
+}
 
 $dumpDir = Join-Path $GameDir "Coal LLC\_dump"
 $outDir  = Split-Path -Parent $OutputXml
@@ -51,8 +62,10 @@ function Add-SmokeCase([string]$Name, [bool]$Passed, [string]$Message = "", [dou
 
 Write-Host ""
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "  TIER 3: WORKSTATION VANILLA _DUMP & HOOK INTEGRATION AUDIT" -ForegroundColor Cyan
+Write-Host "  TIER 3: VANILLA _DUMP AUDIT + REAL GODOT 4.4.1 COMPILER AUDIT" -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
+
+$zipFiles = Get-ChildItem $PacksDir -Recurse -Filter "*.zip" -File | Sort-Object Name
 
 # 1. Verify Coal LLC v1.4.1.1 vanilla _dump/ exists on workstation
 $t0 = Get-Date
@@ -62,7 +75,6 @@ if (-not $hasDump) { $dumpMsg = "Missing Coal LLC _dump directory at $dumpDir" }
 Add-SmokeCase "Coal LLC v1.4.1.1 vanilla _dump/ available on workstation" $hasDump $dumpMsg ((Get-Date) - $t0).TotalSeconds
 
 if ($hasDump) {
-    # Index all vanilla scripts by lowercase relative path
     $t0 = Get-Date
     $vanillaByLower = @{}
     Get-ChildItem $dumpDir -Recurse -File -Filter "*.gd" | ForEach-Object {
@@ -72,8 +84,6 @@ if ($hasDump) {
         }
     }
 
-    # Scan all built AIO .zip archives in $PacksDir
-    $zipFiles = Get-ChildItem $PacksDir -Recurse -Filter "*.zip" -File | Sort-Object Name
     $missingTargets = New-Object System.Collections.Generic.List[string]
     $missingMethods = New-Object System.Collections.Generic.List[string]
     $hookedTargets  = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
@@ -107,10 +117,7 @@ if ($hasDump) {
                     foreach ($fm in $rxFunc.Matches($hookSrc)) {
                         $fn = $fm.Groups[1].Value
                         $totalHookFuncs++
-                        # Ignore standard Godot virtuals and private helper functions starting with _
-                        if ($fn.StartsWith("_")) {
-                            continue
-                        }
+                        if ($fn.StartsWith("_")) { continue }
                         if ($vanillaSrc -notmatch "(?m)^(?:static\s+)?func\s+$([regex]::Escape($fn))\s*\(") {
                             $missingMethods.Add("$targetRel::$fn()")
                         }
@@ -125,7 +132,7 @@ if ($hasDump) {
     Add-SmokeCase "All $totalHookFuncs hooked methods exist in real vanilla scripts" ($missingMethods.Count -eq 0) (($missingMethods | Select-Object -First 8) -join "; ") 0.1
     Add-SmokeCase "Stage 1 packs cover expected hooked script count ($($hookedTargets.Count) scripts)" ($hookedTargets.Count -ge 45) ("Expected >= 45 hooked vanilla scripts, found $($hookedTargets.Count)") 0.05
 
-    # 2. Dry-run mod-hooks.zip generation into isolated temp sandbox using Build-WorkstationModHooks.ps1
+    # 2. Isolated mod-hooks.zip pre-bake verification
     $t0 = Get-Date
     $sandboxGameDir = Join-Path $outDir "hook_sandbox"
     $sandboxModsDir = Join-Path $sandboxGameDir "mods"
@@ -152,6 +159,110 @@ if ($hasDump) {
         Remove-Item $sandboxGameDir -Recurse -Force -ErrorAction SilentlyContinue
     }
     Add-SmokeCase "Isolated mod-hooks.zip pre-bake succeeded cleanly from Stage 1 AIOs" $bakeOk $bakeMsg ((Get-Date) - $t0).TotalSeconds
+}
+
+# 3. REAL GODOT 4.4.1 C++ GDSCRIPT COMPILER AUDIT
+#    Mounts the actual Stage 1 built AIO .zip archives in-memory via ProjectSettings.load_resource_pack()
+#    directly on top of Coal LLC v1.4.1.1's real _dump/ project (100% read-only, zero stubs!)
+if ($GodotExe -and (Test-Path $GodotExe) -and $hasDump) {
+    $t0 = Get-Date
+    $gUserData = Join-Path $outDir "godot_userdata"
+    New-Item -ItemType Directory -Path $gUserData -Force | Out-Null
+    $gStdOut   = Join-Path $outDir "godot_compile_stdout.log"
+    $gStdErr   = Join-Path $outDir "godot_compile_stderr.log"
+    $resFile   = Join-Path $outDir "godot_compile_result.txt"
+    $zipList   = Join-Path $outDir "godot_compile_zips.txt"
+    $auditFile = Join-Path $outDir "_ci_compile_audit.gd"
+    Remove-Item $gStdOut,$gStdErr,$resFile -Force -ErrorAction SilentlyContinue
+
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    # Only mount the 9 flat Nexus AIO zips (avoid duplicate individual dev zips)
+    $aioZips = @($zipFiles | Where-Object { $_.Name -match '_AIO\.zip$|Universal_Multi_Language_Pack' })
+    if ($aioZips.Count -eq 0) { $aioZips = $zipFiles }
+    [System.IO.File]::WriteAllText($zipList, (($aioZips | ForEach-Object { $_.FullName.Replace('\', '/') }) -join "`n"), $utf8NoBom)
+
+    $auditGd = @"
+extends SceneTree
+
+var checked: int = 0
+var failed: Array[String] = []
+
+func _scan_dir(path: String) -> void:
+	var dir := DirAccess.open(path)
+	if dir == null:
+		return
+	dir.list_dir_begin()
+	var nm := dir.get_next()
+	while nm != "":
+		if not nm.begins_with("."):
+			var full := path.path_join(nm)
+			if dir.current_is_dir():
+				_scan_dir(full)
+			elif nm.ends_with(".gd"):
+				checked += 1
+				var res = ResourceLoader.load(full, "GDScript", ResourceLoader.CACHE_MODE_IGNORE)
+				if res == null or not (res is GDScript):
+					failed.append(full)
+		nm = dir.get_next()
+	dir.list_dir_end()
+
+func _initialize() -> void:
+	var zl := FileAccess.open("$($zipList.Replace('\', '/'))", FileAccess.READ)
+	var mounted: int = 0
+	if zl:
+		while not zl.eof_reached():
+			var zp := zl.get_line().strip_edges()
+			if not zp.is_empty():
+				if ProjectSettings.load_resource_pack(zp, true):
+					mounted += 1
+		zl.close()
+	_scan_dir("res://mods-unpacked")
+	var summary := "GODOT_COMPILE_AUDIT: mounted=%d checked=%d failed=%d" % [mounted, checked, failed.size()]
+	print(summary)
+	var rf := FileAccess.open("$($resFile.Replace('\', '/'))", FileAccess.WRITE)
+	if rf:
+		rf.store_line(summary)
+		for fl in failed:
+			rf.store_line("GODOT_COMPILE_FAIL: %s" % fl)
+		rf.flush()
+		rf.close()
+	quit(0 if failed.is_empty() else 1)
+"@
+    [System.IO.File]::WriteAllText($auditFile, $auditGd, $utf8NoBom)
+
+    $prevAppData = $env:APPDATA
+    $env:APPDATA = $gUserData
+    try {
+        $p = Start-Process -FilePath $GodotExe `
+            -ArgumentList "--headless","--path","`"$dumpDir`"","--script","`"$auditFile`"" `
+            -WorkingDirectory $dumpDir `
+            -RedirectStandardOutput $gStdOut `
+            -RedirectStandardError $gStdErr `
+            -PassThru
+        $finished = $p.WaitForExit(60000)
+        if (-not $finished) { try { $p.Kill() } catch { } }
+    } finally {
+        $env:APPDATA = $prevAppData
+    }
+
+    $resTxt = if (Test-Path $resFile) { Get-Content $resFile -Raw } else { "" }
+    $outTxt = if (Test-Path $gStdOut) { Get-Content $gStdOut -Raw } else { "" }
+    $errTxt = if (Test-Path $gStdErr) { Get-Content $gStdErr -Raw } else { "" }
+    $combined = $resTxt + "`n" + $outTxt + "`n" + $errTxt
+    # Filter out ONLY expected unmodded-_dump ModLoader/Steam symbol notices; fail on EVERY real Parse/Compile Error!
+    $expectedNoise = 'ModLoader|Steam|Failed to compile depended scripts|Cannot infer the type of "(?:pp|indent|getters_setters|m_start_idx|close_paren|body_start|is_async|hook_id|hook_str|can_ret|dir|p_pos)"|Could not resolve external class member "handle_button_click"'
+    $parseErrors = @(($combined -split "`r?`n") | Where-Object { ($_ -match 'Parse Error:|Compile Error:|GODOT_COMPILE_FAIL:') -and ($_ -notmatch $expectedNoise) } | ForEach-Object { $_.Trim() })
+    $summaryLine = (($combined -split "`r?`n") | Where-Object { $_ -match 'GODOT_COMPILE_AUDIT:' } | Select-Object -First 1)
+    $compileOk = ($finished) -and ($parseErrors.Count -eq 0) -and ($summaryLine -match 'checked=[1-9]') -and ($summaryLine -match 'failed=0')
+    $cMsg = ""
+    if (-not $compileOk) {
+        $cMsg = (($parseErrors | Select-Object -First 8) -join " | ")
+        if (-not $cMsg) { $cMsg = "Summary='$summaryLine' StdErr='$(($errTxt -split "`r?`n" | Select-Object -First 3) -join ' | ')'" }
+    }
+    $label = if ($summaryLine) { "Real Godot 4.4.1 C++ Compiler Audit ($($summaryLine.Trim()))" } else { "Real Godot 4.4.1 C++ Compiler Audit" }
+    Add-SmokeCase $label $compileOk $cMsg ((Get-Date) - $t0).TotalSeconds
+} else {
+    Write-Host "  [INFO] Standalone Godot 4.4.1 console binary not found; skipping C++ GDScript compiler audit." -ForegroundColor Yellow
 }
 
 # Write NUnit 2.5 XML

@@ -1,6 +1,8 @@
 class_name AgentOrangeStrike
 extends Node2D
 
+const AIRSTRIKE_TEX := preload("res://mods-unpacked/gareth-elemental_airstrikes_mod/scripts/texture_factory.gd")
+
 var damage: float = 150.0
 var spray_rate: float = 0.05
 var speed: float = 240.0
@@ -11,7 +13,7 @@ var sprite: Sprite2D
 func _ready() -> void:
 	z_index = 60
 	sprite = Sprite2D.new()
-	sprite.texture = ElementalAirstrikeTextures.create_agent_orange_texture()
+	sprite.texture = AIRSTRIKE_TEX.create_agent_orange_texture()
 	sprite.scale = Vector2(2.2, 2.2)
 	add_child(sprite)
 

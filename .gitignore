@@ -1,3 +1,4 @@
 tests/results/
+tools/
 *.tmp
 *.download

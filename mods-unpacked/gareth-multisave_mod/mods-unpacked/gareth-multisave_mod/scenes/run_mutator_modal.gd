@@ -13,7 +13,7 @@ const MUTATORS: Array[Dictionary] = [
 	{"key": "seismic_hazards", "label": "[Hardcore] Seismic Hazards & Cave-Ins", "desc": "Mining deep rock triggers rockfalls from above.", "default": false},
 	{"key": "uranium_gas", "label": "[Hardcore] Pressurized Uranium Gas Pockets", "desc": "Exposing uranium leaks explosive radioactive gas.", "default": false},
 	{"key": "liquefaction", "label": "[Hardcore] Liquefaction Fluid Strata", "desc": "Explosions cause rock to flow downward like liquid sand.", "default": false},
-	{"key": "debt_executioner", "[Hardcore] Corporate Debt Executioner", "desc": "Start with -$50M debt; Repo Drones hunt you if quotas fail.", "default": false}
+	{"key": "debt_executioner", "label": "[Hardcore] Corporate Debt Executioner", "desc": "Start with -$50M debt; Repo Drones hunt you if quotas fail.", "default": false}
 ]
 
 func _ready() -> void:
