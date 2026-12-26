@@ -104,7 +104,7 @@ function Get-OrderedSubmods([string[]]$modIds) {
 $packMeta = @{
     "01_Core_Framework_And_Save_Suite" = @{
         Name        = "pack_01_core_framework_aio"
-        Version     = "1.4.3"
+        Version     = "1.4.4"
         DisplayName = "Pack 01: Core Framework & Save Suite (AIO)"
         ZipFile     = "01_Core_Framework_And_Save_Suite_AIO.zip"
         Description = "Core Framework, Multi-Profile Save Suite, Settings Persistence, and Shared Balance Registry for Coal LLC."
@@ -120,7 +120,7 @@ $packMeta = @{
     }
     "02_Beyond_Onyx_And_Endgame_Arsenal" = @{
         Name        = "pack_02_beyond_onyx_aio"
-        Version     = "1.3.3"
+        Version     = "1.3.4"
         DisplayName = "Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal (AIO)"
         ZipFile     = "02_Beyond_Onyx_And_Endgame_Arsenal_AIO.zip"
         Description = "Beyond Onyx Tiers 16-25 (330+ weapons) and Endgame Arsenal expansion for Coal LLC."
@@ -128,7 +128,7 @@ $packMeta = @{
     }
     "03_Heavy_Ordnance_Tanks_And_Airstrikes" = @{
         Name        = "pack_03_heavy_ordnance_aio"
-        Version     = "1.3.2"
+        Version     = "1.3.3"
         DisplayName = "Pack 03: Heavy Ordnance, Tanks & Airstrikes (AIO)"
         ZipFile     = "03_Heavy_Ordnance_Tanks_And_Airstrikes_AIO.zip"
         Description = "Heavy Ordnance, Armored Tanks, Tactical Airstrikes, and Explosive Weapons for Coal LLC."
@@ -136,7 +136,7 @@ $packMeta = @{
     }
     "04_Custom_Classes_And_Professions" = @{
         Name        = "pack_04_custom_classes_aio"
-        Version     = "1.4.4"
+        Version     = "1.4.5"
         DisplayName = "Pack 04: Custom Classes & Professions Expansion (AIO)"
         ZipFile     = "04_Custom_Classes_And_Professions_AIO.zip"
         Description = "100% standalone Custom Classes & 15-Tier Professions Expansion (Jedi, Knight, Paladin, Pyromancer, Necromancer, Chrono, Voidweaver, Martial Legends, Debt Executioner)."
@@ -144,7 +144,7 @@ $packMeta = @{
     }
     "05_Custom_Maps_Biomes_And_Hazards" = @{
         Name        = "pack_05_custom_maps_aio"
-        Version     = "1.5.0"
+        Version     = "1.5.1"
         DisplayName = "Pack 05: Custom Maps, Biomes & Seismic Hazards (AIO)"
         ZipFile     = "05_Custom_Maps_Biomes_And_Hazards_AIO.zip"
         Description = "9-Mod Custom Mine Topologies & Biomes Pack (Lost Expedition, Tectonic Faultline, Living Canvas, Abyssal Trench, Diagonal Seams, Voxel Overworld Minecraft Map, Windows XP Bliss Map, Layer Shifts 6-12, and Seismic Hazards)."
@@ -152,7 +152,7 @@ $packMeta = @{
     }
     "06_Workforce_Drones_And_Automation" = @{
         Name        = "pack_06_workforce_drones_aio"
-        Version     = "1.4.3"
+        Version     = "1.4.4"
         DisplayName = "Pack 06: Workforce, Drones & Automation (AIO)"
         ZipFile     = "06_Workforce_Drones_And_Automation_AIO.zip"
         Description = "Expanded Workforce Tiers, Autonomous Drone Swarms, Overcharged Weapon Wingmen, and Smart Collector Logistics."
@@ -160,7 +160,7 @@ $packMeta = @{
     }
     "07_Mining_QoL_Logistics_And_Performance" = @{
         Name        = "pack_07_mining_qol_aio"
-        Version     = "2.8.1"
+        Version     = "2.8.2"
         DisplayName = "Pack 07: Mining QoL & Logistics Suite (AIO)"
         ZipFile     = "07_Mining_QoL_Logistics_And_Performance_AIO.zip"
         Description = "11-Mod Mining Quality-of-Life, Daytime Scrap & Amazon Same-Day Delivery (Hotkey B), Emergency Vacuum Deposit, Auto-Ladders, and Inventory Stack Suite."
@@ -168,7 +168,7 @@ $packMeta = @{
     }
     "09_Coal_LLC_2_0" = @{
         Name        = "coal_llc_2_0_aio"
-        Version     = "3.2.4"
+        Version     = "3.2.5"
         DisplayName = "Coal LLC 2.0 - Next-Gen Sequel Edition (AIO)"
         ZipFile     = "Coal_LLC_2_0_AIO.zip"
         Description = "100% Standalone Next-Gen Sequel Overhaul: Industrial Automation (Conveyors, Blast Furnaces, Seismic Thumpers, Quantum Pylons), Roguelite Boardroom Relic Drafts & Flash Contracts, Dynamic Dusk/Biomes & All-HD Remaster, 32GB High-RAM 144 FPS Engine (F3 HUD), and Twin-Stick Controller Support."
@@ -213,7 +213,17 @@ foreach ($packKey in ($byPack.Keys | Sort-Object)) {
 }
 Write-Host "Built $indCount individual ModLoader zips in repo/mods/."
 
-# 2. Build 100% FLAT (ZERO nested .zip!) Single-Archive ModLoader AIOs for all 8 multi-mod Nexus packs
+# Global map of every bundled submod -> its Vortex-safe single-folder path inside its owning AIO pack
+$subToPackResPath = @{}
+foreach ($pk in $packMeta.Keys) {
+    $ownerPackId = "gareth-$($packMeta[$pk].Name)"
+    foreach ($sm in @($byPack[$pk])) {
+        $subToPackResPath[$sm] = "res://mods-unpacked/$ownerPackId/submods/$sm"
+    }
+}
+$textExts = @(".gd", ".tscn", ".tres", ".json", ".cfg", ".gdshader")
+
+# 2. Build 100% VORTEX-PROOF Single-Folder Flat (ZERO nested .zip!) ModLoader AIOs for all 8 multi-mod Nexus packs
 foreach ($packKey in ($packMeta.Keys | Sort-Object)) {
     $meta    = $packMeta[$packKey]
     $packId  = "gareth-$($meta.Name)"
@@ -274,7 +284,7 @@ func _init() -> void:
 		if ModLoaderStore and ModLoaderStore.mod_data.has(sub_id):
 			ModLoaderLog.info("Skipping bundled submod %s (already loaded standalone)." % sub_id, PACK_MOD_ID)
 			continue
-		var sub_script_path := "res://mods-unpacked/%s/_submod_main.gd" % sub_id
+		var sub_script_path := "res://mods-unpacked/%s/submods/%s/_submod_main.gd" % [PACK_MOD_ID, sub_id]
 		if not ResourceLoader.exists(sub_script_path) and not FileAccess.file_exists(sub_script_path):
 			ModLoaderLog.error("Missing bundled submod script: %s" % sub_script_path, PACK_MOD_ID)
 			continue
@@ -591,13 +601,28 @@ func _extract_ret_type(source_code: String, close_paren: int, body_start: int) -
             Get-ChildItem $subUnpackedDir -Recurse -File | ForEach-Object {
                 $relInsideMod = $_.FullName.Substring($subUnpackedDir.Length + 1).Replace('\', '/')
                 if ($relInsideMod -eq "mod_main.gd") {
-                    $targetEntry = "mods-unpacked/$subId/_submod_main.gd"
+                    $targetEntry = "mods-unpacked/$packId/submods/$subId/_submod_main.gd"
                 } elseif ($relInsideMod -eq "manifest.json") {
-                    $targetEntry = "mods-unpacked/$subId/_submod_manifest.json"
+                    $targetEntry = "mods-unpacked/$packId/submods/$subId/_submod_manifest.json"
                 } else {
-                    $targetEntry = "mods-unpacked/$subId/$relInsideMod"
+                    $targetEntry = "mods-unpacked/$packId/submods/$subId/$relInsideMod"
                 }
-                Add-BytesToZip $za $targetEntry ([System.IO.File]::ReadAllBytes($_.FullName))
+                if ($textExts -contains $_.Extension.ToLowerInvariant()) {
+                    $txt = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
+                    # Rewrite ModLoaderMod.get_unpacked_dir() calls inside bundled submods to the Vortex-safe submods folder
+                    $txt = $txt.Replace("ModLoaderMod.get_unpacked_dir().path_join(", "`"res://mods-unpacked/$packId/submods`".path_join(")
+                    $txt = $txt.Replace("ModLoaderMod.get_unpacked_dir() + `"/`"", "`"res://mods-unpacked/$packId/submods/`"")
+                    # Rewrite every bundled submod res://mods-unpacked/<id>/ path to its Vortex-safe single-folder path
+                    foreach ($kv in $subToPackResPath.GetEnumerator()) {
+                        $oldP = "res://mods-unpacked/$($kv.Key)/"
+                        if ($txt.Contains($oldP)) {
+                            $txt = $txt.Replace($oldP, "$($kv.Value)/")
+                        }
+                    }
+                    Add-BytesToZip $za $targetEntry ($utf8NoBom.GetBytes($txt))
+                } else {
+                    Add-BytesToZip $za $targetEntry ([System.IO.File]::ReadAllBytes($_.FullName))
+                }
             }
         }
     } finally {
@@ -605,17 +630,19 @@ func _extract_ret_type(source_code: String, close_paren: int, body_start: int) -
         $fs.Dispose()
     }
 
-    # Verify flat archive invariants
+    # Verify Vortex-proof single-folder flat archive invariants
     $verifyZip = [System.IO.Compression.ZipFile]::OpenRead($outZip)
     try {
         $nestedZips = @($verifyZip.Entries | Where-Object { $_.FullName -match '\.zip$' }).Count
         $modMains   = @($verifyZip.Entries | Where-Object { $_.FullName -match '^mods-unpacked/[^/]+/mod_main\.gd$' })
         $manifests  = @($verifyZip.Entries | Where-Object { $_.Name -eq 'manifest.json' })
+        $stray      = @($verifyZip.Entries | Where-Object { $_.FullName -ne 'manifest.json' -and -not $_.FullName.StartsWith("mods-unpacked/$packId/") }).Count
         if ($nestedZips -ne 0) { throw "Nested zip detected in $outZip!" }
         if ($modMains.Count -ne 1) { throw "Expected 1 depth-3 mod_main.gd in $outZip, got $($modMains.Count)!" }
         if ($manifests.Count -ne 2) { throw "Expected 2 manifest.json in $outZip, got $($manifests.Count)!" }
+        if ($stray -ne 0) { throw "Found $stray entries outside mods-unpacked/$packId/ in $outZip (Vortex would strip them)!" }
         $kb = [Math]::Round((Get-Item $outZip).Length / 1KB, 1)
-        Write-Host ("VERIFIED FLAT AIO: {0} ({1} submods, {2} entries, 0 nested zips, {3} KB)" -f $meta.ZipFile, $submods.Count, $verifyZip.Entries.Count, $kb)
+        Write-Host ("VERIFIED VORTEX-SAFE FLAT AIO: {0} ({1} submods, {2} entries, 0 stray, 0 nested zips, {3} KB)" -f $meta.ZipFile, $submods.Count, $verifyZip.Entries.Count, $kb)
     } finally {
         $verifyZip.Dispose()
     }
