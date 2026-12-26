@@ -65,17 +65,17 @@ static func compute_stratum(pos: Vector2i) -> int:
 	var step_offset: int = ((bx * 37 + 13) % 5) - 2
 	var depth: int = pos.y + step_offset
 	if depth <= 11:
-		return 1 # Overworld Dirt / Topsoil
+		return 0 # Overworld Dirt / Topsoil (BASIC_CLAY)
 	elif depth <= 40:
-		return 2 # Classic Grey Stone (Coal, Copper, Iron)
+		return 3 # Classic Grey Stone (BASIC_STONE — Coal, Copper, Iron)
 	elif depth <= 68:
-		return 3 # Upper Deepslate / Sapphire & Gold Caves
-	elif depth <= 95:
-		return 4 # Deep Cavern (Emeralds & Rich Veins)
-	elif depth <= 125:
-		return 5 # Magma & Diamond Zone
+		return 6 # Deep Crystal / Diamond Cavern (BASIC_ICE)
+	elif depth <= 98:
+		return 9 # Glowing Magma / Lava Pockets (BASIC_FIRE)
+	elif depth <= 128:
+		return 12 # Deepslate / Obsidian (BASIC_DARK)
 	else:
-		return clampi(6 + int((depth - 125) / 24), 6, 15)
+		return clampi(13 + int((depth - 128) / 26), 13, 19)
 
 static func carve_voxel_caves(chunk) -> void:
 	if not is_instance_valid(chunk):

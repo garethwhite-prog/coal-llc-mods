@@ -20,7 +20,7 @@ static func ensure_level_registered() -> void:
 		custom_level.level_name = "Windows XP Bliss"
 		custom_level.level = LEVEL_ID
 		custom_level.mining_scene_path = "res://scenes/Stages/MineRegion.tscn"
-		custom_level.level_description = "The iconic rolling green hills, azure sky, and puffy cumulus clouds sculpted directly into the mine strata!\nEasy-carve colourful layers packed with sapphire & emerald veins."
+		custom_level.level_description = "The iconic rolling green hills, azure sky, and puffy cumulus clouds sculpted directly into the mine strata!\nStarter-friendly colourful layers packed with sapphire & emerald veins."
 		custom_level.level_difficulty = GameLevel.Difficulty.REGULAR
 		custom_level.level_image = _load_preview()
 		lvl_mgr.all_levels[LEVEL_ID] = {
@@ -60,21 +60,40 @@ static func compute_stratum(pos: Vector2i) -> int:
 	var fy: float = float(pos.y)
 
 	# Sweeping iconic Bliss rolling hill contour
-	var hill_y: float = 42.0 + 13.0 * sin(fx * 0.038 + 0.6) + 5.0 * cos(fx * 0.09)
+	var hill_y: float = 34.0 + 11.0 * sin(fx * 0.042 + 0.5) + 4.0 * cos(fx * 0.095)
 
 	if fy < hill_y:
-		# Azure sky zone with fluffy white cumulus cloud pockets
-		var cx: float = fposmod(fx + 60.0, 56.0) - 28.0
-		var cy1: float = fy - (16.0 + 4.0 * sin(fx * 0.02))
-		var cy2: float = fy - (22.0 + 3.0 * cos(fx * 0.03))
-		var in_cloud: bool = ((cx * cx) / 144.0 + (cy1 * cy1) / 28.0) < 1.0 or (((cx - 9.0) * (cx - 9.0)) / 90.0 + (cy2 * cy2) / 22.0) < 1.0
+		# Azure sky zone (BASIC_ICE = lvl 6) with fluffy white cumulus cloud pockets (BASIC_STONE = lvl 3)
+		var cx: float = fposmod(fx + 56.0, 52.0) - 26.0
+		var cy1: float = fy - (13.0 + 3.5 * sin(fx * 0.025))
+		var cy2: float = fy - (18.0 + 2.5 * cos(fx * 0.035))
+		var in_cloud: bool = ((cx * cx) / 115.0 + (cy1 * cy1) / 22.0) < 1.0 or (((cx - 8.0) * (cx - 8.0)) / 72.0 + (cy2 * cy2) / 16.0) < 1.0
 		if in_cloud:
-			return 2 # Bright pale silver-white cloud stone
-		return 3 # Vivid azure-sapphire sky rock
-	elif fy < hill_y + 30.0:
-		# Sunlit rolling emerald-green meadow hill band
-		return 8
+			return 3 # Bright pale white-grey cumulus clouds
+		return 6 # Vivid cerulean azure sky (BASIC_ICE)
+	elif fy < hill_y + 24.0:
+		# Sunlit rolling emerald-green meadow hill band (BASIC_GREEN = lvl 13)
+		return 13
 	else:
-		# Golden earth & deep crystalline wave strata beneath the meadow
-		var below: float = fy - (hill_y + 30.0)
-		return clampi(4 + int(below / 20.0), 4, 15)
+		# Rich earth & crystalline strata beneath the green meadow
+		var below: float = fy - (hill_y + 24.0)
+		if below < 18.0:
+			return 0 # Warm soil/clay beneath the grass roots
+		elif below < 42.0:
+			return 3 # Stone
+		elif below < 70.0:
+			return 9 # Deep magma
+		else:
+			return clampi(12 + int((below - 70.0) / 28.0), 12, 19)
+
+static func scale_damage_for_pos(gpos: Vector2i, damage: float) -> float:
+	# Normalize health of high-tier decorative sky (lvl 6, 10k HP) & green hill (lvl 13, 1B HP) so Day 1 pickaxes mine smoothly
+	var lvl: int = compute_stratum(gpos)
+	if gpos.y > 0 and gpos.y <= 78:
+		if lvl == 13:
+			return damage * 10000000.0
+		elif lvl == 6:
+			return damage * 100.0
+		elif lvl == 3:
+			return damage * 10.0
+	return damage

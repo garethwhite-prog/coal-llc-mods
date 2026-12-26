@@ -144,7 +144,7 @@ $packMeta = @{
     }
     "05_Custom_Maps_Biomes_And_Hazards" = @{
         Name        = "pack_05_custom_maps_aio"
-        Version     = "1.5.1"
+        Version     = "1.5.2"
         DisplayName = "Pack 05: Custom Maps, Biomes & Seismic Hazards (AIO)"
         ZipFile     = "05_Custom_Maps_Biomes_And_Hazards_AIO.zip"
         Description = "9-Mod Custom Mine Topologies & Biomes Pack (Lost Expedition, Tectonic Faultline, Living Canvas, Abyssal Trench, Diagonal Seams, Voxel Overworld Minecraft Map, Windows XP Bliss Map, Layer Shifts 6-12, and Seismic Hazards)."
