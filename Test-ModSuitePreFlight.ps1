@@ -3,7 +3,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$repoRoot = "C:\Dev\coal-llc-mods"
+$repoRoot = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
 $steamRoot = "C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC"
 $steamDump = Join-Path $steamRoot "_dump"
 $failures = New-Object System.Collections.Generic.List[string]
@@ -20,6 +20,7 @@ function Add-Issue([string]$modName, [string]$msg) {
 function Test-ResPathExists([string]$resPath) {
     if ($resPath -notmatch '^res://(.+)$') { return $false }
     $rel = $Matches[1].Replace("/", "\")
+    if ($rel -notlike "mods-unpacked\*" -and -not (Test-Path $steamDump)) { return $true }
     if (Test-Path (Join-Path $steamDump $rel)) { return $true }
     if ($rel -like "mods-unpacked\*") {
         $parts = $rel.Split("\")

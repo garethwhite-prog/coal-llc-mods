@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-$repo         = "C:\Dev\coal-llc-mods"
+$repo         = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
 $modsUnpacked = Join-Path $repo "mods-unpacked"
 $modsZipDir   = Join-Path $repo "mods"
 $packsRoot    = Join-Path $repo "dist\nexus_packs"
