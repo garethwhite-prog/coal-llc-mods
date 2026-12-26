@@ -109,14 +109,15 @@ static func apply_to_tileset(ts: TileSet, enable_hd_art: bool, shader_active: bo
 			continue
 
 		var src_copy := img.duplicate() as Image
-		var inlay16: Image = _get_downsampled_inlay_16() if (not shader_active) else null
+		var inlay16: Image = _get_downsampled_inlay_16()
 
-		# Replace every ore/gem cell's background with clean speck-free BASIC rock from the same layer
+		# Replace every ore/gem cell's background with clean speck-free BASIC rock from the same layer,
+		# and ALWAYS bake the vivid sculpted gem/ore inlay onto the tile so ores are 100% visible on every GPU/chunk!
 		for cell in ORE_CELLS:
 			var basic_col: int = (cell.x + cell.y) % 4
 			var dst_pos := Vector2i(cell.x * 16, cell.y * 16)
 			img.blit_rect(src_copy, Rect2i(basic_col * 16, 0, 16, 16), dst_pos)
-			if not shader_active and inlay16 != null:
+			if inlay16 != null:
 				img.blend_rect(inlay16, Rect2i(cell.x * 16, cell.y * 16, 16, 16), dst_pos)
 
 		if shader_active:
