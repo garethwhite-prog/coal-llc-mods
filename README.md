@@ -106,9 +106,17 @@ All 60+ mods are organized into **9 modular Nexus Mods packs** (available as Vor
 
 ## 🛠️ Installation
 
+### Option A — 1-Click Windows Auto-Installer (No Vortex Required!)
+Open **PowerShell** and paste this single line (or double-click [`Install-CoalLLC-2.0.bat`](Install-CoalLLC-2.0.bat)):
+```powershell
+irm https://raw.githubusercontent.com/garethwhite-prog/coal-llc-mods/main/Install-CoalLLC-2.0.ps1 | iex
+```
+It automatically locates your Steam *Coal LLC* library, lets you choose **Coal LLC 2.0 Essential** or the **Complete 9-Pack Suite (69 mods)**, verifies every `.zip`, and clears stale hook caches!
+
+### Option B — Vortex / Manual Install
 1. Install **Godot ModLoader 7.0.1** for *Coal LLC* (v1.4.1.1).
-2. Download **[Pack 01: Core Framework & Save Suite](https://www.nexusmods.com/coalllc/mods/28)** and any additional packs via **Vortex** (using Der-Floh's Coal LLC Support extension) or manually copy the `.zip` files into `<Coal LLC>\Coal LLC\mods\`.
-3. Whenever updating mods with new script hooks, delete `<Coal LLC>\Coal LLC\mod-hooks.zip` while the game is closed so ModLoader cleanly regenerates the hook cache on next launch.
+2. Download **[Coal LLC 2.0 (#37)](https://www.nexusmods.com/coalllc/mods/37)** and any additional packs via **Vortex** (using Der-Floh's Coal LLC Support extension) or manually copy the flat `.zip` files into `<Coal LLC>\Coal LLC\mods\` (do **not** extract).
+3. All flat AIO packs include our embedded **`SafeModHookPacker`**, which automatically builds a crash-proof `mod-hooks.zip` on launch.
 
 ---
 
