@@ -10,11 +10,11 @@ func _profession_effect(data: Dictionary) -> Dictionary:
 	if data.has("inventory_starters"):
 		var sword_res = null
 		var root = Engine.get_main_loop().root
-	var mod_node = root.get_node_or_null("ModLoader/gareth-knight_class_mod")
-	if mod_node == null:
-		var ml = root.get_node_or_null("ModLoader")
-		if ml:
-			mod_node = ml.find_child("gareth-knight_class_mod", true, false)
+		var mod_node = root.get_node_or_null("ModLoader/gareth-knight_class_mod")
+		if mod_node == null:
+			var ml = root.get_node_or_null("ModLoader")
+			if ml:
+				mod_node = ml.find_child("gareth-knight_class_mod", true, false)
 		if mod_node and ("starter_weapon" in mod_node) and mod_node.starter_weapon:
 			sword_res = mod_node.starter_weapon
 		elif ResourceLoader.exists("res://mods-unpacked/gareth-knight_class_mod/items/KnightSword_01_shoddy.tres"):

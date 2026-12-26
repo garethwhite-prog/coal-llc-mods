@@ -172,7 +172,7 @@ static func normalize_pickup_sprites(pickup_obj) -> void:
 				s.scale = base_sc
 				s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
-static func normalize_flying_item(node: Node) -> void:
+static func normalize_flying_item(node) -> void:
 	if not is_instance_valid(node):
 		return
 	var parent_n: Node = node.get_parent()
@@ -209,7 +209,7 @@ static func normalize_flying_item(node: Node) -> void:
 	if not scaled_any and (node is Node2D):
 		(node as Node2D).scale = Vector2.ONE * (9.5 / 16.0)
 
-static func normalize_all_mine_pickups(mine: Node) -> void:
+static func normalize_all_mine_pickups(mine) -> void:
 	if not is_instance_valid(mine):
 		return
 	for child in mine.get_children():
@@ -223,7 +223,7 @@ static func normalize_all_mine_pickups(mine: Node) -> void:
 			if "sprites" in child and "pickupItem" in child:
 				normalize_pickup_sprites(child)
 
-static func normalize_world_item_node(node: Node) -> void:
+static func normalize_world_item_node(node) -> void:
 	if not is_instance_valid(node):
 		return
 	if "sprites" in node and "pickupItem" in node:

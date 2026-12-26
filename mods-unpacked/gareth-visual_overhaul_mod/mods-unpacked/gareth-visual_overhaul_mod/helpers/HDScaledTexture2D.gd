@@ -1,5 +1,6 @@
-class_name HDScaledTexture2D
 extends Texture2D
+
+const SELF_PATH: String = "res://mods-unpacked/gareth-visual_overhaul_mod/helpers/HDScaledTexture2D.gd"
 
 var source_texture: Texture2D = null
 var logical_width: int = 16
@@ -14,7 +15,10 @@ static func wrap(tex: Texture2D, target_px: int = 16) -> Texture2D:
 	var h: int = tex.get_height()
 	if w <= target_px and h <= target_px:
 		return tex
-	var wrapper := HDScaledTexture2D.new()
+	var self_script: Script = load(SELF_PATH) as Script
+	if self_script == null:
+		return tex
+	var wrapper = self_script.new()
 	wrapper.source_texture = tex
 	if w >= h and w > 0:
 		wrapper.logical_width = target_px
