@@ -1,0 +1,32 @@
+{
+	"name": "xp_bliss_map_mod",
+	"namespace": "gareth",
+	"version_number": "1.0.0",
+	"description": "Adds the Windows XP Bliss custom map (Map 107): Iconic sunlit cerulean sky, puffy white cloud veins, and sweeping emerald-green rolling hills sculpted right into the quarry strata with an HD-2D World Select preview.",
+	"website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": [
+				"Gareth"
+			],
+			"optional_dependencies": [],
+			"compatible_game_version": [
+				"1.4.1.1"
+			],
+			"compatible_mod_loader_version": [
+				"7.0.1"
+			],
+			"incompatibilities": [],
+			"load_before": [],
+			"tags": [
+				"Map",
+				"Biome",
+				"Custom"
+			],
+			"config_schema": {},
+			"description_rich": "Windows XP Bliss (Map 107) — Classic blue sky, cumulus clouds, and rolling green hill strata.",
+			"image": ""
+		}
+	}
+}

@@ -77,8 +77,8 @@ All 60+ mods are organized into **9 modular Nexus Mods packs** (available as Vor
       <a href="https://www.nexusmods.com/coalllc/mods/32">
         <img src="docs/media/pack_05_custom_maps.jpg" alt="Pack 05: Custom Maps, Biomes & Seismic Hazards" />
       </a>
-      <h3><a href="https://www.nexusmods.com/coalllc/mods/32">Pack 05 — Custom Maps, Biomes &amp; Hazards (v1.4.0)</a></h3>
-      <p><b>7 mods:</b> 5 bespoke maps with hand-painted Nano Banana HD-2D World Select geological cross-sections — <i>Lost Expedition</i> (101), <i>Tectonic Faultline</i> (102), <i>The Living Canvas</i> (103), <i>The Abyssal Trench</i> (104), and <i>Diagonal Seams</i> (105) — plus Rock Layer Shifts 6–12 and Seismic Hazards.</p>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/32">Pack 05 — Custom Maps, Biomes &amp; Hazards (v1.5.0)</a></h3>
+      <p><b>9 mods:</b> 7 bespoke maps with hand-painted Nano Banana HD-2D World Select geological cross-sections — <i>Lost Expedition</i> (101), <i>Tectonic Faultline</i> (102), <i>The Living Canvas</i> (103), <i>The Abyssal Trench</i> (104), <i>Diagonal Seams</i> (105), <i>Voxel Overworld</i> (106, Minecraft-style blocky strata &amp; caves), and <i>Windows XP Bliss</i> (107, iconic blue sky, cumulus clouds &amp; rolling green hills) — plus Rock Layer Shifts 6–12 and Seismic Hazards.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://www.nexusmods.com/coalllc/mods/33">

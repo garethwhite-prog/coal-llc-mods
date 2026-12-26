@@ -39,7 +39,10 @@ const WORLD_MAP: Dictionary = {
 	"living canvas": "worlds/world_living_canvas.jpg",
 	"the abyssal trench": "worlds/world_abyssal_trench.jpg",
 	"abyssal trench": "worlds/world_abyssal_trench.jpg",
-	"diagonal seams": "worlds/world_diagonal_seams.jpg"
+	"diagonal seams": "worlds/world_diagonal_seams.jpg",
+	"voxel overworld": "worlds/world_voxel_overworld.jpg",
+	"windows xp bliss": "worlds/world_xp_bliss.jpg",
+	"xp bliss": "worlds/world_xp_bliss.jpg"
 }
 
 const CLASS_MAP: Dictionary = {

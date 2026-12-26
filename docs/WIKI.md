@@ -146,6 +146,8 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | `gareth-living_canvas_mod` | `v1.1.0` | `103` | Image-to-strata mosaic quarry — import any PNG/photo directly into playable subterranean strata, with rainbow mosaic HD-2D World Select cross-section! |
 | `gareth-abyssal_trench_mod` | `v1.2.0` | `104` | Underwater twilight sapphire & basalt trench featuring hydrothermal black-smoker vents and HD-2D World Select cross-section. |
 | `gareth-diagonal_map_mod` | `v1.1.0` | `105` | 45-degree rotated diagonal ore strata with standalone compatibility and HD-2D World Select cross-section. |
+| `gareth-minecraft_map_mod` | `v1.0.0` | `106` | **Voxel Overworld** — Minecraft-inspired blocky dirt, stone, deepslate, and magma strata with carved subterranean caves and HD-2D World Select cross-section. |
+| `gareth-xp_bliss_map_mod` | `v1.0.0` | `107` | **Windows XP Bliss** — Iconic cerulean sky, puffy white cloud pockets, and sweeping emerald-green rolling hills sculpted into the quarry strata with HD-2D World Select cross-section. |
 | `gareth-more_layer_shifts_mod` | `v1.1.0` | — | Extends Shift Rock Layers from 6 up to 12 for deeper stratum progression. |
 | `gareth-seismic_hazards_mod` | `v1.2.0` | — | Seismic hazards framework (zero-overhead idle mode). |
 

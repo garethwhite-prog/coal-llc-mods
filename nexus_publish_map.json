@@ -227,6 +227,18 @@
                                     "nexus_mod_id":  32,
                                     "nexus_file_id":  0
                                 },
+    "gareth-minecraft_map_mod":  {
+                                     "pack":  "05_Custom_Maps_Biomes_And_Hazards",
+                                     "version":  "1.0.0",
+                                     "nexus_mod_id":  32,
+                                     "nexus_file_id":  0
+                                 },
+    "gareth-xp_bliss_map_mod":  {
+                                    "pack":  "05_Custom_Maps_Biomes_And_Hazards",
+                                    "version":  "1.0.0",
+                                    "nexus_mod_id":  32,
+                                    "nexus_file_id":  0
+                                },
     "gareth-more_layer_shifts_mod":  {
                                          "pack":  "05_Custom_Maps_Biomes_And_Hazards",
                                          "version":  "1.1.0",

@@ -1,0 +1,32 @@
+{
+	"name": "minecraft_map_mod",
+	"namespace": "gareth",
+	"version_number": "1.0.0",
+	"description": "Adds the Voxel Overworld custom map (Map 106): Minecraft-inspired blocky dirt, stone, deepslate, lava pockets, and carved underground caverns with an HD-2D World Select preview.",
+	"website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
+	"dependencies": [],
+	"extra": {
+		"godot": {
+			"authors": [
+				"Gareth"
+			],
+			"optional_dependencies": [],
+			"compatible_game_version": [
+				"1.4.1.1"
+			],
+			"compatible_mod_loader_version": [
+				"7.0.1"
+			],
+			"incompatibilities": [],
+			"load_before": [],
+			"tags": [
+				"Map",
+				"Biome",
+				"Custom"
+			],
+			"config_schema": {},
+			"description_rich": "Voxel Overworld (Map 106) — Minecraft-style blocky strata, carved underground caves, and lava caverns.",
+			"image": ""
+		}
+	}
+}
