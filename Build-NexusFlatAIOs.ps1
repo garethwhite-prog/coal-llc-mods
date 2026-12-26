@@ -160,10 +160,10 @@ $packMeta = @{
     }
     "07_Mining_QoL_Logistics_And_Performance" = @{
         Name        = "pack_07_mining_qol_aio"
-        Version     = "2.7.3"
+        Version     = "2.8.0"
         DisplayName = "Pack 07: Mining QoL & Logistics Suite (AIO)"
         ZipFile     = "07_Mining_QoL_Logistics_And_Performance_AIO.zip"
-        Description = "10-Mod Mining Quality-of-Life, Emergency Vacuum Deposit, Layer Shifts, Auto-Ladders, and Inventory Stack Suite."
+        Description = "11-Mod Mining Quality-of-Life, Daytime Scrap & Amazon Same-Day Delivery (Hotkey B), Emergency Vacuum Deposit, Auto-Ladders, and Inventory Stack Suite."
         LoadBefore  = @()
     }
     "09_Coal_LLC_2_0" = @{

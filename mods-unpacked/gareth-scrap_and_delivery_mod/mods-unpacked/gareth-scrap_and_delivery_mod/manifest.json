@@ -1,15 +1,16 @@
 {
   "name": "scrap_and_delivery_mod",
   "namespace": "gareth",
-  "version_number": "1.0.0",
-  "description": "Sell items during daytime shifts for 50% scrap value, and order same-day Amazon emergency supply drops with 10s delivery.",
+  "version_number": "1.1.0",
+  "description": "Sell items during daytime shifts for 50% scrap value, and order same-day Amazon emergency supply drops with 10s parachute delivery (Hotkey B).",
   "website_url": "https://github.com/garethwhite-prog/coal-llc-mods",
-  "dependencies": ["gareth-mod_manager_mod"],
+  "dependencies": [],
   "extra": {
     "godot": {
       "display_name": "Daytime Scrap & Amazon Delivery",
       "category": "Quality of Life",
       "authors": ["Gareth White"],
+      "optional_dependencies": ["gareth-mod_manager_mod"],
       "compatible_mod_loader_version": ["7.0.1"],
       "compatible_game_version": ["1.4.1.1"]
     }

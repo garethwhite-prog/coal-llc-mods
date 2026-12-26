@@ -93,8 +93,8 @@ All 60+ mods are organized into **9 modular Nexus Mods packs** (available as Vor
       <a href="https://www.nexusmods.com/coalllc/mods/34">
         <img src="docs/media/pack_07_qol_performance.jpg" alt="Pack 07: Mining QoL, Logistics & Performance" width="60%" />
       </a>
-      <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL &amp; Logistics (v2.7.0)</a></h3>
-      <p><b>10 mods:</b> Streamlined pure QoL &amp; Logistics pack (zero conflict with Coal LLC 2.0): Emergency Ore Deposit v1.2 (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/34">Pack 07 — Mining QoL &amp; Logistics (v2.8.0)</a></h3>
+      <p><b>11 mods:</b> Streamlined pure QoL &amp; Logistics pack (zero conflict with Coal LLC 2.0): Daytime Scrap &amp; Amazon Same-Day Delivery v1.1 (Hotkey B, 10s parachute drops &amp; 50% ore scrap), Emergency Ore Deposit v1.2 (F6/G), InfiniPlatform, Expanded Reach v1.1, Inventory Slots T4–10, Float-Safe Inventory Stacks T7–16, Chest Variance &amp; Booby Traps, Elemental Transmutation, Prospector's Beacon, Auto-Ladder, and Game Speed HUD.</p>
       <p><b>+ Standalone Flagships:</b> <a href="https://www.nexusmods.com/coalllc/mods/37"><b>Coal LLC 2.0 (Nexus #37)</b></a> (All HD Icons/Worlds/UI, 144 FPS High-RAM Engine &amp; Controller Support) &amp; <a href="https://www.nexusmods.com/coalllc/mods/36"><b>Universal Language Pack (Nexus #36)</b></a> (28 World Languages).</p>
     </td>
   </tr>

@@ -191,12 +191,13 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 
 ---
 
-## Pack 07 — Mining QoL & Logistics (Nexus #34, v2.7.0)
+## Pack 07 — Mining QoL & Logistics (Nexus #34, v2.8.0)
 
 ![Pack 07: Mining QoL & Logistics](media/pack_07_qol_performance.jpg)
 
 | Mod ID | Version | Description |
 | :--- | :--- | :--- |
+| `gareth-scrap_and_delivery_mod` | `v1.1.0` | **Daytime Scrap & Amazon Same-Day Delivery** (`B` hotkey + docked HUD button): 10-second mid-shift parachute supply drops (bombs, drills, ladders, lanterns, pickaxes) and 50% daytime ore scrap recycling from the backpack. |
 | `gareth-emergency_deposit_mod` | `v1.2.0` | Emergency ore teleport beacon (`F6` / `G`): banks 25% of carried ore straight to stockpile from anywhere (HUD cleanly hidden outside mines). |
 | `gareth-infini_platform_mod` | `v1.0.0` | Builds a continuous horizontal bridge across open gaps up to solid walls (max 200 blocks). |
 | `gareth-reach_expansion_mod` | `v1.1.0` | Rare Bonus Shop perk (`$15,000`) expanding stockpile and NPC interaction reach by +1 tile (+24px) with O(1) cached player lookup. |
@@ -213,7 +214,6 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 ## 10. Bonus & Standalone Community Mods
 
 - **`gareth-henry_the_hoover_mod`** (`v2.0.0`) — Nano Banana 256×256 HD Numatic Henry/Hetty/Harry/George/Charles 5-tier vacuum cleaner reskin (RAM-cached hue-shifted tiers + 1.0s audio rate limit).
-- **`gareth-scrap_and_delivery_mod`** (`v1.0.0`) — Mid-shift 50% scrap recycling and 10-second Amazon parachute deliveries (`B`).
 - **`gareth-donkey_kong_mod`** (`v1.0.0`) — Surface gorilla hazard tossing rolling stun barrels down shafts.
 - **`gareth-teletubbies_mod`** (`v1.1.0`) — Noo-Noo vacuum reskin, Baby Sun timer, and colourful workforce reskins (cached per-entity tinting).
 - **`gareth-thomas_tank_engine_mod`** (`v1.0.0`) — Playable mine-floor shuttle railway overhaul.
