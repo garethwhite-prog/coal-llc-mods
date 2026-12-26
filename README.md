@@ -116,7 +116,7 @@ It automatically locates your Steam *Coal LLC* library, lets you choose **Coal L
 ### Option B — Vortex / Manual Install
 1. Install **Godot ModLoader 7.0.1** for *Coal LLC* (v1.4.1.1).
 2. Download **[Coal LLC 2.0 (#37)](https://www.nexusmods.com/coalllc/mods/37)** and any additional packs via **Vortex** (using Der-Floh's Coal LLC Support extension) or manually copy the flat `.zip` files into `<Coal LLC>\Coal LLC\mods\` (do **not** extract).
-3. All flat AIO packs include our embedded **`SafeModHookPacker`**, which automatically builds a crash-proof `mod-hooks.zip` on launch.
+3. All flat AIO packs include our embedded **`SafeModHookPacker`**, which automatically generates a crash-proof `mod-hooks.zip` on your first launch — **simply close and relaunch *Coal LLC* once** after installing or updating so all new hooks and Main Menu buttons activate!
 
 ---
 
