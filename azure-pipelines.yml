@@ -38,7 +38,7 @@ stages:
       - job: BuildAndTest
         displayName: 'Validate 69 Mods & Build 9 Vortex-Safe AIOs'
         pool:
-          vmImage: 'windows-latest'
+          name: '$(SelfHostedPoolName)'
         steps:
           - checkout: self
             fetchDepth: 1
@@ -140,7 +140,7 @@ stages:
       - job: PrepareRelease
         displayName: 'Generate SHA256 Release Manifest & Nexus Upload Bundle'
         pool:
-          vmImage: 'windows-latest'
+          name: '$(SelfHostedPoolName)'
         steps:
           - checkout: self
             fetchDepth: 1
