@@ -1,6 +1,7 @@
 param(
     [string]$SteamGameDir = "C:\Program Files (x86)\Steam\steamapps\common\Coal LLC\Coal LLC",
-    [string]$UserDataDir  = "C:\Users\garet\AppData\Roaming\Godot\app_userdata\Coal LLC"
+    [string]$UserDataDir  = "C:\Users\garet\AppData\Roaming\Godot\app_userdata\Coal LLC",
+    [string]$DumpDir      = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -201,7 +202,7 @@ public static class GodotHookBuilder {
 }
 
 $modsDir  = Join-Path $SteamGameDir "mods"
-$dumpDir  = Join-Path $SteamGameDir "_dump"
+$dumpDir  = if ($DumpDir) { $DumpDir } else { Join-Path $SteamGameDir "_dump" }
 $hooksZip = Join-Path $SteamGameDir "mod-hooks.zip"
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 

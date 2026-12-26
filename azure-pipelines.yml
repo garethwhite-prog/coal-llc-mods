@@ -111,11 +111,11 @@ stages:
               path: '$(Pipeline.Workspace)\packs'
 
           - task: PowerShell@2
-            displayName: 'Run Tier 3 Real Godot 4.4.1 Headless Boot Smoke Test'
+            displayName: 'Run Tier 3 Workstation Vanilla _dump & Hook Integration Audit'
             inputs:
               targetType: 'filePath'
               filePath: '$(Build.SourcesDirectory)\tests\Test-GodotBootSmoke.ps1'
-              arguments: '-OutputXml "$(Build.SourcesDirectory)\tests\results\godot-smoke-results.xml"'
+              arguments: '-PacksDir "$(Pipeline.Workspace)\packs" -OutputXml "$(Build.SourcesDirectory)\tests\results\godot-smoke-results.xml"'
               pwsh: false
 
           - task: PublishTestResults@2
