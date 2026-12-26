@@ -71,7 +71,9 @@ if (-not $exited) {
 $bootSec = ((Get-Date) - $t0).TotalSeconds
 
 $logFresh = (Test-Path $godotLog) -and ((Get-Item $godotLog).LastWriteTimeUtc -gt $prevModTime)
-Add-SmokeCase "Godot 4.4.1 headless launch produced fresh godot.log" $logFresh (if (-not $logFresh) { "godot.log was not updated" } else { "" }) $bootSec
+$freshMsg = ""
+if (-not $logFresh) { $freshMsg = "godot.log was not updated" }
+Add-SmokeCase "Godot 4.4.1 headless launch produced fresh godot.log" $logFresh $freshMsg $bootSec
 
 if ($logFresh) {
     $gLines = Get-Content $godotLog -ErrorAction SilentlyContinue
@@ -84,7 +86,9 @@ if ($logFresh) {
     if (Test-Path $mlLog) {
         $mlLines = Get-Content $mlLog -ErrorAction SilentlyContinue
         $loadedOk = ($mlLines | Select-String -Pattern 'DONE: Loaded \d+ mod files into the virtual filesystem').Count -gt 0
-        Add-SmokeCase "ModLoader 7.0.1 mounted mod archives into VFS cleanly" $loadedOk (if (-not $loadedOk) { "Missing DONE: Loaded mod files line in modloader.log" } else { "" }) 0.1
+        $loadedMsg = ""
+        if (-not $loadedOk) { $loadedMsg = "Missing DONE: Loaded mod files line in modloader.log" }
+        Add-SmokeCase "ModLoader 7.0.1 mounted mod archives into VFS cleanly" $loadedOk $loadedMsg 0.1
     }
 }
 
