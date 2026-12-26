@@ -80,13 +80,14 @@ static func compute_stratum(pos: Vector2i) -> int:
 static func carve_voxel_caves(chunk) -> void:
 	if not is_instance_valid(chunk):
 		return
-	if not ("tile_data" in chunk) or not (chunk.tile_data is Array):
+	if not ("tiles" in chunk) or not (chunk.tiles is Array):
 		return
-	if not chunk.has_method("array_to_global_pos") or not chunk.has_method("set_cell"):
+	if not chunk.has_method("array_to_global_pos") or not chunk.has_method("build_tile"):
 		return
-	var td: Array = chunk.tile_data
+	var empty_tile = chunk.Tiles.EMPTY if ("Tiles" in chunk) else 0
+	var td: Array = chunk.tiles
 	for idx in range(td.size()):
-		if td[idx] == null:
+		if td[idx] == empty_tile:
 			continue
 		var gpos: Vector2i = Vector2i(chunk.array_to_global_pos(idx))
 		# Keep the top dirt/surface intact so players spawn safely
@@ -97,7 +98,6 @@ static func carve_voxel_caves(chunk) -> void:
 		var qy: float = floor(float(gpos.y) / 2.0)
 		var wave1: float = sin(qx * 0.22 + qy * 0.14) + cos(qx * 0.11 - qy * 0.27)
 		var tunnel: float = absf(sin(qy * 0.19) * 10.0 + sin(qx * 0.08) * 4.0)
-		if wave1 > 1.52 or (gpos.y > 22 and tunnel < 0.42 and absf(sin(qx * 0.05 + qy * 0.07)) > 0.72):
-			td[idx] = null
-			if chunk.has_method("array_to_local_pos"):
-				chunk.set_cell(chunk.array_to_local_pos(idx), -1)
+		if wave1 > 1.56 or (gpos.y > 22 and tunnel < 0.38 and absf(sin(qx * 0.05 + qy * 0.07)) > 0.74):
+			td[idx] = empty_tile
+			chunk.build_tile(idx)
