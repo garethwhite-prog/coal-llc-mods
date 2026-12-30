@@ -84,11 +84,11 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | :--- | :--- | :--- |
 | `gareth-beyond_onyx_mod` | `v1.0.0` | Extends all vanilla & custom Tier 15 Onyx weapons up to Tier 25 (*Obsidian* through *Omnium*) with scaled damage, capped AOE/rates, and colour-tinted icons. |
 | `gareth-endgame_arsenal_mod` | `v1.0.0` | Unlocks vanilla Tiers 12–15 Magic Staffs and all 15 Caustic Poison Guns in the equipment shop. |
-| `gareth-deep_layer_weapons_mod` | `v1.0.0` | Deep strata bonus weapon drops. |
+| `gareth-deep_layer_weapons_mod` | `v1.1.0` | Deep strata bonus endgame weapon drops (safe dynamic equipment lookup, zero missing-scene errors). |
 | `gareth-bouncing_ball_mod` | `v1.3.0` | 15 tiers of ricocheting kinetic demolition spheres with blast shockwaves (buffered PNG loader + RAM texture cache). |
 | `gareth-laser_beam_mod` | `v1.1.0` | Continuous high-energy collimated laser beam weapon. |
 | `gareth-plasma_raygun_mod` | `v1.0.0` | Experimental plasma raygun module. |
-| `gareth-water_spirit_mod` | `v1.0.0` | Orbital Water Spirit companion that circles the player and saturates surrounding rock strata. |
+| `gareth-water_spirit_mod` | `v2.0.0` | **Elemental Spirits Suite (45 Tiers):** 15 Water Spirits (Wet), 15 Fire Spirits (Burning), and 15 Poison Spirits (Caustic) with 64×64 HD-2D winged sprites — all 3 elements can orbit you simultaneously in a 120° triad! |
 | `gareth-weapon_stacker_mod` | `v1.2.0` | Scales miniguns and water guns with stack count while capping bursts at 16 bullets / 0.06s (folding excess fire rate into damage to protect FPS). |
 | `gareth-dual_multipliers_mod` | `v1.0.0` | Adds secondary passive scaling (`drill_speed`, `axe_speed`, `gun_rate`) for quadratic late-game progression. |
 | `gareth-excavation_frenzy_mod` | `v1.2.0` | 5-hit mining combo buffing swing speed and unleashing shockwaves (zero log spam). |
@@ -103,7 +103,7 @@ If *Coal LLC* feels choppy while Task Manager reports low total CPU (~10%) and l
 | :--- | :--- | :--- |
 | `gareth-tank_arsenal_mod` | `v1.1.0` | 45 tiered Incendiary, Caustic, and Depleted Uranium tanks with dynamic elemental passive scaling. |
 | `gareth-elemental_airstrikes_mod` | `v1.0.0` | Consumable radios: Dragon Strike (Fire), Water Bomber (Wet), Agent Orange (Poison), and B-52 Carpet Bomber. |
-| `gareth-heavy_turrets_mod` | `v1.1.0` | Deployable automated perimeter mining turrets scanning a 14-tile radius. |
+| `gareth-heavy_turrets_mod` | `v2.0.0` | Deployable armored twin-barrel mining turret with 64×64 HD tripod base & tracking head, recoil kickback, laser sightline, glowing kinetic tracer beams, and muzzle/impact VFX (14-tile radius, scales with Pickaxe & Miner Damage). |
 | `gareth-more_drills_mod` | `v1.1.0` | Drills Tiers 5–10 scaling from 100K up to 50B damage. |
 | `gareth-more_mortars_mod` | `v1.1.0` | Mortar Guns Tiers 6–10 scaling from 7.5M up to 500B damage. |
 | `gareth-grenade_mod` | `v1.1.0` | 15 tiers of bouncing timed-fuse grenades. |

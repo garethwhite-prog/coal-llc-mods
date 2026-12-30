@@ -52,8 +52,8 @@ All 60+ mods are organized into **9 modular Nexus Mods packs** (available as Vor
       <a href="https://www.nexusmods.com/coalllc/mods/29">
         <img src="docs/media/pack_02_beyond_onyx.jpg" alt="Pack 02: Beyond Onyx & Endgame Arsenal" />
       </a>
-      <h3><a href="https://www.nexusmods.com/coalllc/mods/29">Pack 02 — Beyond Onyx &amp; Endgame Arsenal</a></h3>
-      <p><b>10 mods:</b> Extends Onyx weapons from Tier 15 to Tier 25 (Obsidian → Omnium), Endgame Staffs &amp; Poison Guns, Bouncing Balls, Laser Beam, Water Spirit, Dual Multipliers, Excavation Frenzy, and FPS-Safe Weapon Stacker.</p>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/29">Pack 02 — Beyond Onyx &amp; Endgame Arsenal (v1.4.0)</a></h3>
+      <p><b>10 mods:</b> Extends Onyx weapons from Tier 15 to Tier 25 (Obsidian → Omnium), Endgame Staffs &amp; Poison Guns, Bouncing Balls, Laser Beam, <b>Elemental Spirits v2.0 (45 tiers: Water, Fire &amp; Poison simultaneous orbitals!)</b>, Dual Multipliers, Excavation Frenzy, and FPS-Safe Weapon Stacker.</p>
     </td>
   </tr>
   <tr>
@@ -61,8 +61,8 @@ All 60+ mods are organized into **9 modular Nexus Mods packs** (available as Vor
       <a href="https://www.nexusmods.com/coalllc/mods/30">
         <img src="docs/media/pack_03_heavy_ordnance.jpg" alt="Pack 03: Heavy Ordnance, Tanks & Airstrikes" />
       </a>
-      <h3><a href="https://www.nexusmods.com/coalllc/mods/30">Pack 03 — Heavy Ordnance, Tanks &amp; Airstrikes</a></h3>
-      <p><b>10 mods:</b> 45-Tank Incendiary/Caustic/Uranium Arsenal, Elemental Airstrike Triad + B-52 Carpet Bomber, Heavy Automated Turrets, Drills T5–10, Mortars T6–10, Bouncing Grenades, Tactical Nukes, Hydrogen &amp; Neutron Bombs.</p>
+      <h3><a href="https://www.nexusmods.com/coalllc/mods/30">Pack 03 — Heavy Ordnance, Tanks &amp; Airstrikes (v1.4.0)</a></h3>
+      <p><b>10 mods:</b> 45-Tank Incendiary/Caustic/Uranium Arsenal, Elemental Airstrike Triad + B-52 Carpet Bomber, <b>Heavy Automated Turrets v2.0 (HD Armored Tripod, Rotating Twin-Barrel Cannon, Laser Sight &amp; Tracer VFX!)</b>, Drills T5–10, Mortars T6–10, Bouncing Grenades, Tactical Nukes, Hydrogen &amp; Neutron Bombs.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://www.nexusmods.com/coalllc/mods/31">

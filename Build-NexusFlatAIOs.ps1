@@ -120,18 +120,18 @@ $packMeta = @{
     }
     "02_Beyond_Onyx_And_Endgame_Arsenal" = @{
         Name        = "pack_02_beyond_onyx_aio"
-        Version     = "1.3.4"
+        Version     = "1.4.0"
         DisplayName = "Pack 02: Beyond Onyx (Tiers 16-25) & Endgame Arsenal (AIO)"
         ZipFile     = "02_Beyond_Onyx_And_Endgame_Arsenal_AIO.zip"
-        Description = "Beyond Onyx Tiers 16-25 (330+ weapons) and Endgame Arsenal expansion for Coal LLC."
+        Description = "Beyond Onyx Tiers 16-25 (330+ weapons), Elemental Spirits (15 Water + 15 Fire + 15 Poison Orbitals), Endgame Arsenal, Lasers & Bouncing Balls for Coal LLC."
         LoadBefore  = @()
     }
     "03_Heavy_Ordnance_Tanks_And_Airstrikes" = @{
         Name        = "pack_03_heavy_ordnance_aio"
-        Version     = "1.3.3"
+        Version     = "1.4.0"
         DisplayName = "Pack 03: Heavy Ordnance, Tanks & Airstrikes (AIO)"
         ZipFile     = "03_Heavy_Ordnance_Tanks_And_Airstrikes_AIO.zip"
-        Description = "Heavy Ordnance, Armored Tanks, Tactical Airstrikes, and Explosive Weapons for Coal LLC."
+        Description = "Heavy Ordnance, Armored Twin-Barrel Automated Turrets v2.0 (HD Sprites & Tracer VFX), 45 Elemental Tanks, Tactical Airstrikes, and Explosive Weapons for Coal LLC."
         LoadBefore  = @()
     }
     "04_Custom_Classes_And_Professions" = @{
